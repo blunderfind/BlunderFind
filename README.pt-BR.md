@@ -4,6 +4,8 @@
 
 Uma interface de xadrez que encontra o padrão por trás dos seus erros graves. Feito para quem quer entender os próprios erros.
 
+> **Site:** [blunderfind.github.io/BlunderFind](https://blunderfind.github.io/BlunderFind/) · **Baixar:** [Windows e Linux](https://github.com/blunderfind/BlunderFind/releases/latest). Versão em pré-lançamento.
+
 Importe as suas partidas em PGN, deixe o engine que você escolher analisá-las e veja onde você perde pontos: o ponto fraco que mais custa, mates deixados escapar, vantagens que não viraram vitória, o lance que decidiu cada partida e a sua evolução ao longo do tempo. Tudo roda no seu computador; as suas partidas não saem dele.
 
 > **Situação:** pré-lançamento. Ainda não há instalador assinado (veja [Instalação](#instalação)).
@@ -72,7 +74,7 @@ O BlunderFind foi desenvolvido pelo autor com a ajuda de um assistente de progra
 
 ## Instalação
 
-**Windows:** pela Microsoft Store (o link virá aqui). **Linux:** baixe aqui, como abaixo. [Política de privacidade](PRIVACY.md).
+Baixe o pacote portátil do seu sistema na [última versão](https://github.com/blunderfind/BlunderFind/releases/latest) ou pelo [site](https://blunderfind.github.io/BlunderFind/). A versão da Microsoft Store está planejada. [Política de privacidade](PRIVACY.md).
 
 As versões de pré-lançamento saem com um arquivo `SHA256SUMS.txt`. Para conferir um download no Windows (PowerShell):
 
