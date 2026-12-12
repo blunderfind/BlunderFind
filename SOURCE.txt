@@ -1,0 +1,7 @@
+BlunderFind is free software, under the GNU General Public License, version 3 or later (see LICENSE).
+
+The complete corresponding source code of this version is available, at no charge, at:
+https://github.com/blunderfind/BlunderFind
+
+O BlunderFind é software livre (GPL versão 3 ou posterior). O código-fonte completo desta versão está disponível,
+sem custo, no endereço acima.

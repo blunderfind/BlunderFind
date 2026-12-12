@@ -1,0 +1,21 @@
+node_modules/
+dist/
+release/
+out/
+*.log
+# atalhos do Windows têm caminhos do PC de cada pessoa
+*.lnk
+# cópias locais do ícone, usadas pelo atalho (o original versionado fica em assets/)
+/icone.ico
+/icone.png
+.DS_Store
+Thumbs.db
+# engines baixados no primeiro uso (não vão para o repositório)
+engines/
+# dados do usuário
+*.sqlite
+*.db
+
+# personal files of the author (notes and a launcher with the old name)
+/manoale_chess.md
+/Manoale Chess.bat

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="BlunderFind capybara mascot">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4aa985"/>
+      <stop offset="1" stop-color="#2e6f52"/>
+    </linearGradient>
+    <clipPath id="cantos"><rect width="256" height="256" rx="58"/></clipPath>
+  </defs>
+  <g clip-path="url(#cantos)">
+    <rect width="256" height="256" fill="url(#fundo)"/>
+    <circle cx="128" cy="132" r="104" fill="#ffffff" opacity=".10"/>
+    <!-- corpo de barril, largo e baixo -->
+    <ellipse cx="128" cy="248" rx="118" ry="56" fill="#a26c3f"/>
+    <ellipse cx="128" cy="256" rx="70" ry="38" fill="#c9965f"/>
+    <!-- orelhinhas minúsculas, escuras -->
+    <ellipse cx="62" cy="102" rx="11" ry="9.5" fill="#76472a" transform="rotate(-25 62 102)"/>
+    <ellipse cx="194" cy="102" rx="11" ry="9.5" fill="#76472a" transform="rotate(25 194 102)"/>
+    <circle cx="63" cy="103" r="3.6" fill="#d99a80"/>
+    <circle cx="193" cy="103" r="3.6" fill="#d99a80"/>
+    <!-- cabeça larga, achatada e quadradona -->
+    <rect x="44" y="100" width="168" height="102" rx="36" fill="#b27648"/>
+    <ellipse cx="128" cy="112" rx="58" ry="10" fill="#c78d5d" opacity=".6"/>
+    <!-- pelo ralo na testa -->
+    <path d="M112 106 l-2 8 M128 104 v9 M144 106 l2 8" stroke="#8d5a33" stroke-width="3" stroke-linecap="round"/>
+    <!-- focinho largo em bloco -->
+    <rect x="68" y="140" width="120" height="62" rx="22" fill="#d8ab7a"/>
+    <!-- nariz achatado com narinas grandes -->
+    <rect x="90" y="142" width="76" height="27" rx="11" fill="#3f281a"/>
+    <ellipse cx="111" cy="156" rx="7.5" ry="5" fill="#1e120a"/>
+    <ellipse cx="145" cy="156" rx="7.5" ry="5" fill="#1e120a"/>
+    <ellipse cx="116" cy="147.5" rx="7" ry="2.4" fill="#ffffff" opacity=".26"/>
+    <!-- boca -->
+    <path d="M128 169 v6" stroke="#4a2f1e" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M116 177 q12 10 24 0" fill="none" stroke="#4a2f1e" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- olhos pequenos e altos, bem afastados -->
+    <ellipse cx="80" cy="128" rx="7.5" ry="9" fill="#2a1b12"/>
+    <ellipse cx="176" cy="128" rx="7.5" ry="9" fill="#2a1b12"/>
+    <circle cx="83" cy="124.2" r="3.2" fill="#ffffff"/>
+    <circle cx="179" cy="124.2" r="3.2" fill="#ffffff"/>
+    <circle cx="77.5" cy="132" r="1.4" fill="#ffffff" opacity=".8"/>
+    <circle cx="173.5" cy="132" r="1.4" fill="#ffffff" opacity=".8"/>
+    <!-- bochechas -->
+    <ellipse cx="62" cy="154" rx="11" ry="7" fill="#ff8f86" opacity=".6"/>
+    <ellipse cx="194" cy="154" rx="11" ry="7" fill="#ff8f86" opacity=".6"/>
+    <!-- peão na cabeça -->
+    <g stroke="#1f3a2d" stroke-width="3" stroke-linejoin="round" fill="#f8f5ec">
+      <circle cx="128" cy="62" r="11"/>
+      <path d="M121 72 h14 l3 15 h-20 z"/>
+      <rect x="112" y="86" width="32" height="9" rx="4.5"/>
+    </g>
+  </g>
+</svg>

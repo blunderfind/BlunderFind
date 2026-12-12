@@ -1,0 +1,28 @@
+{
+  "name": "blunderfind",
+  "version": "1.0.0",
+  "description": "Chess game report generator: import PGNs, get insights on your mistakes.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "out/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && electron .",
+    "package": "node package.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "hashes": "node scripts/generate-hashes.mjs",
+    "examples": "esbuild scripts/build-examples.ts --bundle --platform=node --outfile=out/build-examples.cjs --log-level=warning && node out/build-examples.cjs"
+  },
+  "dependencies": {
+    "@lichess-org/chessground": "^10.1.1",
+    "chess.js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "electron": "^45.2.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

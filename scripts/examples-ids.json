@@ -1,0 +1,82 @@
+[
+ {
+  "id": "15dc143f4875b793",
+  "categoria": "erro-unico"
+ },
+ {
+  "id": "e02f9ded35bc0d31",
+  "categoria": "erro-unico"
+ },
+ {
+  "id": "6d68eb1f67e9e99b",
+  "categoria": "erro-unico"
+ },
+ {
+  "id": "8b9ddc82c8e1df53",
+  "categoria": "erro-unico"
+ },
+ {
+  "id": "c937bb6320407a47",
+  "categoria": "erro-unico"
+ },
+ {
+  "id": "9f0dabfd342c11ef",
+  "categoria": "mate-escapado"
+ },
+ {
+  "id": "8fb1db0289902350",
+  "categoria": "mate-escapado"
+ },
+ {
+  "id": "2724112c80dfa5c6",
+  "categoria": "mate-escapado"
+ },
+ {
+  "id": "e42f2bbeb3804f5f",
+  "categoria": "mate-escapado"
+ },
+ {
+  "id": "76ea772970164f5b",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "228d00622bf9f840",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "20d752a51f79df81",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "890b898a7c24bf0d",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "2d17f4099fe37807",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "53d379d3d0278a57",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "0961ada7cc599326",
+  "categoria": "vantagem"
+ },
+ {
+  "id": "434d307b2d58c9d7",
+  "categoria": "vitoria"
+ },
+ {
+  "id": "8553d2e5c8e45c54",
+  "categoria": "vitoria"
+ },
+ {
+  "id": "3fb489560e87f7d2",
+  "categoria": "vitoria"
+ },
+ {
+  "id": "b68e532f224b4b19",
+  "categoria": "vitoria"
+ }
+]
