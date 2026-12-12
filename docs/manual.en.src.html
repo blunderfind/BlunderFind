@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BlunderFind — User Manual</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.55; color: #1d1d1b; margin: 0; }
+  h1 { font-size: 19pt; color: #2f6f4f; border-bottom: 2px solid #2f6f4f; padding-bottom: 4px; margin: 0 0 12px; break-after: avoid; }
+  h2 { font-size: 13.5pt; color: #2f6f4f; margin: 18px 0 6px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12px 0 4px; break-after: avoid; }
+  p, ul, ol, table { margin: 0 0 9px; }
+  li { margin-bottom: 3px; }
+  .parte { break-before: page; }
+  figure { margin: 10px 0 14px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #cfccc3; border-radius: 6px; }
+  figcaption { font-size: 9pt; color: #6b6a65; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #cfccc3; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #e3efe8; }
+  .dica { background: #e3efe8; border-left: 4px solid #2f6f4f; padding: 8px 12px; border-radius: 4px; margin: 0 0 10px; break-inside: avoid; }
+  .cuidado { background: #fdf3e1; border-left: 4px solid #d9731a; padding: 8px 12px; border-radius: 4px; margin: 0 0 10px; break-inside: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f1ec; padding: 0 3px; border-radius: 3px; }
+  .capa { height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .capa img { width: 150px; margin-bottom: 24px; }
+  .capa .nome { font-size: 40pt; font-weight: 800; color: #2f6f4f; }
+  .capa .sub { font-size: 15pt; margin-top: 6px; }
+  .capa .versao { margin-top: 60px; color: #6b6a65; }
+  .indice a { color: #1d1d1b; text-decoration: none; }
+  .indice > ol > li { margin-top: 7px; font-weight: 700; }
+  .indice ul { font-weight: 400; list-style: none; padding-left: 14px; margin: 2px 0 0; }
+</style>
+</head>
+<body>
+<section class="capa">
+  <img src="../assets/icone.png" alt="">
+  <div class="nome">BlunderFind</div>
+  <div class="sub">User Manual</div>
+  <p>A plain guide to every screen, tab and button</p>
+  <div class="versao">Version 0.1 — December 2026</div>
+</section>
+<section class="parte indice">
+<h1>Contents</h1>
+<p>Click a line to go to the section.</p>
+<ol>
+<li><a href="#how">How to use this manual, and the idea</a></li>
+<li><a href="#start">First steps</a></li>
+<li><a href="#games">The Games screen</a><ul><li><a href="#import">Importing and pasting</a></li><li><a href="#list">The list and the filters</a></li><li><a href="#profiles">Profiles</a></li></ul></li>
+<li><a href="#game">An open game</a><ul><li><a href="#board">Board and controls</a></li><li><a href="#summary">Summary</a></li><li><a href="#critical">Critical moments and chances not taken</a></li><li><a href="#moves">Moves and questions</a></li><li><a href="#notes">Notes and labels</a></li><li><a href="#info">Info: edit, export, delete</a></li><li><a href="#blind">Annotate first</a></li><li><a href="#share">Swapping notes with someone</a></li><li><a href="#zen">Zen mode and deepening</a></li></ul></li>
+<li><a href="#play">The Play screen</a></li>
+<li><a href="#charts">The Charts screen</a></li>
+<li><a href="#engines">The Engines screen</a></li>
+<li><a href="#settings">The Settings screen</a></li>
+<li><a href="#data">Where your data lives, and backups</a></li>
+<li><a href="#trouble">Common problems</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#notice">Use, privacy and license</a></li>
+</ol>
+</section>
+<section class="parte" id="how">
+<h1>1. How to use this manual</h1>
+<p>This document explains, in plain language, what each screen does and what each button means. You do not need to know anything about programming. You do not have to read it all at once: use the contents.</p>
+<p>There is also the <b>Discoveries guide</b> (the <b>Guide</b> button on the left bar), which is about something else: what your games can teach you and how to train from them.</p>
+<h2>The idea</h2>
+<p>BlunderFind looks for <b>the pattern behind your mistakes</b>. An engine (such as Stockfish) examines your games and the program adds up the result: where you lose points, which kind of mistake repeats, how many advantages slipped away. Everything runs on your computer, with no account and nothing sent over the internet.</p><table>
+<tr><th>Screen</th><th>What it is for</th></tr>
+<tr><td><b>Games</b></td><td>Import games and study one at a time.</td></tr>
+<tr><td><b>Play</b></td><td>Play against an engine (Maia, Stockfish and others).</td></tr>
+<tr><td><b>Charts</b></td><td>See the pattern across many of your games.</td></tr>
+<tr><td><b>Engines</b></td><td>Tell the program where the engines are.</td></tr>
+<tr><td><b>Settings</b></td><td>Your name, language, analysis, backup.</td></tr>
+<tr><td><b>Guide</b></td><td>Opens the Discoveries guide.</td></tr>
+</table><p>At the bottom of the left bar are two buttons: the <b>board colour</b> (green, brown, blue) and the <b>theme</b> (dark, light, automatic). The program opens in the dark theme; the pictures here use the light one to print better.</p>
+</section>
+<section class="parte" id="start">
+<h1>2. First steps</h1>
+<h2>Install and open</h2><h3>Windows, from the zip file</h3><ol><li>Extract <code>BlunderFind-portable.zip</code> into a folder of yours (do not run it from inside the zip).</li><li>Open <code>BlunderFind.exe</code>.</li><li>The program is not digitally signed yet, so Windows may show a blue SmartScreen window. Click <b>More info</b>, then <b>Run anyway</b>.</li></ol><h3>Linux (64-bit)</h3><ol><li>Extract <code>BlunderFind-linux-x64.tar.gz</code>.</li><li>Start it with <code>./blunderfind.sh</code>.</li></ol><div class="dica">To check that your download is the original file, compare its SHA-256 with the one in the <code>SHA256SUMS.txt</code> published with it. In PowerShell: <code>Get-FileHash .\BlunderFind-portable.zip -Algorithm SHA256</code>.</div><h2>The four first steps</h2><ol><li><b>Engines:</b> open <b>Engines</b> and click <b>Choose engines folder…</b>. Engines do not come with the program: download, for example, Stockfish from its official site.</li><li><b>Your name:</b> in <b>Settings</b>, write the name you play under, exactly as on the site. That is how the program knows which moves are yours.</li><li><b>Games:</b> on <b>Games</b>, use <b>Import PGN…</b>.</li><li><b>Analysis:</b> in <b>Settings → Analyze the most recent games</b>, choose how many. Start with 200.</li></ol><div class="dica">No games yet? <b>Settings → Example games</b> adds about 20 real games, already analyzed, to explore the program. They never enter your statistics.</div><figure><img src="manual-img/en/ajustes.jpg"><figcaption>Settings: player name, board and backup.</figcaption></figure>
+</section>
+<section class="parte" id="games">
+<h1>3. The Games screen</h1>
+<figure><img src="manual-img/en/partidas-vazio.jpg"><figcaption>The Games screen with no game open: the red side and the green side.</figcaption></figure><h2 id="import">Importing and pasting</h2><table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td><b>Import PGN…</b></td><td>Reads one or more PGN files. Files with more than 30 games open <b>Choose what to import</b>: time control, period and minimum moves.</td></tr>
+<tr><td><b>Folder…</b></td><td>Imports every PGN in a folder.</td></tr>
+<tr><td><b>Paste…</b></td><td>You paste the text of a game.</td></tr>
+</table><p>Games you already have are not repeated. Very short games are left out (the minimum is set in Settings).</p><h3>What Paste accepts</h3><p>No need to clean the text first. The program understands:</p><ul><li>figurine notation (♘f3) and Portuguese piece letters;</li><li>text from an e-mail: odd quotes, move numbers without dots, blank lines, a quoted reply;</li><li>text with no headers at all;</li><li>a position alone (FEN): it offers to play against the engine from it.</li></ul><p>A single pasted game opens at its last position. If the text does not say which piece moved, the program picks one and <b>tells you</b> to check it.</p><figure><img src="manual-img/en/colar.jpg"><figcaption>The Paste PGN window.</figcaption></figure><h2 id="list">The list and the filters</h2><p>Each line shows the players, result, date, number of moves, source and the <b>analyzed</b> mark. The coloured bar on the left shows your result: <b>green</b> a win, <b>red</b> a loss, <b>grey</b> a draw.</p><ul><li><b>Search player…</b> filters by name.</li><li>The two selectors filter by <b>source</b> (Lichess, Lucas Chess…) and by <b>your result</b>.</li><li><b>Homework:</b> counts the losses without a label and takes you to the next one.</li><li><b>Analyze all games without an evaluation:</b> analyzes everything missing. It can take hours.</li><li><b>Deepen with my engine:</b> optional, for games that only have the evaluation that came in the file.</li></ul><p>While it analyzes, a strip at the top shows progress and the estimated time. You can cancel: what is finished stays saved.</p><h2 id="profiles">Profiles</h2><p>A profile is a separate space with its own games, analyses, notes and “my names”. Use one to study games from books without mixing them with yours. Choose it at the top of the list; the <b>⋯</b> button creates, renames and deletes.</p><figure><img src="manual-img/en/perfis.jpg"><figcaption>Managing profiles.</figcaption></figure>
+</section>
+<section class="parte" id="game">
+<h1>4. An open game</h1>
+<h2 id="board">Board and controls</h2><table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td>◀ ▶ and the start and end buttons</td><td>Step through the moves. Keyboard: ← → , Home and End.</td></tr>
+<tr><td>⇅ (or the F key)</td><td>Flips the board.</td></tr>
+<tr><td><b>mistake arrows</b></td><td>On the mistake: <b>green</b> the best move, <b>yellow</b> what was played. On the next position, <b>red</b> what the opponent could do.</td></tr>
+<tr><td>− and +</td><td>Board size. Ctrl + and Ctrl − zoom the whole window; Ctrl 0 resets.</td></tr>
+<tr><td>The bar and the chart</td><td>Show who is better, move by move. Red lines mark serious mistakes.</td></tr>
+<tr><td><b>Continue from here against the engine</b></td><td>Plays the position on the board against an engine.</td></tr>
+</table><p>If neither name is yours, a <b>This is me</b> button appears beside each player: one click teaches the program your name.</p><p>The <b>yellow bar</b>, between the explanations and the tabs, can be dragged up or down to give one side more room. A double click goes back to automatic, and the program remembers the position.</p><h2 id="summary">Summary tab</h2><p>Tells the game in sentences (result, the move that weighed most, the weakest phase) and shows <b>one card per player</b>: average loss per move, estimated accuracy, how many moves were among the engine’s best, inaccuracies, mistakes, blunders and average time. Below, the average loss by phase.</p><figure><img src="manual-img/en/resumo.jpg"><figcaption>Summary, with one card per player.</figcaption></figure><h2 id="critical">Critical tab</h2><p>Lists the moments that decided the game. Each card has the symbol in the corner, and a click goes to the move.</p><table>
+<tr><th>Symbol</th><th>How much the move worsened the position</th></tr>
+<tr><td><b>?!</b> inaccuracy</td><td>at least half a pawn</td></tr>
+<tr><td><b>?</b> mistake</td><td>at least 1 pawn</td></tr>
+<tr><td><b>??</b> blunder</td><td>at least 3 pawns</td></tr>
+<tr><td><b>#</b></td><td>a mate you let go</td></tr>
+</table><p>When there is no clear mistake, the tab shows the costliest moves.</p><h3>Chances your opponent gave and you did not take</h3><p>Below the critical moments. A chance is their mistake of 1 pawn or more in a position that was not lost for you. It is “not taken” when your next move is a mistake of that size too, or lets a mate go.</p><figure><img src="manual-img/en/criticos.jpg"><figcaption>Critical moments and chances not taken.</figcaption></figure><h2 id="opponent">Opponent tab</h2><p>It shows up when the program knows which of the two players is you (use the <b>This is me</b> button on your name) and the game was analyzed by the program itself. It compares you and the opponent from move 11 on, without the opening: average loss per move, how many moves were the engine’s first choice or among its top 3, serious mistakes, median time per move and how much that time varies.</p><p>The verdict is simple. A <b>serious mistake by the opponent in a position that was not lost</b> (it lost 2 pawns or more) is a sign of a human, even more if it came late, from move 25 on. Having no mistake <b>says nothing</b>: many people play cleanly. With few moves after the opening, the tab only says it cannot tell.</p><div class="cuidado">These are <b>signs, not proof</b>. Only the site, with much more data, can say whether someone used an engine. Do not accuse anyone based on this tab.</div><h2 id="moves">Moves tab and questions</h2><p>The move list has, beside each move, a <b>word</b> about the position after it (“a bit better”, “losing”…), from the side at the bottom of the board. On a mistake, the comment appears at the top, with the <b>questions</b>:</p><ul><li>Was that really a mistake? How much did it cost?</li><li>What should I have played?</li><li>Why not this move?</li><li>Why was the engine’s move better?</li><li>What can the opponent do now?</li></ul><p>The answers come from the engine’s calculation and the rules of chess, not from invented text: the same position always gets the same answer. When no player is you, the texts say “White” and “Black”.</p><figure><img src="manual-img/en/lances.jpg"><figcaption>Moves with words and the comment.</figcaption></figure><figure><img src="manual-img/en/perguntas.jpg"><figcaption>A question opened, with its answer.</figcaption></figure><p>When the opponent’s reply captures nothing and gives no check, but <b>attacks one of your pieces</b>, the explanation names the piece, says whether it has no safe square and whether your own move took away a retreat.</p><h2 id="notes">Notes tab</h2><p>Mark <b>labels</b> (allowed tactic, loose pieces, opening theory…), write in <b>My notes</b> and keep, if you wish, the Take Take Take link and summary. The program may <b>suggest</b> a label from the decisive mistake; it is applied only if you click.</p><figure><img src="manual-img/en/notas.jpg"><figcaption>Labels and notes.</figcaption></figure><h2 id="info">Info tab</h2><p>Shows the game details and three buttons:</p><ul><li><b>Edit details:</b> names, event, date (year.month.day) and result. The analysis and notes follow the game.</li><li><b>Export with my notes:</b> saves a PGN file with your notes inside.</li><li><b>Delete this game:</b> asks for confirmation. It cannot be undone.</li></ul><figure><img src="manual-img/en/ficha.jpg"><figcaption>Game details.</figcaption></figure><h2 id="blind">Annotate first, check later</h2><p>Think before you see the computer’s answer.</p><ol><li>Click the blue <b>Annotate first</b> button. Everything the engine says is hidden.</li><li>Go to a move.</li><li>Write what you thought. A few words are enough: <i>“I did not look at the bishop”</i>. The note saves itself.</li><li>Test yourself: click <b>What would I play now?</b> and make the move on the board. The program says whether you got it. Right? The optional <b>Go on: what comes after the reply?</b> button shows the opponent’s answer and asks for your next move.</li><li>Stuck? Click <b>I want a hint</b>. You get a question, not the answer.</li><li>Click the yellow <b>Show / check with the engine</b> button. The board goes back to before your move, with a green arrow for the best move and a yellow one for what you played.</li></ol><figure><img src="manual-img/en/anotar.jpg"><figcaption>Writing before seeing the answer.</figcaption></figure>
+<h2 id="share">Swapping notes with someone</h2><ol><li>Each of you opens the game, uses <b>Annotate first</b> and writes what you thought.</li><li>On the <b>Info</b> tab, <b>Export with my notes</b> and send the file to the other person.</li><li>When you receive theirs, use <b>Import PGN…</b>. The game is not duplicated, and their notes appear beside yours, on each move.</li></ol><div class="cuidado">The file carries your notes per move <b>and the My notes field</b>. If that field has something private, erase it before sending. The engine analysis and the labels do not go. Whoever does not use BlunderFind reads the notes as comments on Lichess.</div><h2>With no game open: the red side and the green side</h2><p>The red <b>Close game</b> button, beside Zen, closes the game. With no game open, the screen shows the <b>red side</b> in the middle (what to fix) and the <b>green side</b> on the right (what to build on).</p><h3>Do this next</h3><p>On top of each side there is a card with <b>one single thing</b> to work on: the question to ask yourself while playing, a short explanation of the word (tactic, undefended piece, mate or position) and three of your games for today.</p><ul><li><b>Red, Stop losing by one move:</b> the most common reason in the losses decided by one move.</li><li><b>Green, Finish the games you are winning:</b> the most common reason in the big advantages that did not become wins. It also shows the goal picked in <b>What if you converted more?</b></li></ul><ol><li>Click one of the three games. It opens at the moment of the mistake, with the evaluation hidden.</li><li>Think, choose your move, and only then check. This is the first stage: <b>not to blunder</b>.</li><li>Second stage, optional: when you get it right, <b>Go on: what comes after the reply?</b> makes the opponent answer and asks for your next move. It is for <b>calculating</b>. If you do not find it, <b>Show me the move</b> draws the green arrow. It needs an analysis engine set up.</li><li>The opened game gets a ✓. The three stay the same all day; on another day, the opened ones give way to others.</li></ol><div class="dica">Pick <b>one</b> side, the one you feel more like doing. Both may ask the same question; what changes is when to ask it. The cards need games of yours analyzed by the program itself.</div><div class="cuidado">The program looks only at the opponent’s first reply. A blow that shows up two moves later is counted as <b>position got worse</b>. And a blow by the opponent is <b>not a sign of an engine</b>: anyone can give a check or capture a piece.</div><h3>The other cards</h3><ul><li><b>On the red side:</b> <b>Homework</b> (your losses that still have no label), <b>Mistakes you could have seen</b> and <b>Your main weak spot</b>.</li><li><b>On the green side:</b> <b>What you already do well</b>, <b>Challenge of the day</b> (one of your mistakes that could have been avoided; it shows up after you use the search for mistakes you could have seen) and <b>How you are improving</b>.</li></ul><h2 id="zen">Zen mode</h2><p>The yellow <b>Zen</b> button hides the game list and gives the explanations more room. At the top there are yellow tabs: <b>Critical moments</b>, <b>Missed mates</b>, <b>Chances not taken</b> and <b>Questions</b>. Click Zen again to return.</p><figure><img src="manual-img/en/zen.jpg"><figcaption>Zen mode.</figcaption></figure><h2>Deepen critical moves</h2><p>Below the board, the program reads only the critical moves again with a deeper search (depth 22 by default) and says whether it confirms, softens or worsens the first reading. It takes a few minutes per game.</p>
+</section>
+<section class="parte" id="play">
+<h1>5. The Play screen</h1>
+<p>Choose the <b>opponent</b> (Maia imitates human players of each level), <b>your colour</b> and the <b>time</b>. Other engines offer a strength setting (Elo). Tick <b>Analyze the game when it ends</b> if you like. Click <b>Start game</b>.</p><ul><li>To move, click the piece and then the square (or drag it).</li><li><b>Resign</b> saves the game as a loss. <b>Abandon without saving</b> keeps nothing.</li><li>The finished game goes to the list, with the time of each move.</li></ul><p>There is no play against another person: chess sites do that.</p><figure><img src="manual-img/en/jogar.jpg"><figcaption>Setting up a game against Maia.</figcaption></figure>
+</section>
+<section class="parte" id="charts">
+<h1>6. The Charts screen</h1>
+<p>Adds up <b>many of your games</b>. Only games where one of the names is yours count. At the top are the filters: source, colour, period, opponent and training games. Next to many numbers there is a <b>›</b> or a <b>See the games</b> button, which opens exactly the games that make up the number.</p><p>Charts has three tabs: <b>Overview</b> (the red side and the green side, rating and numbers), <b>Mistakes to study</b> (where the blow came from, where the gift was, the errors you could have seen, chances and conversion) and <b>Progress</b> (phases, pace, month by month and openings). The filters at the top apply to all three. In <b>Mistakes to study</b>, each subject has its own sub-tab: <b>The blow</b>, <b>The gift</b>, <b>Could have seen</b>, <b>Missed chances</b> and <b>Advantages</b>.</p><h2>The BASE of your game</h2><p>The weak spot that <b>affected the most games</b>, chosen among: losing by a single mistake; not converting advantages; letting mates go; making more mistakes when playing fast; an opening that costs games. Below come the other findings, including the weakest phase and resignations in positions that were not lost. The diagnosis appears from 10 games on and gets firmer with 50 or more.</p><figure><img src="manual-img/en/graficos1.jpg"><figcaption>The red side, the green side and what to do next.</figcaption></figure><h2>The red side and the green side</h2><p>At the top of the <b>Overview</b> there are two large cards, side by side. The <b>red</b> one is the BASE: where you lose the most. The <b>green</b> one, <b>The strong side of your game</b>, shows what you already do well: chances taken, big advantages turned into wins, games without a serious mistake and games held against much stronger players. The <b>›</b> opens the games behind each line.</p>
+<p>Under each large card there is the <b>Do this next</b> of the same side, the same one as on the Games screen. It uses all your games, even when filters are chosen at the top.</p><p>The yellow <b>See in detail</b> button, in the middle, opens two columns. In the red one, the other weak spots. In the green one, a card for what was <b>missed</b> in each habit, split by kind of mistake (piece left hanging, tactic allowed, mate danger, position got worse), the most common first. That is the order worth studying.</p><div class="dica">For chances not taken, the kind is that of <b>your move</b> that wasted them. In the other cards it is that of the <b>heaviest mistake of the game</b>, which is not always the move that decided it: open a few games to check.</div><h3>What if you converted more?</h3><p>It shows how your score and your <b>estimated strength</b> would change if you won more of the games where you had a big advantage (+3 or more). In the last line, pick the goal in the box (always round hundreds, above your current strength); the program keeps your choice. The card sits in whichever column is shorter, because it belongs to neither side.</p><div class="cuidado">It is a rough estimate with the Elo formula, against the same opponents. It is <b>not the rating of the site</b> and not a promise. Use the share of advantages won as your thermometer.</div><h3>The lists of games</h3><p>Every list opened from the cards starts with 10 games. At the top of it you choose how many to show and filter by result and by kind of mistake.</p><h2>Phases, conversion and pace</h2><ul><li><b>Average loss by phase:</b> how much your moves worsen the position, in hundredths of a pawn (cp). Lower is better.</li><li><b>Advantages that turn into wins:</b> how often you reached +3 and won; the mates missed; and the opponent’s chances that went by.</li><li><b>How fast you play:</b> needs games with clocks. Shows how moves and serious mistakes divide by time spent.</li></ul><figure><img src="manual-img/en/graficos2.jpg"><figcaption>Conversion and pace.</figcaption></figure><h2>Where the blow came from and where the gift was</h2><p>In the <b>Mistakes to study</b> tab, the sub-tabs <b>The blow</b> and <b>The gift</b> answer <b>where to look</b>. Each one shows up when there are at least 10 cases.</p><ul><li><b>Where the blow came from:</b> in the losses decided by one move, where the opponent hit: the piece you had just moved, another piece or your king. The <b>›</b> opens the games.</li><li><b>Where the gift was:</b> in the chances you let go, what the best move did: capture, give check or a calm move. The <b>›</b> opens the <b>Missed chances</b> sub-tab already filtered, with the best move hidden. These are <b>moves you did not see</b>: the ones you got right are not counted, neither in the kinds nor in the names. The percentage says how often each one got away, not how much you would gain.</li></ul><p>Both cards have the block <b>Did it have a name?</b>, with the four classic tactics:</p><table><tr><td><b>Fork</b></td><td>One piece attacks two at once.</td></tr><tr><td><b>Pin</b></td><td>A piece cannot (or should not) leave, because a bigger one is behind it.</td></tr><tr><td><b>Skewer</b></td><td>The bigger piece is in front, leaves, and the one behind falls.</td></tr><tr><td><b>Discovered attack</b></td><td>A piece steps away and opens a second attack.</td></tr></table><div class="dica">Each card ends in a yellow box with three questions. Take <b>one</b> into your next game.</div><div class="cuidado">The names come from the rules of chess, and the program would rather give no name than a wrong one: most cases have none, and a tactic without a name is still a tactic. Only a pin created by the move is counted, not one already on the board. A calm move that attacks nothing needs calculation.</div><figure><img src="manual-img/en/golpe.jpg"><figcaption>Where the blow came from.</figcaption></figure><h2>Errors you could have seen</h2><p>A list of your mistakes that a closer look could have avoided. They are good ones to study first.</p><ol><li>Open <b>Charts</b>, the <b>Mistakes to study</b> tab and the <b>Could have seen</b> sub-tab.</li><li>Click <b>Look in…</b> and wait.</li><li>Pick a mistake and click <b>Open</b>.</li><li>Think first: write what you saw. Then check with the engine.</li></ol><p>Start with a few at a time: three are enough.</p><p>In the <b>Missed chances</b> sub-tab, <b>Chances you let go</b> lists the opponent’s clear mistakes that your next move did not take advantage of, with <b>Show</b> to see the best move and <b>Open</b> to go to the game. The <b>Gift</b> box filters the list by kind.</p><div class="dica"><b>If you want to change it:</b> the dates choose the period. In <b>Compare with</b>, keep <b>Automatic</b>; a higher number compares you with stronger players. You need Maia among your engines and games already analyzed. The list is an estimate.</div><h2>Progress, openings and report</h2><p>The Progress tab has six small yellow tabs: <b>Am I improving?</b> (month by month, how much you lose per move and how many serious mistakes you make per game, with one sentence saying whether the last 3 months were better, similar or worse than the 3 before; lower is better; it needs at least two months with 10 analyzed games each; the table also shows <b>your rating</b> and <b>the opponents’ rating</b>, and below it the <b>loss by opponent strength</b>: games, share of the total, average loss and serious mistakes against much weaker, weaker, similar, stronger and much stronger opponents; if the loss is similar in every band, your play does not fall apart against stronger players), <b>By phase</b>, <b>Pace</b>, <b>Score by month</b>, <b>Openings</b> and <b>Opponents</b> (it reads the opponent in every analyzed game and takes out the ones that show signs of a human, meaning a serious mistake in a position that was not lost; what is left is a short list to look at, the ones closest to the engine first; having no serious mistake is <b>not proof</b> of an engine). Progress shows your score month by month. The openings table shows games, wins, draws and losses by opening and colour. The <b>Report</b> button builds a page with the essentials and the heaviest moments drawn on boards, to print or save as PDF.</p><figure><img src="manual-img/en/graficos3.jpg"><figcaption>Progress and openings.</figcaption></figure>
+</section>
+<section class="parte" id="engines">
+<h1>7. The Engines screen</h1>
+<p>The program talks to any UCI engine (Stockfish, Lc0, Maia, Patricia…).</p><ul><li><b>Choose engines folder…:</b> the program searches, confirms and lists each one. Maia networks become one engine per level.</li><li><b>Search again:</b> after adding files to the folder.</li><li><b>Add engine…:</b> one specific file.</li><li><b>Test</b> and <b>Remove</b>, on each line.</li></ul><figure><img src="manual-img/en/engines.jpg"><figcaption>Engines found.</figcaption></figure>
+</section>
+<section class="parte" id="settings">
+<h1>8. The Settings screen</h1>
+<table>
+<tr><th>Section</th><th>What it does</th></tr>
+<tr><td>Manuals</td><td>Open the Discoveries guide and this manual in PDF.</td></tr>
+<tr><td>Language</td><td>Portuguese, English or the system’s.</td></tr>
+<tr><td>Your player names</td><td>Every name you play under, separated by commas.</td></tr>
+<tr><td>Board</td><td>Size, and whether to show where a piece can go (off is training without hints).</td></tr>
+<tr><td>Move to another computer</td><td>Saves and restores a backup file.</td></tr>
+<tr><td>Importing games</td><td>Minimum moves per player.</td></tr>
+<tr><td>Extra data</td><td>Adds clock times from a Lichess file.</td></tr>
+<tr><td>Example games</td><td>Loads games to try the program.</td></tr>
+<tr><td>Bring in ChessLog</td><td>Imports a local ChessLog backup.</td></tr>
+<tr><td>Game analysis</td><td>Engine, depth, lines per position and how many games at once.</td></tr>
+<tr><td>Analyze the most recent games</td><td>Chooses how many to analyze, newest first.</td></tr>
+</table><figure><img src="manual-img/en/ajustes2.jpg"><figcaption>More settings.</figcaption></figure>
+</section>
+<section class="parte" id="data">
+<h1>9. Where your data lives, and backups</h1>
+<table>
+<tr><th>How you start the program</th><th>Where the data is</th></tr>
+<tr><td>Zip (Windows) or Linux package</td><td>In the <code>data</code> folder beside the program. Taking the whole folder takes everything.</td></tr>
+<tr><td>From the source code, on Windows</td><td><code>%APPDATA%\blunderfind</code></td></tr>
+</table><div class="cuidado">With the zip version, <b>do not delete the old folder</b> when updating without first copying its <code>data</code> subfolder.</div><p>To back up or move to another computer: <b>Settings → Move to another computer → Save a backup file</b>. On the other one, <b>Restore</b>. Restoring deletes nothing: it adds to what is there. Games, analyses, notes, labels, clocks and settings go; engines do not.</p><div class="cuidado">The backup is of the <b>profile that is open</b>. If you use more than one, back up each.</div>
+</section>
+<section class="parte" id="trouble">
+<h1>10. Common problems</h1>
+<table>
+<tr><th>What happens</th><th>What to do</th></tr>
+<tr><td>The charts are empty</td><td>Check your name in Settings and that the open profile holds your games.</td></tr>
+<tr><td>“No engine found”</td><td>On Engines, choose the right folder.</td></tr>
+<tr><td>A game shows no mistakes</td><td>It has no evaluation: click Analyze this game.</td></tr>
+<tr><td>The game list disappeared</td><td>Zen mode is on: click the Zen button.</td></tr>
+<tr><td>A move does not go in</td><td>Click the piece once and the square once. If it persists, use − and + on the board size.</td></tr>
+<tr><td>Charts take long the first time</td><td>The profile is computed once; then it is fast.</td></tr>
+<tr><td>Analysis is slow</td><td>Lower the depth or the number of games at once, or analyze in rounds.</td></tr>
+</table>
+</section>
+<section class="parte" id="glossary">
+<h1>11. Glossary</h1>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Engine</td><td>A program that calculates moves and evaluates positions.</td></tr>
+<tr><td>PGN</td><td>The standard text format for games.</td></tr>
+<tr><td>FEN</td><td>One line of text describing a position.</td></tr>
+<tr><td>cp (centipawn)</td><td>A hundredth of a pawn. 100 cp is one pawn.</td></tr>
+<tr><td>Depth</td><td>How many half-moves ahead the engine looks. Deeper is slower.</td></tr>
+<tr><td>PGN evaluation</td><td>The one that came in the file, from another program or the site.</td></tr>
+<tr><td>Your engine’s analysis</td><td>Done by BlunderFind; adds the best move and the top 3.</td></tr>
+<tr><td>Estimated accuracy</td><td>A number from 0 to 100 summarising move quality. An estimate.</td></tr>
+<tr><td>Undefended piece</td><td>A piece no other piece of yours protects.</td></tr>
+<tr><td>Allowed tactic</td><td>Your move gave the opponent a capture or check that wins something.</td></tr>
+<tr><td>BASE</td><td>The weak spot that affected the most of your games.</td></tr>
+<tr><td>Time control</td><td>Each player’s time: “5+3” is 5 minutes plus 3 seconds per move.</td></tr>
+</table>
+</section>
+<section class="parte" id="notice">
+<h1>12. Use, privacy and license</h1>
+<h2>It is a support tool</h2><p>BlunderFind shows <b>where</b> and <b>how often</b> a pattern appears, not <b>why</b>. Evaluations come from an engine with a depth limit: a deeper reading can change the judgement of a move. Few games give a fragile diagnosis. The program promises no rating gain and does not replace a coach.</p><h2>Privacy</h2><p>No account, no telemetry, no cloud. The program does not update itself. Games, analyses and notes stay on your computer. The files <b>you</b> export (PGN with notes, backup, report) contain your data: mind who you send them to. If you keep the data folder inside a cloud service, that service will copy it.</p><h2>How it was made</h2><p>The program was developed by its author with the help of an AI coding assistant (Claude, by Anthropic). While running, it <b>uses no generative AI</b>. The engines you connect are yours and may use neural networks inside.</p><h2>License and thanks</h2><p>Free software, under GPL-3.0-or-later. It uses the chessground board (Lichess), chess.js rules and Electron, and talks to Stockfish, Lc0, Maia and Patricia. The idea came from using Lucas Chess, by Lucas Monge; this is an independent project, not affiliated with it.</p>
+</section>
+</body>
+</html>

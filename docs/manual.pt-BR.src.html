@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual do Usuário — BlunderFind</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.55; color: #1d1d1b; margin: 0; }
+  h1 { font-size: 19pt; color: #2f6f4f; border-bottom: 2px solid #2f6f4f; padding-bottom: 4px; margin: 0 0 12px; break-after: avoid; }
+  h2 { font-size: 13.5pt; color: #2f6f4f; margin: 18px 0 6px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12px 0 4px; break-after: avoid; }
+  p, ul, ol, table { margin: 0 0 9px; }
+  li { margin-bottom: 3px; }
+  .parte { break-before: page; }
+  figure { margin: 10px 0 14px; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #cfccc3; border-radius: 6px; }
+  figcaption { font-size: 9pt; color: #6b6a65; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #cfccc3; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #e3efe8; }
+  .dica { background: #e3efe8; border-left: 4px solid #2f6f4f; padding: 8px 12px; border-radius: 4px; margin: 0 0 10px; break-inside: avoid; }
+  .cuidado { background: #fdf3e1; border-left: 4px solid #d9731a; padding: 8px 12px; border-radius: 4px; margin: 0 0 10px; break-inside: avoid; }
+  code { font-family: Consolas, monospace; background: #f2f1ec; padding: 0 3px; border-radius: 3px; }
+  .capa { height: 240mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .capa img { width: 150px; margin-bottom: 24px; }
+  .capa .nome { font-size: 40pt; font-weight: 800; color: #2f6f4f; }
+  .capa .sub { font-size: 15pt; margin-top: 6px; }
+  .capa .versao { margin-top: 60px; color: #6b6a65; }
+  .indice a { color: #1d1d1b; text-decoration: none; }
+  .indice > ol > li { margin-top: 7px; font-weight: 700; }
+  .indice ul { font-weight: 400; list-style: none; padding-left: 14px; margin: 2px 0 0; }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <img src="../assets/icone.png" alt="">
+  <div class="nome">BlunderFind</div>
+  <div class="sub">Manual do Usuário</div>
+  <p>Guia simples de cada tela, aba e botão do programa</p>
+  <div class="versao">Versão 0.1 — dezembro de 2026</div>
+</section>
+
+<section class="parte indice">
+<h1>Índice</h1>
+<p>Clique em uma linha para ir à seção.</p>
+<ol>
+  <li><a href="#como">Como usar este manual e ideia geral</a></li>
+  <li><a href="#comecar">Primeiros passos</a><ul><li><a href="#instalar">Instalar e abrir</a></li><li><a href="#engines0">Engines, partidas, seu nome e análise</a></li></ul></li>
+  <li><a href="#partidas">Tela Partidas</a><ul><li><a href="#importar">Importar e colar</a></li><li><a href="#lista">A lista e os filtros</a></li><li><a href="#perfis">Perfis</a></li></ul></li>
+  <li><a href="#partida">Uma partida aberta</a><ul><li><a href="#tabuleiro">Tabuleiro e controles</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#criticos">Momentos críticos e chances não aproveitadas</a></li><li><a href="#lances">Lances e perguntas</a></li><li><a href="#notas">Notas e etiquetas</a></li><li><a href="#ficha">Ficha: editar, exportar e excluir</a></li><li><a href="#anotar">Anotar primeiro</a></li><li><a href="#troca">Trocar anotações com outra pessoa</a></li><li><a href="#zen">Modo Zen e aprofundamento</a></li></ul></li>
+  <li><a href="#jogar">Tela Jogar</a></li>
+  <li><a href="#graficos">Tela Gráficos</a></li>
+  <li><a href="#motores">Tela Engines</a></li>
+  <li><a href="#ajustes">Tela Ajustes</a></li>
+  <li><a href="#dados">Onde ficam os seus dados e como guardar cópia</a></li>
+  <li><a href="#problemas">Problemas comuns</a></li>
+  <li><a href="#glossario">Glossário</a></li>
+  <li><a href="#aviso">Aviso de uso, privacidade e licença</a></li>
+</ol>
+</section>
+
+<section class="parte" id="como">
+<h1>1. Como usar este manual</h1>
+<p>Este documento explica, em linguagem simples, o que cada tela faz e o que significa cada botão. Não é preciso entender de programação. Não precisa ler tudo de uma vez: use o índice.</p>
+<p>Existe também o <b>Manual das descobertas</b> (botão <b>Manual</b>, na barra da esquerda), que trata de outra coisa: o que as suas partidas podem ensinar e como treinar a partir delas.</p>
+<h2>Ideia geral do programa</h2>
+<p>O BlunderFind procura <b>o padrão por trás dos seus erros</b>. Um engine (como o Stockfish) examina as suas partidas, e o programa soma o resultado: onde você perde pontos, que tipo de erro se repete, quantas vantagens escaparam. Tudo roda no seu computador, sem conta e sem enviar nada pela internet.</p>
+<table>
+<tr><th>Tela</th><th>Para quê</th></tr>
+<tr><td><b>Partidas</b></td><td>Importar partidas e estudar uma de cada vez.</td></tr>
+<tr><td><b>Jogar</b></td><td>Jogar contra um engine (Maia, Stockfish e outros).</td></tr>
+<tr><td><b>Gráficos</b></td><td>Ver o padrão somando muitas partidas suas.</td></tr>
+<tr><td><b>Engines</b></td><td>Dizer ao programa onde estão os engines.</td></tr>
+<tr><td><b>Ajustes</b></td><td>Seu nome, idioma, análise, cópia de segurança.</td></tr>
+<tr><td><b>Manual</b></td><td>Abre o Manual das descobertas.</td></tr>
+</table>
+<p>Na parte de baixo da barra da esquerda ficam dois botões: a <b>cor do tabuleiro</b> (verde, marrom, azul) e o <b>tema</b> (escuro, claro, automático). O programa abre no tema escuro; as fotos deste manual usam o claro para facilitar a impressão.</p>
+</section>
+
+<section class="parte" id="comecar">
+<h1>2. Primeiros passos</h1>
+<h2 id="instalar">Instalar e abrir</h2>
+<h3>Windows, pelo arquivo zip</h3>
+<ol>
+<li>Extraia o arquivo <code>BlunderFind-portable.zip</code> numa pasta sua (não rode de dentro do zip).</li>
+<li>Abra <code>BlunderFind.exe</code>.</li>
+<li>Como o programa ainda não tem assinatura digital, o Windows pode mostrar uma tela azul (SmartScreen). Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</li>
+</ol>
+<h3>Linux (64 bits)</h3>
+<ol>
+<li>Extraia <code>BlunderFind-linux-x64.tar.gz</code>.</li>
+<li>Abra com <code>./blunderfind.sh</code>.</li>
+</ol>
+<div class="dica">Para conferir se o arquivo baixado é o original, compare o código SHA-256 dele com o que está no arquivo <code>SHA256SUMS.txt</code> publicado junto. No PowerShell: <code>Get-FileHash .\BlunderFind-portable.zip -Algorithm SHA256</code>.</div>
+
+<h2 id="engines0">Os quatro passos iniciais</h2>
+<ol>
+<li><b>Engines:</b> abra a tela <b>Engines</b> e clique em <b>Escolher pasta de engines…</b>. Os engines não vêm com o programa: baixe, por exemplo, o Stockfish no site oficial dele.</li>
+<li><b>Seu nome:</b> em <b>Ajustes</b>, escreva o nome com que você joga, do jeito que aparece no site. É assim que o programa sabe quais lances são seus.</li>
+<li><b>Partidas:</b> em <b>Partidas</b>, use <b>Importar PGN…</b>.</li>
+<li><b>Análise:</b> em <b>Ajustes → Analisar as partidas mais recentes</b>, escolha quantas. Comece com 200.</li>
+</ol>
+<div class="dica">Ainda sem partidas? Em <b>Ajustes → Partidas de exemplo</b> há umas 20 partidas reais já analisadas, para explorar o programa. Elas não entram nas suas estatísticas.</div>
+<figure><img src="manual-img/ajustes.jpg"><figcaption>Ajustes: nome de jogador, tabuleiro e cópia de segurança.</figcaption></figure>
+</section>
+
+<section class="parte" id="partidas">
+<h1>3. Tela Partidas</h1>
+<figure><img src="manual-img/partidas-vazio.jpg"><figcaption>A tela Partidas sem partida aberta: o lado vermelho e o lado verde.</figcaption></figure>
+
+<h2 id="importar">Importar e colar</h2>
+<table>
+<tr><th>Botão</th><th>O que faz</th></tr>
+<tr><td><b>Importar PGN…</b></td><td>Lê um ou mais arquivos PGN. Arquivos com mais de 30 partidas abrem a tela <b>Escolha o que importar</b>: ritmo, período e mínimo de lances.</td></tr>
+<tr><td><b>Pasta…</b></td><td>Importa todos os PGN de uma pasta.</td></tr>
+<tr><td><b>Colar…</b></td><td>Você cola o texto da partida.</td></tr>
+</table>
+<p>Partidas que você já tem não são repetidas. Partidas muito curtas ficam de fora (o mínimo se muda em Ajustes).</p>
+<h3>O que o Colar aceita</h3>
+<p>Não precisa limpar o texto antes. O programa entende:</p>
+<ul>
+<li>notação com figuras (♘f3) e letras de peça em português (C, T, D, B/A, R);</li>
+<li>texto de e-mail: aspas tortas, números sem ponto, linhas em branco, resposta citada;</li>
+<li>texto sem cabeçalho nenhum;</li>
+<li>só uma posição (FEN): nesse caso ele oferece jogar contra o engine a partir dela.</li>
+</ul>
+<p>Uma única partida colada abre na última posição. Se o texto não disser qual peça se moveu, o programa escolhe uma e <b>avisa</b> para você conferir.</p>
+<figure><img src="manual-img/colar.jpg"><figcaption>A janela Colar PGN.</figcaption></figure>
+
+<h2 id="lista">A lista e os filtros</h2>
+<p>Cada linha mostra os jogadores, o resultado, a data, o número de lances, a origem e a marca <b>analisada</b>. A barra colorida à esquerda indica o seu resultado: <b>verde</b> vitória, <b>vermelha</b> derrota, <b>cinza</b> empate.</p>
+<ul>
+<li><b>Buscar jogador…</b> filtra pelo nome.</li>
+<li>Os dois seletores filtram pela <b>origem</b> (Lichess, Lucas Chess…) e pelo <b>seu resultado</b>.</li>
+<li><b>Tarefa de casa:</b> conta as derrotas sem etiqueta e leva à próxima.</li>
+<li><b>Analisar todas as partidas sem avaliação:</b> analisa tudo o que falta. Pode levar horas.</li>
+<li><b>Aprofundar com o meu engine:</b> opcional, para partidas que só têm a avaliação que veio no arquivo.</li>
+</ul>
+<p>Durante a análise, uma faixa no topo mostra o andamento e o tempo estimado. Você pode cancelar: o que terminou fica salvo.</p>
+
+<h2 id="perfis">Perfis</h2>
+<p>Um perfil é um espaço separado, com partidas, análises, notas e “meus nomes” próprios. Use um para estudar partidas de livros sem misturar com as suas. Escolha o perfil no alto da lista; o botão <b>⋯</b> cria, renomeia e apaga.</p>
+<figure><img src="manual-img/perfis.jpg"><figcaption>Gerenciar perfis.</figcaption></figure>
+</section>
+
+<section class="parte" id="partida">
+<h1>4. Uma partida aberta</h1>
+<h2 id="tabuleiro">Tabuleiro e controles</h2>
+<table>
+<tr><th>Controle</th><th>O que faz</th></tr>
+<tr><td>Setas ◀ ▶ e botões de início e fim</td><td>Andam pelos lances. No teclado: ← → , Home e End.</td></tr>
+<tr><td>⇅ (ou tecla F)</td><td>Vira o tabuleiro.</td></tr>
+<tr><td><b>setas do erro</b></td><td>No lance do erro: <b>verde</b> o melhor lance, <b>amarela</b> o que foi jogado. Na posição seguinte, <b>vermelha</b> o que o adversário podia fazer.</td></tr>
+<tr><td>− e +</td><td>Tamanho do tabuleiro. Ctrl + e Ctrl − ampliam a janela inteira; Ctrl 0 volta.</td></tr>
+<tr><td>Barra ao lado e gráfico embaixo</td><td>Mostram quem está melhor, lance a lance. As linhas vermelhas marcam os erros graves.</td></tr>
+<tr><td><b>Continuar daqui contra a engine</b></td><td>Joga a posição do tabuleiro contra um engine.</td></tr>
+</table>
+<p>Se nenhum dos dois nomes for o seu, aparece o botão <b>Sou eu</b> ao lado de cada jogador: um clique ensina o seu nome ao programa.</p>
+
+<p>A <b>barra amarela</b>, entre as explicações e as abas, pode ser arrastada para cima ou para baixo para dar mais espaço a um lado. Duplo clique volta ao automático, e o programa lembra a posição.</p>
+<h2 id="resumo">Aba Resumo</h2>
+<p>Conta a partida em frases (resultado, o lance que mais pesou, a pior fase) e mostra um <b>cartão para cada jogador</b>: perda média por lance, precisão estimada, quantos lances estavam entre os melhores do engine, imprecisões, erros, erros graves e tempo médio. Abaixo, a perda média por fase.</p>
+<figure><img src="manual-img/resumo.jpg"><figcaption>Resumo, com um cartão por jogador.</figcaption></figure>
+
+<h2 id="criticos">Aba Críticos</h2>
+<p>Lista os momentos que decidiram a partida. Cada cartão tem o símbolo no canto, e um clique leva ao lance.</p>
+<table>
+<tr><th>Símbolo</th><th>Quanto o lance piorou a posição</th></tr>
+<tr><td><b>?!</b> imprecisão</td><td>pelo menos meio peão</td></tr>
+<tr><td><b>?</b> erro</td><td>pelo menos 1 peão</td></tr>
+<tr><td><b>??</b> erro grave</td><td>pelo menos 3 peões</td></tr>
+<tr><td><b>#</b></td><td>mate que você deixou escapar</td></tr>
+</table>
+<p>Quando não há erro claro, a aba mostra os lances que mais custaram.</p>
+<h3>Chances que o adversário deu e você não aproveitou</h3>
+<p>Aparece abaixo dos momentos críticos. Conta como chance o erro dele de 1 peão ou mais, numa posição que não estava perdida para você. Ela é “não aproveitada” quando o seu lance seguinte também é um erro desse tamanho, ou deixa um mate escapar.</p>
+<figure><img src="manual-img/criticos.jpg"><figcaption>Momentos críticos e chances não aproveitadas.</figcaption></figure>
+
+<h2 id="adversario">Aba Adversário</h2>
+<p>Aparece quando o programa sabe qual dos dois jogadores é você (use o botão <b>Sou eu</b> no seu nome) e a partida foi analisada pelo próprio programa. Compara você e o adversário, do lance 11 em diante, sem a abertura: perda média por lance, quantos lances foram a 1ª escolha do engine ou ficaram entre as 3 melhores, erros graves, tempo mediano por lance e a variação desse tempo.</p>
+<p>O veredito é simples. Um <b>erro grave dele numa posição que não estava perdida</b> (perdeu 2 peões ou mais) é sinal de humano, ainda mais se veio tarde, a partir do lance 25. Não ter erro nenhum <b>não diz nada</b>: muita gente joga limpo. Com poucos lances depois da abertura, a aba só avisa que não dá para dizer.</p>
+<div class="cuidado">São <b>sinais, não prova</b>. Só o site, com muito mais dados, pode dizer se alguém usou engine. Não acuse ninguém com base nesta aba.</div>
+<h2 id="lances">Aba Lances e perguntas sobre o lance</h2>
+<p>A lista de lances traz ao lado uma <b>palavra</b> sobre a posição depois de cada lance (“um pouco melhor”, “perdendo”…), do ponto de vista de quem está embaixo no tabuleiro. Num erro, o comentário aparece no alto, junto com as <b>perguntas</b>:</p>
+<ul>
+<li>Foi erro mesmo? Quanto custou?</li>
+<li>O que eu devia ter jogado?</li>
+<li>Por que não este lance?</li>
+<li>Por que o lance do engine era melhor?</li>
+<li>O que o adversário pode fazer agora?</li>
+</ul>
+<p>As respostas saem do cálculo do engine e das regras do xadrez, não de um texto inventado: a mesma posição dá sempre a mesma resposta. Quando nenhum jogador é você, os textos dizem “as brancas” e “as pretas”.</p>
+<figure><img src="manual-img/lances.jpg"><figcaption>Lances com as palavras e o comentário.</figcaption></figure>
+<figure><img src="manual-img/perguntas.jpg"><figcaption>Uma pergunta aberta, com a resposta.</figcaption></figure>
+
+<p>Quando a resposta do adversário não captura nada nem dá xeque, mas <b>ataca uma peça sua</b>, a explicação diz qual é a peça, se ela ficou sem casa segura e se foi o seu próprio lance que tirou uma retirada.</p>
+<h2 id="notas">Aba Notas</h2>
+<p>Marque <b>etiquetas</b> (tática permitida, peças soltas, teoria de abertura…), escreva em <b>Minhas anotações</b> e guarde, se quiser, o link e o resumo do Take Take Take. O programa pode <b>sugerir</b> uma etiqueta a partir do erro decisivo; ela só é aplicada se você clicar.</p>
+<figure><img src="manual-img/notas.jpg"><figcaption>Etiquetas e anotações.</figcaption></figure>
+
+<h2 id="ficha">Aba Ficha</h2>
+<p>Mostra os dados da partida e três botões:</p>
+<ul>
+<li><b>Editar dados:</b> nomes, evento, data (ano.mês.dia) e resultado. A análise e as notas acompanham a partida.</li>
+<li><b>Exportar com minhas notas:</b> salva um arquivo PGN com as suas notas dentro.</li>
+<li><b>Excluir esta partida:</b> pede confirmação. Não dá para desfazer.</li>
+</ul>
+<figure><img src="manual-img/ficha.jpg"><figcaption>Ficha da partida.</figcaption></figure>
+
+<h2 id="anotar">Anotar primeiro, conferir depois</h2>
+<p>Pense antes de ver a resposta do computador.</p>
+<ol>
+<li>Clique no botão azul <b>Anotar primeiro</b>. Tudo o que o engine diz fica escondido.</li>
+<li>Vá até um lance.</li>
+<li>Escreva o que você pensou. Poucas palavras bastam: <i>“não olhei o bispo”</i>. A nota é salva sozinha.</li>
+<li>Teste-se: clique em <b>O que eu jogaria agora?</b> e faça o lance no tabuleiro. O programa diz se acertou. Acertou? O botão opcional <b>Continuar: e depois da resposta?</b> mostra a resposta do adversário e pede o seu próximo lance.</li>
+<li>Travou? Clique em <b>Quero uma dica</b>. Vem uma pergunta, não a resposta.</li>
+<li>Clique no botão amarelo <b>Mostrar / conferir com o engine</b>. O tabuleiro volta para antes do seu lance, com uma seta verde para o melhor lance e uma amarela para o que você jogou.</li>
+</ol>
+<figure><img src="manual-img/anotar.jpg"><figcaption>Anotando antes de ver a resposta.</figcaption></figure>
+<h2 id="troca">Trocar anotações com outra pessoa</h2>
+<ol>
+<li>Cada um abre a partida, usa <b>Anotar primeiro</b> e escreve o que pensou.</li>
+<li>Na aba <b>Ficha</b>, <b>Exportar com minhas notas</b> e envie o arquivo para o outro.</li>
+<li>Ao receber, use <b>Importar PGN…</b>. A partida não é duplicada, e as notas do outro aparecem ao lado das suas, em cada lance.</li>
+</ol>
+<div class="cuidado">Vão no arquivo as notas por lance <b>e o campo Minhas anotações</b>. Se esse campo tiver algo particular, apague antes de enviar. A análise do engine e as etiquetas não vão. Quem não usa o BlunderFind lê as notas como comentários no Lichess.</div>
+
+<h2>Sem partida aberta: o lado vermelho e o lado verde</h2>
+<p>O botão vermelho <b>Fechar partida</b>, ao lado do Zen, fecha a partida. Sem partida aberta, a tela mostra o <b>lado vermelho</b> no meio (o que corrigir) e o <b>lado verde</b> à direita (o que aproveitar).</p>
+<h3>Faça isto agora</h3>
+<p>No alto de cada lado há um cartão com <b>uma única coisa</b> para treinar: a pergunta para se fazer na hora de jogar, uma explicação curta da palavra (tática, peça solta, mate ou posição) e três partidas suas para hoje.</p>
+<ul>
+<li><b>Vermelho, Pare de perder por um lance só:</b> o motivo mais comum nas derrotas decididas por um lance.</li>
+<li><b>Verde, Feche as partidas que você está ganhando:</b> o motivo mais comum nas grandes vantagens que não viraram vitória. Mostra também a meta escolhida em <b>E se você convertesse mais?</b></li>
+</ul>
+<ol>
+<li>Clique numa das três partidas. Ela abre no momento do erro, com a avaliação escondida.</li>
+<li>Pense, escolha o seu lance e só então confira. Esta é a primeira fase: <b>não errar</b>.</li>
+<li>Segunda fase, opcional: quando acertar, <b>Continuar: e depois da resposta?</b> faz o adversário responder e pede o seu próximo lance. É para <b>calcular</b>. Se não achar, <b>Mostrar o lance</b> desenha a seta verde. Precisa de um engine de análise configurado.</li>
+<li>A partida aberta ganha um ✓. As três são as mesmas o dia todo; em outro dia, as já abertas dão lugar a outras.</li>
+</ol>
+<div class="dica">Escolha <b>um</b> dos lados, o que der mais vontade. Os dois podem pedir a mesma pergunta; o que muda é o momento de fazer. Os cartões precisam de partidas suas analisadas pelo próprio programa.</div>
+<div class="cuidado">O programa olha só a primeira resposta do adversário. Um golpe que só aparece dois lances depois é contado como <b>posição piorou</b>. E um golpe do adversário <b>não é sinal de engine</b>: qualquer pessoa pode dar um xeque ou capturar uma peça.</div>
+<h3>Os outros cartões</h3>
+<ul>
+<li><b>No vermelho:</b> <b>Tarefa de casa</b> (suas derrotas ainda sem etiqueta), <b>Erros que você podia ter visto</b> e <b>Seu ponto fraco principal</b>.</li>
+<li><b>No verde:</b> <b>O que você já faz bem</b>, <b>Desafio de hoje</b> (um dos seus erros que dava para evitar; aparece depois que você usa a busca de erros que podia ter visto) e <b>Como você está evoluindo</b>.</li>
+</ul>
+<h2 id="zen">Modo Zen</h2>
+<p>O botão amarelo <b>Zen</b> esconde a lista de partidas e dá mais espaço às explicações. Em cima ficam abas amarelas: <b>Momentos críticos</b>, <b>Mates perdidos</b>, <b>Chances não aproveitadas</b> e <b>Perguntas</b>. Clique de novo no Zen para voltar.</p>
+<figure><img src="manual-img/zen.jpg"><figcaption>Modo Zen.</figcaption></figure>
+<h2>Aprofundar lances críticos</h2>
+<p>Embaixo do tabuleiro, o programa relê só os lances críticos com uma busca mais funda (profundidade 22 por padrão) e diz se confirma, suaviza ou agrava a primeira leitura. Leva alguns minutos por partida.</p>
+</section>
+
+<section class="parte" id="jogar">
+<h1>5. Tela Jogar</h1>
+<p>Escolha o <b>adversário</b> (a Maia imita jogadores humanos de cada nível), a <b>sua cor</b> e o <b>tempo</b>. Para outros engines há a opção de força (Elo). Marque <b>Analisar a partida quando terminar</b> se quiser. Clique em <b>Começar partida</b>.</p>
+<ul>
+<li>Para jogar um lance, clique na peça e depois na casa (ou arraste).</li>
+<li><b>Desistir</b> grava a partida como derrota. <b>Abandonar sem salvar</b> não grava nada.</li>
+<li>A partida terminada vai para a lista, com o tempo de cada lance.</li>
+</ul>
+<p>Não há jogo contra outra pessoa: para isso existem os sites de xadrez.</p>
+<figure><img src="manual-img/jogar.jpg"><figcaption>Preparando uma partida contra a Maia.</figcaption></figure>
+</section>
+
+<section class="parte" id="graficos">
+<h1>6. Tela Gráficos</h1>
+<p>Soma <b>muitas partidas suas</b>. Só entram partidas em que um dos nomes é o seu. No alto, os filtros: origem, cor, período, adversário e a opção de incluir partidas de treino. Ao lado de muitos números há um <b>›</b> ou um botão <b>Ver as partidas</b>, que abre exatamente as partidas que formam o número.</p>
+<p>Os Gráficos têm três abas: <b>Visão geral</b> (o lado vermelho e o lado verde, rating e números), <b>Erros para estudar</b> (de onde veio o golpe, onde estava o presente, os erros que você podia ter visto, as chances e a conversão) e <b>Evolução</b> (fases, ritmo, mês a mês e aberturas). Os filtros do alto valem para as três. Em <b>Erros para estudar</b>, cada assunto fica numa sub-aba: <b>O golpe</b>, <b>O presente</b>, <b>Dava para ver</b>, <b>Chances perdidas</b> e <b>Vantagens</b>.</p>
+<h2>O BASE do seu jogo</h2>
+<p>É o ponto fraco que <b>afetou mais partidas</b>, escolhido entre: perder por um erro só; não converter vantagens; deixar mates escaparem; errar mais quando joga rápido; uma abertura que custa partidas. Abaixo vêm os outros achados, inclusive a fase mais fraca e as desistências em posições não perdidas. O diagnóstico aparece a partir de 10 partidas e fica mais firme com 50 ou mais.</p>
+<figure><img src="manual-img/graficos1.jpg"><figcaption>O lado vermelho, o lado verde e o que fazer agora.</figcaption></figure>
+<h2>O lado vermelho e o lado verde</h2>
+<p>No alto da <b>Visão geral</b> há dois cartões grandes, um ao lado do outro. O <b>vermelho</b> é o BASE: onde você mais perde. O <b>verde</b>, <b>O lado forte do seu jogo</b>, mostra o que você já faz bem: chances aproveitadas, grandes vantagens que viraram vitória, partidas sem erro grave e partidas seguradas contra muito mais fortes. O <b>›</b> abre as partidas de cada linha.</p>
+<p>Embaixo de cada cartão grande fica o <b>Faça isto agora</b> do mesmo lado, igual ao da tela Partidas. Ele usa todas as suas partidas, mesmo quando há filtros escolhidos no alto.</p>
+<p>O botão amarelo <b>Ver em detalhes</b>, no meio, abre duas colunas. Na vermelha, os outros pontos fracos. Na verde, um cartão para o que <b>faltou</b> em cada hábito, dividido por tipo de erro (peça solta, tática permitida, perigo de mate, a posição piorou), do mais comum para o menos comum. É a ordem em que vale a pena estudar.</p>
+<div class="dica">Nas chances não aproveitadas, o tipo é o do <b>seu lance</b> que as desperdiçou. Nos outros cartões, é o do <b>erro mais pesado da partida</b>, que nem sempre é o lance que decidiu: abra algumas partidas para conferir.</div>
+<h3>E se você convertesse mais?</h3>
+<p>Mostra o que mudaria no aproveitamento e na <b>força estimada</b> se você vencesse mais das partidas em que teve grande vantagem (+3 ou mais). Na última linha, escolha a meta na caixinha (sempre em centenas, acima da sua força atual); o programa guarda a escolha. O cartão fica na coluna que estiver mais curta, porque não é de um lado só.</p>
+<div class="cuidado">É uma estimativa aproximada pela fórmula de Elo, contra os mesmos adversários. <b>Não é o rating do site</b> e não é promessa. Use a porcentagem de vantagens vencidas como termômetro.</div>
+<h3>As listas de partidas</h3>
+<p>Toda lista aberta pelos cartões começa com 10 partidas. No alto dela você escolhe quantas mostrar e filtra por resultado e por tipo de erro.</p>
+<h2>Fases, conversão e ritmo</h2>
+<ul>
+<li><b>Perda média por fase:</b> quanto os seus lances pioram a posição, em centésimos de peão (cp). Menor é melhor.</li>
+<li><b>Vantagens que viram vitória:</b> quantas vezes você chegou a +3 e venceu; os mates perdidos; e as chances do adversário que passaram.</li>
+<li><b>O quanto você joga rápido:</b> precisa de partidas com relógio. Mostra como os lances e os erros graves se dividem por tempo gasto.</li>
+</ul>
+<figure><img src="manual-img/graficos2.jpg"><figcaption>Conversão e ritmo.</figcaption></figure>
+<h2>De onde veio o golpe e onde estava o presente</h2>
+<p>Na aba <b>Erros para estudar</b>, as sub-abas <b>O golpe</b> e <b>O presente</b> respondem <b>para onde olhar</b>. Cada uma aparece quando há pelo menos 10 casos.</p>
+<ul>
+<li><b>De onde veio o golpe:</b> nas derrotas decididas por um lance, onde o adversário bateu: na peça que você tinha acabado de mover, em outra peça ou no seu rei. O <b>›</b> abre as partidas.</li>
+<li><b>Onde estava o presente:</b> nas chances que você deixou passar, o que o melhor lance fazia: capturar, dar xeque ou um lance calmo. O <b>›</b> abre a sub-aba <b>Chances perdidas</b> já filtrada, com o melhor lance escondido. São <b>lances que você não viu</b>: os que você acertou não entram, nem nos tipos nem nos nomes. A porcentagem diz quantas vezes cada um escapou, não quanto você ganharia.</li>
+</ul>
+<p>Os dois cartões têm o bloco <b>Tinha nome?</b>, com as quatro táticas clássicas:</p>
+<table>
+<tr><td><b>Garfo</b></td><td>Uma peça ataca duas ao mesmo tempo.</td></tr>
+<tr><td><b>Cravada</b></td><td>A peça não pode (ou não deve) sair, porque atrás dela há uma maior.</td></tr>
+<tr><td><b>Espeto</b></td><td>A peça maior está na frente, sai, e a de trás cai.</td></tr>
+<tr><td><b>Ataque descoberto</b></td><td>Uma peça sai da frente e abre um segundo ataque.</td></tr>
+</table>
+<div class="dica">Cada cartão termina num quadro amarelo com três perguntas. Leve <b>uma</b> para a próxima partida.</div>
+<div class="cuidado">Os nomes saem das regras do xadrez, e o programa prefere não dar nome a dar o errado: a maioria dos casos fica sem nome, e uma tática sem nome continua sendo tática. Só a cravada criada pelo lance é contada, não a que já estava no tabuleiro. Um lance calmo que não ataca nada pede cálculo.</div>
+<figure><img src="manual-img/golpe.jpg"><figcaption>De onde veio o golpe.</figcaption></figure>
+<h2>Erros que você podia ter visto</h2>
+<p>Uma lista de erros seus que dava para evitar olhando com mais atenção. São bons para estudar primeiro.</p>
+<ol>
+<li>Abra <b>Gráficos</b>, a aba <b>Erros para estudar</b> e a sub-aba <b>Dava para ver</b>.</li>
+<li>Clique em <b>Procurar</b> e espere.</li>
+<li>Escolha um erro e clique em <b>Abrir</b>.</li>
+<li>Pense antes: escreva o que você viu. Depois, confira com o engine.</li>
+</ol>
+<p>Comece com poucos de cada vez: três já bastam.</p>
+<p>Na sub-aba <b>Chances perdidas</b>, <b>Chances que você deixou passar</b> lista os erros claros do adversário que o seu lance seguinte não aproveitou, com <b>Mostrar</b> para ver o melhor lance e <b>Abrir</b> para ir à partida. A caixinha <b>Presente</b> filtra a lista por tipo.</p>
+<div class="dica"><b>Para quem quiser mudar:</b> as datas escolhem o período. Em <b>Comparar com</b>, deixe <b>Automático</b>; um número maior compara você com jogadores mais fortes. É preciso ter o Maia entre as engines e partidas já analisadas. A lista é uma estimativa.</div>
+<h2>Evolução, aberturas e relatório</h2>
+<p>A aba <b>Evolução</b> tem seis abas pequenas, em amarelo:</p>
+<ul>
+<li><b>Estou melhorando?</b>: mês a mês, quanto você perde por lance e quantos erros graves faz por partida. Diz em uma frase se os últimos 3 meses foram melhores, parecidos ou piores que os 3 anteriores. Menor é melhor. Precisa de pelo menos dois meses com 10 partidas analisadas cada. A tabela traz também o <b>seu rating</b> e o <b>rating dos adversários</b>, e, abaixo, a <b>perda por força do adversário</b>: partidas, parte do total, perda média e erros graves contra adversários muito mais fracos, mais fracos, parecidos, mais fortes e muito mais fortes. Se a perda é parecida em todas as faixas, o seu jogo não desmorona contra quem é mais forte.</li>
+<li><b>Por fase</b>, <b>Ritmo</b>, <b>Resultado por mês</b> e <b>Aberturas</b>: os quadros de antes, cada um na sua aba.</li>
+<li><b>Adversários</b>: lê o adversário em todas as partidas analisadas e tira da lista as que mostram sinal de humano (erro grave numa posição que não estava perdida). O que sobra é uma lista curta para olhar, com as mais próximas do engine primeiro. Não ter erro grave <b>não é prova</b> de engine.</li>
+</ul>
+<p>A evolução mostra o aproveitamento mês a mês. A tabela de aberturas mostra partidas, vitórias, empates e derrotas por abertura e cor. O botão <b>Relatório</b> monta uma página com o essencial e os momentos mais pesados desenhados no tabuleiro, para imprimir ou salvar em PDF.</p>
+<figure><img src="manual-img/graficos3.jpg"><figcaption>Evolução e aberturas.</figcaption></figure>
+</section>
+
+<section class="parte" id="motores">
+<h1>7. Tela Engines</h1>
+<p>O programa conversa com qualquer engine no padrão UCI (Stockfish, Lc0, Maia, Patricia…).</p>
+<ul>
+<li><b>Escolher pasta de engines…:</b> o programa procura, confirma e lista cada um. As redes da Maia viram um engine por nível.</li>
+<li><b>Procurar de novo:</b> depois de acrescentar arquivos na pasta.</li>
+<li><b>Adicionar engine…:</b> um arquivo específico.</li>
+<li><b>Testar</b> e <b>Remover</b>, em cada linha.</li>
+</ul>
+<figure><img src="manual-img/engines.jpg"><figcaption>Engines encontrados.</figcaption></figure>
+</section>
+
+<section class="parte" id="ajustes">
+<h1>8. Tela Ajustes</h1>
+<table>
+<tr><th>Seção</th><th>O que faz</th></tr>
+<tr><td>Manuais</td><td>Abrem o Manual das descobertas e este manual em PDF.</td></tr>
+<tr><td>Idioma</td><td>Português, inglês ou o do sistema.</td></tr>
+<tr><td>Seus nomes de jogador</td><td>Todos os nomes com que você joga, separados por vírgula.</td></tr>
+<tr><td>Tabuleiro</td><td>Tamanho, e se mostra para onde a peça pode ir (desligado é treino sem dicas).</td></tr>
+<tr><td>Mudar de computador</td><td>Salva e restaura um arquivo de cópia de segurança.</td></tr>
+<tr><td>Importando partidas</td><td>Mínimo de lances por jogador.</td></tr>
+<tr><td>Dados complementares</td><td>Acrescenta os tempos de relógio de um arquivo do Lichess.</td></tr>
+<tr><td>Partidas de exemplo</td><td>Carrega partidas para experimentar.</td></tr>
+<tr><td>Trazer o ChessLog</td><td>Importa o backup do ChessLog local.</td></tr>
+<tr><td>Análise das partidas</td><td>Engine, profundidade, linhas por posição e quantas partidas ao mesmo tempo.</td></tr>
+<tr><td>Analisar as partidas mais recentes</td><td>Escolhe quantas analisar, das mais novas para as mais antigas.</td></tr>
+</table>
+<figure><img src="manual-img/ajustes2.jpg"><figcaption>Mais opções de Ajustes.</figcaption></figure>
+</section>
+
+<section class="parte" id="dados">
+<h1>9. Onde ficam os seus dados e como guardar cópia</h1>
+<table>
+<tr><th>Como você abre o programa</th><th>Onde ficam os dados</th></tr>
+<tr><td>Zip (Windows) ou pacote Linux</td><td>Na pasta <code>data</code>, ao lado do programa. Levar a pasta inteira leva tudo.</td></tr>
+<tr><td>A partir do código, no Windows</td><td><code>%APPDATA%\blunderfind</code></td></tr>
+</table>
+<div class="cuidado">Na versão em zip, <b>não apague a pasta antiga</b> ao atualizar sem antes copiar a subpasta <code>data</code>.</div>
+<p>Para fazer cópia ou mudar de computador: <b>Ajustes → Mudar de computador → Salvar um arquivo de backup</b>. No outro, <b>Restaurar</b>. Restaurar não apaga nada: junta ao que já existe. Vão partidas, análises, notas, etiquetas, relógios e ajustes; os engines não vão.</p>
+<div class="cuidado">A cópia de segurança é do <b>perfil que está aberto</b>. Se você usa mais de um perfil, faça uma para cada.</div>
+</section>
+
+<section class="parte" id="problemas">
+<h1>10. Problemas comuns</h1>
+<table>
+<tr><th>O que acontece</th><th>O que fazer</th></tr>
+<tr><td>Os gráficos aparecem vazios</td><td>Confira seu nome em Ajustes e se o perfil aberto é o das suas partidas.</td></tr>
+<tr><td>“Nenhum engine encontrado”</td><td>Em Engines, escolha a pasta certa.</td></tr>
+<tr><td>Não aparecem erros na partida</td><td>Ela não tem avaliação: clique em Analisar esta partida.</td></tr>
+<tr><td>A lista de partidas sumiu</td><td>O modo Zen está ligado: clique no botão Zen.</td></tr>
+<tr><td>O lance não entra no tabuleiro</td><td>Clique uma vez na peça e uma vez na casa. Se persistir, use − e + no tamanho do tabuleiro.</td></tr>
+<tr><td>A primeira abertura dos Gráficos demora</td><td>Ele calcula o perfil uma vez; depois é rápido.</td></tr>
+<tr><td>A análise está lenta</td><td>Diminua a profundidade ou o número de partidas simultâneas, ou analise em rodadas.</td></tr>
+</table>
+</section>
+
+<section class="parte" id="glossario">
+<h1>11. Glossário</h1>
+<table>
+<tr><th>Termo</th><th>Significado</th></tr>
+<tr><td>Engine</td><td>Programa que calcula lances e avalia posições.</td></tr>
+<tr><td>PGN</td><td>Formato de texto padrão para guardar partidas.</td></tr>
+<tr><td>FEN</td><td>Uma linha de texto que descreve uma posição.</td></tr>
+<tr><td>cp (centipeão)</td><td>Um centésimo de peão. 100 cp valem um peão.</td></tr>
+<tr><td>Profundidade</td><td>Quantos meios-lances à frente o engine examina. Mais fundo é mais lento.</td></tr>
+<tr><td>Avaliação do PGN</td><td>A que veio dentro do arquivo, feita por outro programa ou pelo site.</td></tr>
+<tr><td>Análise do seu engine</td><td>A feita pelo BlunderFind; acrescenta o melhor lance e o top 3.</td></tr>
+<tr><td>Precisão estimada</td><td>Número de 0 a 100 que resume a qualidade dos lances. É uma estimativa.</td></tr>
+<tr><td>Peça sem defesa</td><td>Peça que nenhuma outra sua protege.</td></tr>
+<tr><td>Tática permitida</td><td>O seu lance deu ao adversário uma captura ou um xeque que ganha algo.</td></tr>
+<tr><td>BASE</td><td>O ponto fraco que afetou mais das suas partidas.</td></tr>
+<tr><td>Ritmo</td><td>O tempo de cada jogador: “5+3” são 5 minutos mais 3 segundos por lance.</td></tr>
+</table>
+</section>
+
+<section class="parte" id="aviso">
+<h1>12. Aviso de uso, privacidade e licença</h1>
+<h2>É uma ferramenta de apoio</h2>
+<p>O BlunderFind mostra <b>onde</b> e <b>quantas vezes</b> um padrão aparece, não <b>por quê</b>. As avaliações vêm de um engine, com um limite de profundidade: uma leitura mais funda pode mudar o julgamento de um lance. Poucas partidas dão um diagnóstico frágil. O programa não promete melhora de rating e não substitui um treinador.</p>
+<h2>Privacidade</h2>
+<p>Sem conta, sem telemetria e sem nuvem. O programa não se atualiza sozinho. As partidas, análises e notas ficam no seu computador. Os arquivos que <b>você</b> exporta (PGN com notas, cópia de segurança, relatório) contêm os seus dados: cuide de para quem os envia. Se você guardar a pasta de dados dentro de um serviço de nuvem, esse serviço vai copiá-la.</p>
+<h2>Como foi feito</h2>
+<p>O programa foi desenvolvido pelo autor com a ajuda de um assistente de programação com IA (Claude, da Anthropic). Quando está rodando, <b>não usa IA generativa</b>. Os engines que você conecta são seus e podem usar redes neurais por dentro.</p>
+<h2>Licença e agradecimentos</h2>
+<p>Software livre e gratuito, sob a licença GPL-3.0-or-later. Usa o tabuleiro chessground (Lichess), as regras de chess.js e o Electron, e conversa com Stockfish, Lc0, Maia e Patricia. A ideia nasceu do uso do Lucas Chess, de Lucas Monge; é um projeto independente, sem vínculo com ele.</p>
+</section>
+</body>
+</html>

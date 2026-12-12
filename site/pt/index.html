@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BlunderFind — uma interface de xadrez que encontra o padrão por trás dos seus erros</title>
+<meta name="description" content="Importe suas partidas em PGN e descubra o padrão que mais custa pontos no seu jogo. Grátis e de código aberto.">
+<link rel="icon" href="../img/capivara.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="rascunho">Rascunho privado: esta página ainda não foi publicada e as capturas mostram partidas de teste (algumas com a interface em português, outras em inglês).</div>
+
+<div class="fita"><a href="#" aria-disabled="true" title="O repositório será público no lançamento. Coloque o endereço aqui.">Fork no GitHub</a></div>
+
+<div class="wrap">
+
+  <nav class="idiomas" aria-label="Idioma">
+    <a href="../index.html" hreflang="en">English</a> · <a href="index.html" aria-current="page">Português</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <img class="icone" src="../img/capivara.svg" alt="Mascote do BlunderFind: uma capivara sorridente com um peão na cabeça">
+      <h1>BlunderFind</h1>
+      <p class="sub">Uma interface de xadrez que encontra o padrão por trás dos seus erros graves</p>
+      <p class="versao" style="font-size:15px;margin-top:-8px">Roda no seu computador: sem conta, sem IA na nuvem, sem precisar de internet.</p>
+      <div class="selos">
+        <span class="selo">Grátis e de código aberto</span>
+        <span class="selo">Windows</span>
+        <span class="selo">Linux · em breve</span>
+        <span class="selo">Versão portátil</span>
+        <span class="selo">English e Português</span>
+      </div>
+      <p class="versao">Versão 1.0.0 (pré-lançamento)</p>
+      <p class="intro">Importe qualquer PGN e veja, em um mapa só, o padrão que mais custa pontos no seu jogo. Não é um banco de milhões de partidas: é um relatório sobre as <strong>suas</strong> partidas, feito para quem quer entender os próprios erros.</p>
+      <div class="botoes">
+        <a class="btn primario" href="#baixar">Baixar</a>
+        <a class="btn" href="#descobertas">Ver o que ele faz</a>
+        <a class="btn" href="#manual">Ler o manual</a>
+      </div>
+    </div>
+    <div class="pilha">
+      <div class="moldura a"><img src="../img/partida-claro.png" alt="Partida aberta no lance decisivo, com a seta vermelha mostrando a resposta do adversário"></div>
+      <div class="moldura b"><img src="../img/partida-escuro-marrom.png" alt="Tema escuro com tabuleiro marrom e o resumo da partida" loading="lazy"></div>
+    </div>
+  </header>
+
+  <section id="manual">
+    <div class="guia-destaque">
+      <div>
+        <span class="etiqueta verde-etq">UM GUIA PARA AS SUAS PARTIDAS</span>
+        <h2>O Manual das descobertas</h2>
+        <p>Não é um manual de botões: é um guia sobre o que as suas próprias partidas estão tentando dizer, com exemplos reais e um roteiro de quatro semanas. Uns dez minutos de leitura.</p>
+      </div>
+      <a class="btn primario" href="../../out/manual.pt.html">Ler o manual</a>
+    </div>
+  </section>
+
+  <section id="descobertas">
+    <div class="caixa">
+      <h2>O que ele faz</h2>
+      <p class="legenda">Quatro coisas. Sem botões para decorar.</p>
+      <div class="grade quatro">
+        <article class="cartao">
+          <h3>Encontre</h3>
+          <p>O padrão das suas derrotas. O BASE é um mapa do ponto fraco que mais custa, com a causa em palavras simples.</p>
+          <a href="#base">Ver exemplo →</a>
+        </article>
+        <article class="cartao">
+          <h3>Leia</h3>
+          <p>Um relatório em palavras. Os momentos decisivos com setas no tabuleiro, prontos para imprimir ou salvar em PDF.</p>
+          <a href="#relatorio">Ver exemplo →</a>
+        </article>
+        <article class="cartao">
+          <h3>Pergunte</h3>
+          <p>“Foi erro mesmo?” e “O que eu devia ter jogado?”, respondidas com os números do engine e as regras do xadrez.</p>
+          <a href="#sem-chatbot">Como ele responde →</a>
+        </article>
+        <article class="cartao">
+          <h3>Treine</h3>
+          <p>Recomece da posição em que errou e jogue até o fim contra Maia, Stockfish ou a engine que preferir.</p>
+          <a href="#treino">Ver exemplo →</a>
+        </article>
+      </div>
+      <p class="aviso" style="text-align:center">Também: uma fila de tarefa de casa para etiquetar as derrotas • qualquer engine UCI (Stockfish, Lc0, Maia, Patricia) • qualquer PGN (Lichess, Chess.com, Lucas Chess…) • tema claro e escuro • notas por lance • manual curto</p>
+    </div>
+  </section>
+
+  <section id="base">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta">O BASE DO SEU JOGO</span>
+        <h2>Veja o mapa inteiro, não só o lance.</h2>
+        <p>Quem olha só para o lance da vez fica cego para o padrão. O BlunderFind mede quantas das suas derrotas vêm do mesmo problema e mostra primeiro o que mais pesa.</p>
+        <ul class="lista">
+          <li>Erro único numa posição que ainda estava boa</li>
+          <li>Vantagens grandes que não viram vitória</li>
+          <li>Mates deixados escapar</li>
+          <li>Em que fase da partida você perde mais</li>
+        </ul>
+        <p style="margin-top:14px;color:var(--suave);font-size:14px">O programa mede onde e quantas vezes. Ele mostra o padrão, mas não prova a causa. Essa parte é sua.</p>
+      </div>
+      <div class="moldura"><img src="../img/graficos-base.png" alt="Tela Gráficos com o BASE do jogo em destaque" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="seta">
+    <div class="destaque inverso">
+      <div class="moldura"><img src="../img/partida-claro.png" alt="Momento crítico da partida com a seta vermelha" loading="lazy"></div>
+      <div>
+        <span class="etiqueta verde-etq">DE VERDADE, NÃO DIGITAÇÃO</span>
+        <h2>O erro explicado, com a seta no tabuleiro.</h2>
+        <p>Cada momento crítico mostra quanto o lance custou, qual era o melhor e o que o adversário respondeu. A etiqueta sai da análise e você só confirma.</p>
+        <p>O resumo da partida junta os dois lados: perda média por lance, precisão estimada, lances entre as melhores opções da engine e os erros que decidiram.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="relatorio">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">O RELATÓRIO</span>
+        <h2>Um relatório para imprimir ou salvar em PDF.</h2>
+        <p>Um clique monta o relatório das suas partidas: o ponto fraco principal, os números em palavras e, de cada tipo de erro, os momentos mais pesados desenhados no tabuleiro. A seta verde é o melhor lance do engine e a amarela é o que você jogou.</p>
+        <p>Imprima ou salve em PDF. Ele é montado no seu computador, e as suas partidas não saem dele.</p>
+      </div>
+      <div class="moldura"><img src="../img/relatorio-exemplo.png" alt="Uma página do relatório: os momentos mais pesados de um tipo de erro, cada um num tabuleiro com seta verde para o melhor lance e seta amarela para o lance jogado" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="sem-chatbot">
+    <div class="caixa frase-destaque">
+      <span class="etiqueta verde-etq">SEM CHATBOT</span>
+      <h2>Explicado por regras, não por texto gerado.</h2>
+      <p>O BlunderFind não usa IA generativa. Quando você pergunta “Foi erro mesmo?” ou “O que eu devia ter jogado?”, a resposta é montada com os números que o seu engine calculou e com as regras do xadrez. A mesma posição sempre recebe a mesma resposta, e funciona sem internet.</p>
+      <p>Os engines que você conecta (Stockfish, Lc0, Maia) podem usar redes neurais por dentro. Eles rodam no seu computador, e são seus.</p>
+    </div>
+  </section>
+
+  <section id="treino">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">TREINE DO ERRO</span>
+        <h2>Jogue de novo a posição que você perdeu.</h2>
+        <p>Clique em “Jogar o melhor e continuar contra a engine” e a partida recomeça dali. Tudo é salvo como variante de treino e fica fora das suas estatísticas.</p>
+        <p>Escolha a força: Maia 1100 a 1900 imita jogadores humanos; Stockfish e Lc0 vão até onde você quiser.</p>
+      </div>
+      <div class="moldura"><img src="../img/jogar.png" alt="Tela Jogar contra a engine" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Como funciona</h2>
+      <p class="legenda">Quatro passos, sem conta e sem nuvem.</p>
+      <div class="passos">
+        <div class="passo"><h3>Importe</h3><p>Um PGN, uma pasta inteira ou o texto colado. O programa reconhece a origem sozinho.</p></div>
+        <div class="passo"><h3>Analise</h3><p>Com o seu engine, na profundidade que quiser, ou aproveitando a avaliação que já vem no PGN.</p></div>
+        <div class="passo"><h3>Descubra</h3><p>O BASE, os momentos críticos, as fases e as aberturas que mais custam pontos.</p></div>
+        <div class="passo"><h3>Treine</h3><p>Rejogue o lance decisivo contra a engine e confira se o padrão muda.</p></div>
+      </div>
+      <p class="aviso" style="text-align:center">Suas partidas ficam no seu computador. Nada é enviado para a internet.</p>
+    </div>
+  </section>
+
+  <section id="baixar">
+    <div class="caixa">
+      <h2>Baixar</h2>
+      <p class="legenda">Versão portátil: descompacte e abra, sem instalar.</p>
+      <div class="download">
+        <div class="cartao">
+          <h3>Windows</h3>
+          <small>x86_64 · pacote portátil (.zip)</small>
+          <a class="btn primario" aria-disabled="true">BlunderFind 1.0.0 · em breve</a>
+        </div>
+        <div class="cartao">
+          <h3>Engines (opcional)</h3>
+          <small>Stockfish, Lc0, Maia, Patricia · cada uma com a sua licença</small>
+          <a class="btn" aria-disabled="true">Pacote de engines · em breve</a>
+        </div>
+      </div>
+      <p class="aviso">Pré-lançamento: ainda sem instalador assinado, o Windows pode mostrar um aviso na primeira abertura.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Recursos</h2>
+      <p class="legenda">Código, manual e a história do projeto.</p>
+      <div class="recursos">
+        <a class="btn" href="../../out/manual.pt.html">Manual das descobertas</a>
+        <a class="btn" aria-disabled="true">Repositório · em breve</a>
+        <a class="btn" aria-disabled="true">Notas de versão · em breve</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BlunderFind · Licença GNU GPL v3</p>
+    <p>Criado por Manoale62, a primeira cobaia: as próprias partidas de quem criou são os primeiros testes.</p>
+    <p>Contato: a definir</p>
+  </footer>
+
+</div>
+</body>
+</html>

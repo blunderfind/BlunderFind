@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlunderFind</title>
+  <link rel="stylesheet" href="chessground.base.css">
+  <link rel="stylesheet" href="chessground.cburnett.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!--
+  Screen texts: the English here is only the default; the renderer swaps in the chosen language.
+  data-i18n (text) · data-i18n-html (text with bold) · data-i18n-init (only the first time; the code changes it later)
+  data-i18n-title / -placeholder / -aria-label (attributes) · data-i18n-cap (capitalized first letter) The value of
+  each attribute is a key of src/core/textos/en.ts; the test test/i18n-html.test.ts checks that they exist.
+-->
+<body>
+<div id="app">
+  <nav id="barra" aria-label="Main navigation" data-i18n-aria-label="ui.nav.label">
+    <img class="logo" src="../icone.png" alt="BlunderFind" width="40" height="40">
+    <button type="button" class="nav ativo" data-view="partidas" title="Games" data-i18n-title="ui.nav.games">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="ui.nav.games">Games</span>
+    </button>
+    <button type="button" class="nav" data-view="jogar" title="Play against an engine (Maia, Stockfish…)" data-i18n-title="ui.nav.play.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><span data-i18n="ui.nav.play">Play</span>
+    </button>
+    <button type="button" class="nav" data-view="graficos" title="The big picture of your game: your main weak spot, results, phases and progress" data-i18n-title="ui.nav.charts.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-i18n="ui.nav.charts">Charts</span>
+    </button>
+    <button type="button" class="nav" data-view="motores" title="Engines" data-i18n-title="ui.nav.engines">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-i18n="ui.nav.engines">Engines</span>
+    </button>
+    <button type="button" class="nav" data-view="ajustes" title="Settings: your names and the analysis" data-i18n-title="ui.nav.settings.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span data-i18n="ui.nav.settings">Settings</span>
+    </button>
+    <button type="button" class="nav" data-manual title="Discoveries guide: what your games can show you" data-i18n-title="ui.nav.guide.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span data-i18n="ui.nav.guide">Guide</span>
+    </button>
+    <button type="button" id="btnTabuleiro" class="nav fim" title="Board color (green, brown, blue)" data-i18n-title="ui.nav.board.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg><span id="rotuloTabuleiro">Green</span>
+    </button>
+    <button type="button" id="btnTema" class="nav" title="Switch theme (automatic, light, dark)" data-i18n-title="ui.nav.theme.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="rotuloTema">Auto</span>
+    </button>
+  </nav>
+
+  <main>
+    <div id="faixaAnalise" class="faixa-analise" hidden>
+      <progress id="progAnalise" max="100" value="0"></progress>
+      <span id="textoAnalise"></span>
+      <button id="btnCancelarAnalise" type="button" data-i18n="ui.games.cancel">Cancel</button>
+    </div>
+    <section id="viewPartidas" class="view">
+      <aside id="colLista">
+        <div class="topo">
+          <button id="btnVoltarLista" type="button" class="largo" hidden title="Back to the list of games in Charts (Alt + ← or the mouse back button also work)" data-i18n="ui.games.back_to_list" data-i18n-title="ui.games.back_to_list.tip">‹ Back to the list</button>
+          <div class="perfil-linha">
+            <select id="selPerfil" title="Profile" aria-label="Profile" data-i18n-title="ui.profiles.label"></select>
+            <button id="btnPerfis" type="button" title="Manage profiles" aria-label="Manage profiles" data-i18n-title="ui.profiles.manage">⋯</button>
+          </div>
+          <h2><span data-i18n="ui.games.title">Games</span> <span id="total" class="contagem">0</span></h2>
+          <div class="mini-acoes">
+            <button id="btnArquivos" type="button" class="primario" data-i18n="ui.games.import">Import PGN…</button>
+            <button id="btnPasta" type="button" data-i18n="ui.games.folder">Folder…</button>
+            <button id="btnColar" type="button" data-i18n="ui.games.paste">Paste…</button>
+          </div>
+          <input id="busca" type="search" placeholder="Search player…" aria-label="Search player" data-i18n-placeholder="ui.games.search" data-i18n-aria-label="ui.games.search.aria">
+          <select id="filtroOrigem" aria-label="Filter by source" data-i18n-aria-label="ui.games.filter_source.aria"></select>
+          <select id="filtroMeu" aria-label="Filter by my result" data-i18n-aria-label="ui.games.filter_mine.aria">
+            <option value="todas" data-i18n="ui.games.filter.all">All games</option>
+            <option value="tarefa" data-i18n="ui.games.filter.homework">Homework: losses without a label</option>
+            <option value="derrotas" data-i18n="ui.games.filter.losses">My losses</option>
+            <option value="vitorias" data-i18n="ui.games.filter.wins">My wins</option>
+            <option value="empates" data-i18n="ui.games.filter.draws">My draws</option>
+          </select>
+        </div>
+        <div class="faixa-lista">
+          <button id="btnAnalisarTodas" type="button" class="largo" hidden data-i18n-init="ui.games.analyze_missing">Analyze games without an evaluation</button>
+          <button id="btnAprofundar" type="button" class="largo secundario" hidden title="Optional: the games already have the evaluation from the PGN. Analyzing with your engine adds the best move, the top 3 and the green arrows." data-i18n-init="ui.games.deepen" data-i18n-title="ui.games.deepen.tip">Deepen with my engine</button>
+        </div>
+        <p id="aviso" class="aviso" role="status" hidden></p>
+        <progress id="avisoProg" class="barra-progresso" max="100" value="0" hidden></progress>
+        <div id="vazia" class="vazia vazia-bloco">
+          <img class="mascote" src="capivara.svg" alt="" width="96" height="96">
+          <p data-i18n="ui.games.empty">No games yet. Import a PGN file to get started.</p>
+        </div>
+        <ul id="listaPartidas"></ul>
+      </aside>
+
+      <section id="colTabuleiro">
+        <div id="vazioPartida" class="vazio-centro">
+          <img class="mascote" src="capivara.svg" alt="" width="120" height="120">
+          <p data-i18n="ui.games.pick">Choose a game from the list.</p>
+          <p class="hint" data-i18n="ui.games.keys_hint">Use the ← → arrow keys to step through the moves and F to flip the board.</p>
+        </div>
+        <div id="painelVermelho" class="painel-hoje" hidden>
+          <h2 class="faixa-lado vermelha" data-i18n="ui.side.red">Red side</h2>
+          <p id="colPreparando" class="hint" data-i18n="ui.next.preparing" hidden>Preparing your task for today…</p>
+          <section id="colProximoVermelho" class="proximo-passo lado-vermelho" hidden></section>
+          <div id="tarefaCasa" class="tarefa cartao" hidden>
+            <h3 data-i18n="ui.today.homework">Homework</h3>
+            <span id="tarefaTexto"></span>
+            <progress id="tarefaProg" max="100" value="0"></progress>
+            <button id="btnProximaDerrota" type="button" data-i18n="ui.games.next_loss">Next loss without a label ▶</button>
+          </div>
+          <div class="cartao">
+            <h3 data-i18n="ui.today.seen">Mistakes you could have seen</h3>
+            <p id="textoVistos"></p>
+            <button type="button" data-ir-pagina="graficos" data-ir-aba="estudar" data-ir-est="vistos" data-i18n="ui.today.seen_go">See the list</button>
+          </div>
+          <div class="cartao">
+            <h3 data-i18n="ui.today.pattern">Your main weak spot</h3>
+            <p data-i18n="ui.today.pattern_text">The Charts screen shows which kind of mistake repeats most in your games.</p>
+            <button type="button" data-ir-pagina="graficos" data-ir-aba="geral" data-i18n="ui.today.pattern_go">See it</button>
+          </div>
+        </div>
+        <div id="areaPartida" hidden>
+          <div class="jogador" id="jogadorTopo"><span class="peca"></span><span class="nome"></span><span class="elo"></span><span class="capt cg-wrap"></span><span class="vant"></span><span class="prec"></span></div>
+          <div class="tab-e-barra">
+            <div id="barraAval" title="Evaluation (White at the top of the green bar)" data-i18n-title="ui.games.evalbar.tip"><div id="barraBrancas"></div></div>
+            <div id="tabuleiro"></div>
+          </div>
+          <div class="jogador" id="jogadorBase"><span class="peca"></span><span class="nome"></span><span class="elo"></span><span class="capt cg-wrap"></span><span class="vant"></span><span class="prec"></span></div>
+          <div class="controles">
+            <button type="button" id="btnInicio" title="Start (Home)" data-i18n-title="ui.games.btn_start.tip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M5 5h2.5v14H5zM19 5v14L9 12z"/></svg></button>
+            <button type="button" id="btnAnterior" title="Previous move (←)" data-i18n-title="ui.games.btn_prev.tip">◀</button>
+            <button type="button" id="btnProximo" title="Next move (→)" data-i18n-title="ui.games.btn_next.tip">▶</button>
+            <button type="button" id="btnFim" title="End (End)" data-i18n-title="ui.games.btn_end.tip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M16.5 5H19v14h-2.5zM5 5l10 7L5 19z"/></svg></button>
+            <button type="button" id="btnVirar" title="Flip the board (F)" data-i18n-title="ui.games.btn_flip.tip">⇅</button>
+            <label class="marca-setas" title="On the mistake: green arrow = the best move, yellow = what was played; on the next position, red arrow = what the opponent could do" data-i18n-title="ui.games.arrows.tip"><input type="checkbox" id="chkSetas" checked> <span data-i18n="ui.games.arrows">mistake arrows</span></label>
+            <span class="escala-tab" title="Board size" data-i18n-title="ui.board.size">
+              <button type="button" data-escala="-1" title="Smaller board" data-i18n-title="ui.board.smaller">−</button>
+              <button type="button" data-escala="1" title="Larger board" data-i18n-title="ui.board.larger">+</button>
+            </span>
+            <button type="button" id="btnVoltarJogo" class="btn-voltar" hidden data-i18n="ui.games.back_to_list" title="Back to the list of games in Charts (Alt + ← or the mouse back button also work)" data-i18n-title="ui.games.back_to_list.tip">‹ Back to the list</button>
+            <button type="button" id="btnFechar" class="btn-fechar" data-i18n="ui.games.close" title="Closes this game and goes back to the study cards" data-i18n-title="ui.games.close.tip">Close game</button>
+            <button type="button" id="btnZen" class="btn-zen" aria-pressed="false" title="Zen mode: hides the game list and gives the explanations more room." data-i18n="ui.games.zen" data-i18n-title="ui.games.zen.tip">Zen</button>
+            <button type="button" id="btnCego" class="btn-cego" aria-pressed="false" title="Hides everything the engine says, so you write what you think first" data-i18n="ui.blind.button" data-i18n-title="ui.blind.button.tip">Annotate first, check later</button>
+            <span id="valorAval" class="valor-aval"></span>
+          </div>
+          <div id="areaBaixo">
+            <p id="legendaSetas" class="legenda-setas"></p>
+            <div id="graficoAval" class="grafico" hidden></div>
+            <div class="linha-analise">
+              <p id="fonteAval" class="hint"></p>
+              <button type="button" id="btnAnalisar" data-i18n-init="ui.games.analyze_this">Analyze this game</button>
+            </div>
+            <div id="linhaProfundo" class="linha-analise linha-profundo" hidden>
+              <p class="hint" data-i18n="ui.deep.hint">Reads the critical moves again with a deeper search, to check the first reading.</p>
+              <select id="selProfundidade" aria-label="Depth" title="Search depth: deeper is slower" data-i18n-title="ui.deep.depth.tip">
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="22" selected>22</option>
+                <option value="24">24</option>
+              </select>
+              <button type="button" id="btnAprofundarCriticos" data-i18n="ui.deep.button">Deepen critical moves</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="colAnalise">
+        <div id="painelVazio" class="painel-hoje">
+          <h2 class="faixa-lado verde" data-i18n="ui.side.green">Green side</h2>
+          <section id="colProximo" class="proximo-passo lado-verde" hidden></section>
+          <div class="cartao cartao-forte">
+            <h3 data-i18n="ui.today.strong">What you already do well</h3>
+            <p data-i18n="ui.today.strong_text">The Charts screen also shows your good habits, with the games where they happened.</p>
+            <button type="button" data-ir-pagina="graficos" data-ir-aba="geral" data-i18n="ui.today.strong_go">See them</button>
+          </div>
+          <div id="cartaoDesafio" class="cartao" hidden>
+            <h3 data-i18n="ui.today.challenge">Challenge of the day</h3>
+            <p id="textoDesafio"></p>
+            <button type="button" id="btnDesafio" class="primario" data-i18n="ui.today.challenge_go">Take the challenge</button>
+          </div>
+          <div class="cartao">
+            <h3 data-i18n="ui.today.progress">How you are improving</h3>
+            <p data-i18n="ui.today.progress_text">Compare your recent games with the older ones.</p>
+            <button type="button" data-ir-pagina="graficos" data-ir-aba="evolucao" data-i18n="ui.today.progress_go">See the progress</button>
+          </div>
+          <p class="hint" data-i18n="ui.games.keys_hint">Use the ← → arrow keys to step through the moves and F to flip the board.</p>
+        </div>
+        <div id="painelPartida" hidden>
+          <div id="painelTopo">
+          <div id="caixaCega" class="caixa-cega" hidden>
+            <label id="cegoRotulo" for="txtPensei"></label>
+            <textarea id="txtPensei" rows="4" placeholder="Why did I play this? What did I see, what did I fear?" data-i18n-placeholder="ui.blind.placeholder"></textarea>
+            <p id="cegoContagem" class="hint"></p>
+            <p id="textoDica" class="texto-dica" aria-live="polite" hidden></p>
+            <p id="textoTentativa" class="texto-tentativa" aria-live="polite" hidden></p>
+            <button type="button" id="btnSequencia" class="amarelo" hidden></button>
+            <button type="button" id="btnTentar" data-i18n="ui.try.button">What would I play now?</button>
+            <button type="button" id="btnDica" data-i18n="ui.blind.hint">I want a hint</button>
+            <button type="button" id="btnConferir" class="amarelo" data-i18n="ui.blind.check">Check with the engine</button>
+          </div>
+          <div id="comentarioLance" class="comentario vazio" data-glossario aria-live="polite"></div>
+          <div id="blocoPerguntas" data-topo="">
+            <div id="abasTopo" class="abas abas-topo" role="tablist">
+              <button type="button" class="aba" role="tab" data-topo="critical"></button>
+              <button type="button" class="aba" role="tab" data-topo="mates"></button>
+              <button type="button" class="aba" role="tab" data-topo="chances"></button>
+              <button type="button" class="aba" role="tab" data-topo="questions"></button>
+            </div>
+            <div id="momentosCriticos" class="momentos resumo" data-glossario>
+              <div id="topoCriticos"></div>
+              <div id="topoMates"></div>
+              <div id="topoChances"></div>
+            </div>
+            <div id="perguntasLance" class="perguntas" data-glossario hidden></div>
+          </div>
+          </div>
+          <div class="acoes-posicao">
+            <button type="button" id="btnJogarMelhor" class="primario" hidden></button>
+            <button type="button" id="btnContinuar" title="Plays against the engine from the position on the board" data-i18n="ui.games.continue" data-i18n-title="ui.games.continue.tip">Continue from here against the engine</button>
+          </div>
+          <div id="divisorPainel" class="divisor-painel" role="separator" aria-orientation="horizontal" tabindex="0" title="Drag up or down to share the space; double-click to go back to automatic" data-i18n-title="ui.games.splitter.tip"></div>
+          <div class="abas" role="tablist">
+            <button type="button" id="abaLances" class="aba ativa" role="tab" data-i18n="ui.games.tab.moves">Moves</button>
+            <button type="button" id="abaResumo" class="aba" role="tab" data-i18n="ui.games.tab.summary">Summary</button>
+            <button type="button" id="abaCriticos" class="aba" role="tab" data-i18n="ui.games.tab.critical" hidden>Critical</button>
+            <button type="button" id="abaAdversario" class="aba" role="tab" data-i18n="ui.games.tab.opponent" hidden>Opponent</button>
+            <button type="button" id="abaNotas" class="aba" role="tab" data-i18n="ui.games.tab.notes">Notes</button>
+            <button type="button" id="abaFicha" class="aba" role="tab" data-i18n="ui.games.tab.info">Info</button>
+          </div>
+          <div id="lances" class="lista-lances"></div>
+          <div id="resumoPartida" class="resumo" data-glossario hidden></div>
+          <div id="criticosPartida" class="resumo" data-glossario hidden></div>
+          <div id="fichaPartida" class="ficha" hidden>
+            <dl id="infoPartida"></dl>
+            <div id="editarPartida" class="editar-partida" hidden>
+              <label><span data-i18n="ui.edit.white">White</span><input id="edBrancas" type="text" autocomplete="off" spellcheck="false"></label>
+              <label><span data-i18n="ui.edit.black">Black</span><input id="edPretas" type="text" autocomplete="off" spellcheck="false"></label>
+              <label><span data-i18n="ui.edit.event">Event</span><input id="edEvento" type="text" autocomplete="off" spellcheck="false"></label>
+              <label><span data-i18n="ui.edit.date">Date</span><input id="edData" type="text" placeholder="2026.09.18" autocomplete="off" spellcheck="false"></label>
+              <label><span data-i18n="ui.edit.result">Result</span>
+                <select id="edResultado"><option value="*">*</option><option value="1-0">1-0</option><option value="0-1">0-1</option><option value="1/2-1/2">1/2-1/2</option></select>
+              </label>
+              <div class="linha-botoes">
+                <button type="button" id="btnSalvarEdicao" data-i18n="ui.edit.save">Save</button>
+                <button type="button" id="btnCancelarEdicao" data-i18n="ui.edit.cancel">Cancel</button>
+              </div>
+            </div>
+            <div class="linha-botoes" id="acoesPartida">
+              <button type="button" id="btnEditarPartida" data-i18n="ui.edit.button">Edit details</button>
+              <button type="button" id="btnExportarPartida" title="A PGN file with your notes in it, to compare with someone" data-i18n="ui.share.button" data-i18n-title="ui.share.tip">Export with my notes</button>
+              <button type="button" id="btnExcluirPartida" class="perigo" data-i18n="ui.delete.button">Delete this game</button>
+            </div>
+          </div>
+          <div id="adversarioPartida" class="resumo" data-glossario hidden></div>
+          <div id="notasPartida" class="notas" hidden>
+            <div id="sugestaoEtiqueta" class="sugestao" data-glossario hidden>
+              <p id="sugestaoTexto"></p>
+              <button id="btnAceitarSugestao" type="button" data-i18n="ui.games.use_label">Use this label</button>
+            </div>
+            <h4><span data-i18n="ui.games.labels">Labels</span> <span id="notasSalvo" class="contagem"></span></h4>
+            <div id="chipsEtiquetas" class="chips"></div>
+            <h4 data-i18n="ui.games.my_notes">My notes</h4>
+            <textarea id="txtNotas" rows="5" placeholder="What happened? What would I do differently?" data-i18n-placeholder="ui.games.notes.placeholder"></textarea>
+            <h4>Take Take Take</h4>
+            <input id="tttLink" type="text" placeholder="Link to the game on Take Take Take" data-i18n-placeholder="ui.games.ttt_link.placeholder" autocomplete="off" spellcheck="false">
+            <textarea id="tttTexto" rows="5" placeholder="Summary pasted from Take Take Take" data-i18n-placeholder="ui.games.ttt_text.placeholder"></textarea>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+
+    <section id="viewJogar" class="view" hidden>
+      <div id="gridJogar">
+        <section id="colJogo">
+          <div id="jogoConfig" class="cartao">
+            <h2 data-i18n="ui.play.title">Play against an engine</h2>
+            <div id="jgPosicao" class="aviso" hidden>
+              <b data-i18n="ui.play.from_position">Start from a position:</b> <span id="jgPosicaoTexto"></span>
+              <button id="jgPosicaoLimpar" type="button" data-i18n="ui.play.use_standard">Use the normal starting position</button>
+            </div>
+            <p id="jogoSemMotores" class="aviso erro" hidden data-i18n-html="ui.play.no_engines">No engine found. Open <b>Engines</b> and choose the folder where they are.</p>
+            <div class="campos">
+              <label><span data-i18n="ui.play.opponent">Opponent</span>
+                <select id="jgMotor"></select>
+              </label>
+              <label><span data-i18n="ui.play.color">Your color</span>
+                <select id="jgCor">
+                  <option value="w" data-i18n="ui.play.white">White</option>
+                  <option value="b" data-i18n="ui.play.black">Black</option>
+                  <option value="r" data-i18n="ui.play.random">Random</option>
+                </select>
+              </label>
+              <label><span data-i18n="ui.play.time">Time (minutes + increment)</span>
+                <select id="jgTempo">
+                  <option value="10+6" selected data-i18n="ui.play.time.rapid">10 + 6 (rapid)</option>
+                  <option value="15+10">15 + 10</option>
+                  <option value="5+3" data-i18n="ui.play.time.blitz5">5 + 3 (blitz)</option>
+                  <option value="3+2" data-i18n="ui.play.time.blitz3">3 + 2 (blitz)</option>
+                  <option value="30+0">30 + 0</option>
+                  <option value="sem" data-i18n="ui.play.time.none">No clock</option>
+                </select>
+              </label>
+              <label id="jgEloCampo" hidden><span data-i18n="ui.play.elo">Engine strength (Elo, optional)</span>
+                <input id="jgElo" type="number" min="1000" max="3200" step="50" placeholder="full strength" data-i18n-placeholder="ui.play.elo.placeholder">
+              </label>
+            </div>
+            <label class="marca"><input id="jgAnalisar" type="checkbox" checked> <span data-i18n="ui.play.analyze_after">Analyze the game when it ends</span></label>
+            <p class="hint" data-i18n="ui.play.hint">Maia plays with 1 node, imitating a human player of the chosen level. The game is saved to the game list when it ends.</p>
+            <p id="jgErro" class="aviso erro" hidden></p>
+            <button id="jgComecar" type="button" class="primario grande" data-i18n="ui.play.start">Start game</button>
+          </div>
+
+          <div id="jogoArea" hidden>
+            <div class="jogador" id="jogoTopo"><span class="peca"></span><span class="nome"></span><span class="elo"></span><span class="capt cg-wrap"></span><span class="vant"></span><span class="relogio"></span></div>
+            <div id="tabuleiroJogo"></div>
+            <div class="jogador" id="jogoBase"><span class="peca"></span><span class="nome"></span><span class="elo"></span><span class="capt cg-wrap"></span><span class="vant"></span><span class="relogio"></span></div>
+          </div>
+        </section>
+
+        <aside id="colJogoLances">
+          <p id="jogoStatus" class="status-jogo" data-i18n-init="ui.play.status">Choose an opponent and start.</p>
+          <p class="escala-tab linha-escala"><span data-i18n="ui.board.size">Board size</span>
+            <button type="button" data-escala="-1" title="Smaller board" data-i18n-title="ui.board.smaller">−</button>
+            <button type="button" data-escala="1" title="Larger board" data-i18n-title="ui.board.larger">+</button>
+          </p>
+          <div id="jogoFim" class="comentario" hidden>
+            <p id="jogoFimTexto"></p>
+            <div class="botoes">
+              <button id="jgVer" type="button" data-i18n="ui.play.back_to_list">Back to the game list</button>
+              <button id="jgNova" type="button" class="primario" data-i18n="ui.play.new_game">New game</button>
+            </div>
+          </div>
+          <div id="jogoAcoes" hidden>
+            <button id="jgTentar" type="button" class="primario" hidden data-i18n="ui.play.try_again">Try again</button>
+            <button id="jgDesistir" type="button" data-i18n="ui.play.resign">Resign</button>
+            <button id="jgAbandonar" type="button" title="Leaves the game without saving anything" data-i18n="ui.play.abandon" data-i18n-title="ui.play.abandon.tip">Abandon without saving</button>
+          </div>
+          <h3 data-i18n="ui.play.moves">Moves</h3>
+          <div id="lancesJogo" class="lista-lances"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewGraficos" class="view pagina" data-glossario hidden>
+      <h2><span data-i18n="ui.charts.title">Charts</span> <span id="grContagem" class="contagem"></span> <button type="button" class="link-manual" data-manual title="What each number means and what you can discover" data-i18n="ui.charts.how_to_read" data-i18n-title="ui.charts.how_to_read.tip">How to read this page →</button> <button type="button" id="grRelatorio" class="link-manual" hidden title="A printable report of your game, with the moments that could have gone differently" data-i18n-title="ui.report.button.tip"><svg class="icone-imp" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg> <span data-i18n="ui.report.button">Report</span></button></h2>
+      <div class="filtros-graf">
+        <label><span data-i18n="ui.charts.source">Source</span> <select id="grOrigem"></select></label>
+        <label><span data-i18n="ui.charts.color">Color</span> <select id="grCor"><option value="" data-i18n="ui.charts.color.both">White and Black</option><option value="brancas" data-i18n="ui.charts.color.white">White</option><option value="pretas" data-i18n="ui.charts.color.black">Black</option></select></label>
+        <label><span data-i18n="ui.charts.period">Period</span>
+          <select id="grPeriodo">
+            <option value="" data-i18n="ui.charts.period.all">All time</option>
+            <option value="30" data-i18n="ui.charts.period.30">Last 30 days</option>
+            <option value="90" data-i18n="ui.charts.period.90">Last 90 days</option>
+            <option value="180" data-i18n="ui.charts.period.180">Last 6 months</option>
+          </select>
+        </label>
+        <label><span data-i18n="ui.charts.opponent">Opponent</span> <input id="grAdv" type="search" placeholder="name contains…" data-i18n-placeholder="ui.charts.opponent.placeholder" autocomplete="off"></label>
+        <label class="marca"><input id="grVariantes" type="checkbox"> <span data-i18n="ui.charts.variations">include training variations</span></label>
+      </div>
+      <p id="grCarregando" class="hint" data-i18n="ui.charts.loading">Calculating your profile… (the first time it takes a few seconds)</p>
+      <progress id="grProg" class="barra-progresso" max="100" hidden></progress>
+      <p id="grVazio" class="aviso" hidden></p>
+      <div id="grConteudo" data-mostra="geral" hidden>
+        <div id="grAbas" class="abas" role="tablist">
+          <button type="button" class="aba ativa" role="tab" data-ir="geral" aria-selected="true" data-i18n="ui.charts.tab.geral">Overview</button>
+          <button type="button" class="aba" role="tab" data-ir="mapa" aria-selected="false" data-i18n="ui.charts.tab.mapa">Concept map</button>
+          <button type="button" class="aba" role="tab" data-ir="estudar" aria-selected="false" data-i18n="ui.charts.tab.estudar">Mistakes to study</button>
+          <button type="button" class="aba" role="tab" data-ir="evolucao" aria-selected="false" data-i18n="ui.charts.tab.evolucao">Progress</button>
+        </div>
+        <div id="grEst" class="abas abas-prog" role="tablist" data-aba="estudar">
+          <button type="button" class="aba ativa" role="tab" data-ir-est="golpe" aria-selected="true" data-i18n="ui.charts.est.golpe">The blow</button>
+          <button type="button" class="aba" role="tab" data-ir-est="presente" aria-selected="false" data-i18n="ui.charts.est.presente">The gift</button>
+          <button type="button" class="aba" role="tab" data-ir-est="vistos" aria-selected="false" data-i18n="ui.charts.est.vistos">Could have seen</button>
+          <button type="button" class="aba" role="tab" data-ir-est="chances" aria-selected="false" data-i18n="ui.charts.est.chances">Missed chances</button>
+          <button type="button" class="aba" role="tab" data-ir-est="conversao" aria-selected="false" data-i18n="ui.charts.est.conversao">Advantages</button>
+        </div>
+        <div class="dois-lados" data-aba="geral">
+          <article id="baseHero"></article>
+          <article id="heroVerde" class="base-hero verde" hidden></article>
+        </div>
+        <div class="proximo-dois" data-aba="geral">
+          <section id="grProximoVermelho" class="proximo-passo lado-vermelho" hidden></section>
+          <section id="grProximo" class="proximo-passo lado-verde" hidden></section>
+        </div>
+        <div class="meio-detalhes" data-aba="geral">
+          <button type="button" id="btnDetalhes" class="amarelo" aria-expanded="false" aria-controls="grDetalhes" data-i18n="ui.side.more">See in detail ▼</button>
+        </div>
+        <div id="grDetalhes" class="detalhes-lados" data-aba="geral" hidden>
+          <div class="coluna vermelha">
+            <h3 data-i18n="ui.side.red">Red side</h3>
+            <div id="grOutros" class="outros-achados"></div>
+          </div>
+          <div class="coluna verde">
+            <h3 data-i18n="ui.side.green">Green side</h3>
+            <section id="grSe" class="cartao-graf" hidden></section>
+            <div id="grFaltas" class="outros-achados"></div>
+          </div>
+        </div>
+        <section id="grPartidasDoAchado" class="cartao-graf" hidden></section>
+        <section id="grRating" class="cartao-graf" data-aba="geral" hidden></section>
+        <section id="grMapaCartao" class="cartao-graf" data-aba="mapa" hidden><h3 data-i18n="ui.map.title">Concept map</h3><div id="grMapa" class="mapa"></div></section>
+        <div id="grKpis" class="kpis" data-aba="geral"></div>
+        <div id="grSub" class="abas abas-prog" role="tablist" data-aba="evolucao">
+          <button type="button" class="aba ativa" role="tab" data-ir-sub="melhora" aria-selected="true" data-i18n="ui.charts.sub.better">Am I improving?</button>
+          <button type="button" class="aba" role="tab" data-ir-sub="fases" aria-selected="false" data-i18n="ui.charts.sub.phase">By phase</button>
+          <button type="button" class="aba" role="tab" data-ir-sub="ritmo" aria-selected="false" data-i18n="ui.charts.sub.pace">Pace</button>
+          <button type="button" class="aba" role="tab" data-ir-sub="meses" aria-selected="false" data-i18n="ui.charts.sub.months">Score by month</button>
+          <button type="button" class="aba" role="tab" data-ir-sub="aberturas" aria-selected="false" data-i18n="ui.charts.sub.openings">Openings</button>
+          <button type="button" class="aba" role="tab" data-ir-sub="adversarios" aria-selected="false" data-i18n="ui.charts.sub.opponents">Opponents</button>
+        </div>
+        <div class="grade-graf">
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="melhora"><h3 data-i18n="ui.charts.better">Are you improving?</h3><div id="grMelhora"></div></section>
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="fases"><h3 data-i18n="ui.charts.by_phase">Where you lose points, by phase</h3><div id="grFases"></div></section>
+          <section id="grGolpeCartao" class="cartao-graf larga" data-aba="estudar" data-est="golpe" hidden><h3 data-i18n="ui.blow.title">Where the blow came from</h3><div id="grGolpe" class="golpe"></div></section>
+          <section id="grPresenteCartao" class="cartao-graf larga" data-aba="estudar" data-est="presente" hidden><h3 data-i18n="ui.gift.title">Where the gift was</h3><div id="grPresente" class="golpe presente"></div></section>
+          <section class="cartao-graf larga" data-aba="estudar" data-est="vistos"><h3 data-i18n="ui.seeable.title">Errors you could have seen</h3><div id="grVistos"></div></section>
+          <section class="cartao-graf larga" data-aba="estudar" data-est="chances"><h3 data-i18n="ui.letgo.title">Chances you let go</h3><div id="grChances"></div></section>
+          <section class="cartao-graf larga" data-aba="estudar" data-est="conversao"><h3 data-i18n="ui.charts.conversion">Advantages that turn into wins</h3><div id="grConversao"></div></section>
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="ritmo"><h3 data-i18n="ui.charts.pace">How fast you play</h3><div id="grRitmo"></div></section>
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="meses"><h3 data-i18n="ui.charts.evolution">Month-by-month progress</h3><div id="grEvolucao"></div></section>
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="adversarios"><h3 data-i18n="ui.remain.title">Opponents to look at</h3><div id="grRestam"></div></section>
+          <section class="cartao-graf larga" data-aba="evolucao" data-sub="aberturas"><h3 data-i18n="ui.charts.openings">Most played openings</h3><div id="grAberturas"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewAjustes" class="view pagina" hidden>
+      <h2><span data-i18n="ui.settings.title">Settings</span> <span id="salvoAjustes" class="contagem"></span></h2>
+      <div class="acoes"><button type="button" data-manual data-i18n="ui.settings.open_guide">Open the discoveries guide</button> <button type="button" id="btnManualUsuario" data-i18n="ui.settings.open_manual">Open the user manual (PDF)</button></div>
+      <p class="hint" data-i18n="ui.settings.guide_hint">A guide to what your games can show you (not a manual of buttons).</p>
+
+      <h3 data-i18n="ui.settings.language">Language</h3>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.language.label">Interface language</span>
+          <select id="ajIdioma">
+            <option value="auto" data-i18n="ui.settings.language.auto">Automatic (system language)</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
+
+      <h3 data-i18n="ui.settings.names">Your player names</h3>
+      <p class="hint" data-i18n="ui.settings.names.hint">The names you play under (Lichess, Chess.com, Lucas Chess…), separated by commas. The app turns the board to your side and uses them to tell your moves from your opponent’s.</p>
+      <input id="ajNomes" type="text" placeholder="Manoale62, Alencar" autocomplete="off" spellcheck="false">
+
+      <h3 data-i18n="ui.settings.board">Board</h3>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.board_size">Board size:</span> <b id="ajEscalaTxt">85%</b>
+          <input id="ajEscala" type="range" min="50" max="100" step="5" value="85">
+        </label>
+      </div>
+      <p class="hint" data-i18n="ui.settings.board_size.hint">Applies to the Games and Play screens. You can also use the − and + buttons next to the board. To zoom the whole interface: Ctrl + and Ctrl − (or Ctrl with the mouse wheel); Ctrl 0 goes back to 100%.</p>
+      <label class="marca"><input id="ajDestinos" type="checkbox"> <span data-i18n="ui.settings.show_destinations">Show where a piece can go when I pick it up</span></label>
+      <p class="hint" data-i18n="ui.settings.show_destinations.hint">Off (default) is training without hints: when you click a piece only its square is highlighted, and after the move you see where it came from and where it went.</p>
+
+      <h3 data-i18n="ui.settings.move">Move to another computer</h3>
+      <p class="hint" data-i18n="ui.settings.move.hint">Save everything you have here (games, notes, labels, analyses and settings) in a single file and restore it on another computer, Windows or Linux. Engines don’t travel: on the new computer, just choose its engines folder in Engines. Restoring deletes nothing: it adds to what is already there, and what you already wrote on the new computer takes priority.</p>
+      <div class="acoes">
+        <button id="ajExportar" type="button" data-i18n="ui.settings.move.save">Save a backup file…</button>
+        <button id="ajRestaurar" type="button" class="primario" data-i18n="ui.settings.move.restore">Restore from a backup file…</button>
+      </div>
+      <p id="ajMoverResultado" class="aviso" hidden></p>
+
+      <h3 data-i18n="ui.settings.import">Importing games</h3>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.min_moves">Ignore games with fewer moves than this (per player; 0 imports everything)</span>
+          <input id="ajMinLances" type="number" min="0" max="60" step="1">
+        </label>
+      </div>
+      <p class="hint" data-i18n="ui.settings.min_moves.hint">Very short games (a disconnection, an abort) rarely show a pattern and only add noise. This applies to PGN files, folders and pasted text; it does not apply to games you play here, to ChessLog, or to backups.</p>
+
+      <h3 data-i18n="ui.settings.extras">Extra data</h3>
+      <p class="hint" data-i18n="ui.settings.extras.hint">Some information doesn’t come in the games you already imported. Add it here whenever you like: it is kept in its own place and never changes your games, analyses or notes. Clock times: on Lichess, export your games with “clocks” ticked and pick that file here. Only the games you already have are updated.</p>
+      <div class="acoes"><button id="ajRelogios" type="button" data-i18n="ui.settings.extras.clocks">Add clock times from a Lichess file…</button></div>
+      <p id="ajRelogiosResultado" class="aviso" hidden></p>
+
+      <h3 data-i18n="ui.settings.examples">Example games</h3>
+      <p class="hint" data-i18n="ui.settings.examples.hint">About 20 real games, already analyzed, to explore the program before you have your own: a single mistake that decided a game, a missed mate, an advantage not converted, and a few clean wins. The opponents’ names are hidden. They are marked “example” and never count in your charts or in the analysis queue.</p>
+      <div class="acoes"><button id="ajExemplos" type="button" data-i18n="ui.settings.examples.load">Add the example games</button></div>
+      <p id="ajExemplosResultado" class="aviso" hidden></p>
+
+      <h3 data-i18n="ui.settings.chesslog">Bring in ChessLog</h3>
+      <p class="hint" data-i18n="ui.settings.chesslog.hint">Imports the local ChessLog backup (in ChessLog: Backup → "Download backup (.json)"): games, labels, notes, Take Take Take summaries, comments and marks on each move, and your names. Nothing is deleted in ChessLog, games that already exist here are not duplicated, and what you already wrote here takes priority.</p>
+      <div class="acoes"><button id="ajImportarChessLog" type="button" class="primario" data-i18n="ui.settings.chesslog.import">Import ChessLog backup…</button></div>
+      <p id="ajChessLogResultado" class="aviso" hidden></p>
+
+      <h3 data-i18n="ui.settings.analysis">Game analysis</h3>
+      <p class="hint" data-i18n="ui.settings.analysis.hint">Analysis is done by an engine, in the background. The deeper it goes, the more reliable and the slower it is. The report always shows the depth it was done at.</p>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.analysis_engine">Analysis engine</span>
+          <select id="ajMotor"></select>
+        </label>
+        <label><span data-i18n="ui.settings.depth">Depth (Stockfish and similar)</span>
+          <input id="ajProf" type="number" min="6" max="30" step="1">
+        </label>
+        <label><span data-i18n="ui.settings.lines">Lines per position</span>
+          <select id="ajMultipv">
+            <option value="1" data-i18n="ui.settings.lines.one">1 (faster)</option>
+            <option value="3" data-i18n="ui.settings.lines.three">3 (lets us measure the "top 3")</option>
+          </select>
+        </label>
+      </div>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.simultaneous">Games analyzed at the same time (0 = automatic)</span>
+          <input id="ajSimultaneas" type="number" min="0" max="8" step="1">
+        </label>
+      </div>
+      <p class="hint" data-i18n="ui.settings.simultaneous.hint">Several games at once use the processor better than one game at a time. Automatic is about a third of your processor’s threads. More is faster but heats the computer: on a laptop, keep an eye on the temperature.</p>
+      <p class="hint" data-i18n="ui.settings.analysis.footnote">Maia always plays with 1 node (human level); neural-network engines (Lc0) use 800 nodes per position.</p>
+
+      <h3 data-i18n="ui.settings.recent">Analyze the most recent games</h3>
+      <p class="hint" data-i18n="ui.settings.recent.hint">Analysis takes about a minute per game and runs in the background. You can cancel at any time, and what is already done stays saved. Start with a few hundred: the newest games first.</p>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.recent.how_many">How many games</span>
+          <input id="ajRecentesN" type="number" min="1" max="5000" step="50" value="200">
+        </label>
+      </div>
+      <label class="marca"><input id="ajRecentesPerdas" type="checkbox"> <span data-i18n="ui.settings.recent.losses_only">Only my losses</span></label>
+      <label class="marca"><input id="ajRecentesSemAval" type="checkbox"> <span data-i18n="ui.settings.recent.no_eval">Skip games that already have an evaluation from the PGN</span></label>
+      <p class="hint" data-i18n="ui.settings.recent.no_eval.hint">Games that came with an evaluation already work in the charts. Skipping them spends the time on games that have nothing yet, which grows your sample faster.</p>
+      <div class="acoes"><button id="ajRecentes" type="button" data-i18n="ui.settings.recent.start">Analyze…</button></div>
+      <p id="ajRecentesMsg" class="aviso" hidden></p>
+    </section>
+
+    <section id="viewMotores" class="view pagina" hidden>
+      <h2><span data-i18n="ui.engines.title">Engines</span> <span id="totalMotores" class="contagem">0</span></h2>
+      <p class="hint" data-i18n="ui.engines.hint">The app talks to any UCI engine (Stockfish, Lc0, Maia, Patricia…). Choose the folder where they are and the app finds, checks and lists each one. Maia’s networks become one engine per level.</p>
+      <div class="acoes">
+        <button id="btnPastaMotores" type="button" class="primario" data-i18n="ui.engines.choose_folder">Choose engines folder…</button>
+        <button id="btnBuscarMotores" type="button" data-i18n="ui.engines.search_again">Search again</button>
+        <button id="btnAddMotor" type="button" data-i18n="ui.engines.add">Add engine…</button>
+      </div>
+      <p id="pastaMotores" class="hint"></p>
+      <p id="avisoMotores" class="aviso" role="status" hidden></p>
+      <div class="rolagem">
+        <table id="tabelaMotores" hidden>
+          <thead>
+            <tr><th data-i18n="ui.engines.col.name">Name</th><th data-i18n="ui.engines.col.type">Type</th><th data-i18n="ui.engines.col.file">File</th><th class="num" data-i18n="ui.engines.col.options">Options</th><th data-i18n="ui.engines.col.test">Test</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlgPromocao">
+  <form method="dialog">
+    <h2 data-i18n="ui.dialog.promote">Promote the pawn to…</h2>
+    <div class="botoes promo">
+      <button value="q" class="primario" data-i18n="piece.q" data-i18n-cap>Queen</button>
+      <button value="r" data-i18n="piece.r" data-i18n-cap>Rook</button>
+      <button value="b" data-i18n="piece.b" data-i18n-cap>Bishop</button>
+      <button value="n" data-i18n="piece.n" data-i18n-cap>Knight</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgPerfis">
+  <form method="dialog">
+    <h2 data-i18n="ui.profiles.title">Profiles</h2>
+    <p class="hint" data-i18n="ui.profiles.hint">A profile is a separate workspace with its own games, analyses, notes and "my names". Use one per book or study, so it does not mix with your own games.</p>
+    <ul id="listaPerfis" class="lista-perfis"></ul>
+    <div class="campo-perfil">
+      <input id="novoPerfil" type="text" maxlength="40" placeholder="New profile name" data-i18n-placeholder="ui.profiles.new_placeholder" autocomplete="off" spellcheck="false">
+      <button id="btnCriarPerfil" type="button" class="primario" data-i18n="ui.profiles.create">Create</button>
+    </div>
+    <p id="msgPerfis" class="aviso" hidden></p>
+    <div class="botoes"><button value="cancel" data-i18n="ui.profiles.close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgColar">
+  <form method="dialog">
+    <h2 data-i18n="ui.dialog.paste_title">Paste PGN</h2>
+    <textarea id="txtPgn" rows="14" spellcheck="false" placeholder="Paste one or more games in PGN here" data-i18n-placeholder="ui.dialog.paste.placeholder"></textarea>
+    <div class="botoes">
+      <button id="btnImportarTexto" type="button" class="primario" data-i18n="ui.dialog.import">Import</button>
+      <button value="cancel" data-i18n="ui.dialog.cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgPrevia">
+  <form method="dialog">
+    <h2 id="previaTitulo" data-i18n="ui.preview.title">Choose what to import</h2>
+    <p id="previaExplica" class="previa-explica"></p>
+    <p id="previaResumo" class="hint"></p>
+    <h3 data-i18n="ui.preview.pace">Time control</h3>
+    <div id="previaRitmos" class="previa-ritmos"></div>
+    <p class="hint" data-i18n="ui.preview.pace.hint">Games under 5 minutes start unchecked: very fast games rarely teach the basics. Tick any you want.</p>
+    <div class="campos">
+      <label><span data-i18n="ui.preview.min_moves">Minimum moves per player</span><input id="previaMin" type="number" min="0" max="60" step="1"></label>
+      <label><span data-i18n="ui.preview.from">From</span><select id="previaDe"></select></label>
+      <label><span data-i18n="ui.preview.to">To</span><select id="previaAte"></select></label>
+    </div>
+    <p id="previaTotal" class="previa-total" role="status"></p>
+    <p id="previaDetalhe" class="hint"></p>
+    <div class="botoes">
+      <button id="btnPreviaImportar" value="importar" class="primario" data-i18n="ui.dialog.import">Import</button>
+      <button value="cancel" data-i18n="ui.dialog.cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="relatorio" hidden>
+  <div class="rel-barra">
+    <button type="button" id="relatorioImprimir" data-i18n="ui.report.print">Print</button>
+    <button type="button" id="relatorioPdf" class="primario" data-i18n="ui.report.save_pdf">Save as PDF</button>
+    <span id="relatorioStatus" class="hint" role="status"></span>
+    <button type="button" id="relatorioFechar" class="secundario" data-i18n="ui.report.close">Close</button>
+  </div>
+  <div id="relatorioCorpo"></div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BlunderFind — a chess GUI that finds the pattern behind your blunders</title>
+<meta name="description" content="Import your games as PGN and find the pattern that costs you the most points. Free and open source.">
+<link rel="icon" href="img/capivara.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="rascunho">Private draft: this page is not published yet, and the screenshots show test games (some with the Portuguese interface, some in English).</div>
+
+<div class="fita"><a href="#" aria-disabled="true" title="The repository will be public at launch. Put its address here.">Fork me on GitHub</a></div>
+
+<div class="wrap">
+
+  <nav class="idiomas" aria-label="Language">
+    <a href="index.html" aria-current="page">English</a> · <a href="pt/index.html" hreflang="pt-BR">Português</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <img class="icone" src="img/capivara.svg" alt="BlunderFind mascot: a cheerful capybara with a pawn on its head">
+      <h1>BlunderFind</h1>
+      <p class="sub">A chess GUI that finds the pattern behind your blunders</p>
+      <p class="versao" style="font-size:15px;margin-top:-8px">Runs on your computer: no account, no cloud AI, no internet needed.</p>
+      <div class="selos">
+        <span class="selo">Free &amp; open source</span>
+        <span class="selo">Windows</span>
+        <span class="selo">Linux · coming soon</span>
+        <span class="selo">Portable version</span>
+        <span class="selo">English &amp; Português</span>
+      </div>
+      <p class="versao">Version 1.0.0 (pre-release)</p>
+      <p class="intro">Import any PGN and see, on a single map, the pattern that costs you the most points. This isn't a database of millions of games: it's a report on <strong>your</strong> games, made for anyone who wants to understand their own mistakes.</p>
+      <div class="botoes">
+        <a class="btn primario" href="#download">Download</a>
+        <a class="btn" href="#discoveries">See what it does</a>
+        <a class="btn" href="#guide">Read the guide</a>
+      </div>
+    </div>
+    <div class="pilha">
+      <div class="moldura a"><img src="img/partida-claro.png" alt="A game opened at the decisive move, with a red arrow showing the opponent's reply"></div>
+      <div class="moldura b"><img src="img/partida-escuro-marrom.png" alt="Dark theme with a brown board and the game summary" loading="lazy"></div>
+    </div>
+  </header>
+
+  <section id="guide">
+    <div class="guia-destaque">
+      <div>
+        <span class="etiqueta verde-etq">A GUIDE TO YOUR OWN GAMES</span>
+        <h2>The Discoveries Guide</h2>
+        <p>Not a manual of buttons: a guide to what your own games are trying to tell you, with real examples and a four-week plan. About ten minutes to read.</p>
+      </div>
+      <a class="btn primario" href="../out/manual.en.html">Read the guide</a>
+    </div>
+  </section>
+
+  <section id="discoveries">
+    <div class="caixa">
+      <h2>What it does</h2>
+      <p class="legenda">Four things. No buttons to memorize.</p>
+      <div class="grade quatro">
+        <article class="cartao">
+          <h3>Find</h3>
+          <p>The pattern behind your losses. The BASE is one map of the weak spot that costs you the most, with the cause in plain words.</p>
+          <a href="#base">See an example →</a>
+        </article>
+        <article class="cartao">
+          <h3>Read</h3>
+          <p>A report in words. The key moments with arrows on the board, ready to print or save as PDF.</p>
+          <a href="#report">See an example →</a>
+        </article>
+        <article class="cartao">
+          <h3>Ask</h3>
+          <p>“Was that really a mistake?” and “What should I have played?”, answered from the engine's numbers and the rules of chess.</p>
+          <a href="#no-chatbot">How it answers →</a>
+        </article>
+        <article class="cartao">
+          <h3>Train</h3>
+          <p>Restart from the position where it went wrong and play it out against Maia, Stockfish or any engine you like.</p>
+          <a href="#train">See an example →</a>
+        </article>
+      </div>
+      <p class="aviso" style="text-align:center">Also: a homework queue to label your losses • any UCI engine (Stockfish, Lc0, Maia, Patricia) • any PGN (Lichess, Chess.com, Lucas Chess…) • light and dark themes • notes on every move • a short guide</p>
+    </div>
+  </section>
+
+  <section id="base">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta">THE BASE OF YOUR GAME</span>
+        <h2>See the whole map, not just the move.</h2>
+        <p>When you only look at the move in front of you, you're blind to the pattern. BlunderFind measures how many of your losses come from the same problem and shows you the biggest one first.</p>
+        <ul class="lista">
+          <li>A single mistake in a position that was still fine</li>
+          <li>Big advantages that never turn into wins</li>
+          <li>Mates you let slip</li>
+          <li>The phase of the game where you lose the most</li>
+        </ul>
+        <p style="margin-top:14px;color:var(--suave);font-size:14px">The program measures where and how often. It shows the pattern, but it can't prove the cause. That part is up to you.</p>
+      </div>
+      <div class="moldura"><img src="img/graficos-base.png" alt="The Charts screen with the BASE of the game highlighted" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="arrow">
+    <div class="destaque inverso">
+      <div class="moldura"><img src="img/partida-claro.png" alt="Critical moment of a game with the red arrow" loading="lazy"></div>
+      <div>
+        <span class="etiqueta verde-etq">A REAL LABEL, NOT TYPING</span>
+        <h2>The mistake explained, with the arrow on the board.</h2>
+        <p>Each critical moment shows what the move cost, what the best move was and how your opponent replied. The label comes from the analysis and you just confirm it.</p>
+        <p>The game summary puts both sides together: average loss per move, estimated accuracy, how many of your moves were among the engine's top choices, and the mistakes that decided the game.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">THE REPORT</span>
+        <h2>A report you can print or save as PDF.</h2>
+        <p>One click builds the report of your games: your main weak spot, the numbers in words and, for each kind of mistake, the heaviest moments drawn on the board. The green arrow is the engine's best move and the yellow arrow is the move you played.</p>
+        <p>Print it or save it as a PDF. It is built on your computer, and your games never leave it.</p>
+      </div>
+      <div class="moldura"><img src="img/relatorio-exemplo.png" alt="A page of the report: the heaviest moments of one kind of mistake, each on a board with a green arrow for the best move and a yellow arrow for the move played" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="no-chatbot">
+    <div class="caixa frase-destaque">
+      <span class="etiqueta verde-etq">NO CHATBOT</span>
+      <h2>Explained by rules, not by generated text.</h2>
+      <p>BlunderFind does not use generative AI. When you ask “Was that really a mistake?” or “What should I have played?”, the answer is built from the numbers your chess engine calculated and from the rules of chess. The same position always gets the same answer, and it works without internet.</p>
+      <p>The engines you connect (Stockfish, Lc0, Maia) may use neural networks inside themselves. They run on your computer, and they are yours.</p>
+    </div>
+  </section>
+
+  <section id="train">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">TRAIN FROM THE MISTAKE</span>
+        <h2>Play the position you lost again.</h2>
+        <p>Click “Play the best move and continue against the engine” and the game restarts from there. It's saved as a training variation and kept out of your statistics.</p>
+        <p>You choose the strength: Maia plays like a human at many levels, while Stockfish and Lc0 go as far as you want.</p>
+      </div>
+      <div class="moldura"><img src="img/jogar.png" alt="The Play screen, playing against an engine" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>How it works</h2>
+      <p class="legenda">Four steps. No account, no cloud.</p>
+      <div class="passos">
+        <div class="passo"><h3>Import</h3><p>One PGN, a whole folder, or pasted text. The source is recognized for you.</p></div>
+        <div class="passo"><h3>Analyze</h3><p>With your own engine at the depth you choose, or reusing the evaluation already inside the PGN.</p></div>
+        <div class="passo"><h3>Discover</h3><p>The BASE, the critical moments, the phases and the openings that cost you the most.</p></div>
+        <div class="passo"><h3>Train</h3><p>Replay the decisive move against the engine and see whether the pattern changes.</p></div>
+      </div>
+      <p class="aviso" style="text-align:center">Your games stay on your computer. Nothing is sent to the internet.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="caixa">
+      <h2>Download</h2>
+      <p class="legenda">Portable version: unzip and open, no installer.</p>
+      <div class="download">
+        <div class="cartao">
+          <h3>Windows</h3>
+          <small>x86_64 · portable package (.zip)</small>
+          <a class="btn primario" aria-disabled="true">BlunderFind 1.0.0 · coming soon</a>
+        </div>
+        <div class="cartao">
+          <h3>Engines (optional)</h3>
+          <small>Stockfish, Lc0, Maia, Patricia · each with its own license</small>
+          <a class="btn" aria-disabled="true">Engine pack · coming soon</a>
+        </div>
+      </div>
+      <p class="aviso">Pre-release: there's no signed installer yet, so Windows may show a warning the first time you open it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Resources</h2>
+      <p class="legenda">Code, guide and the story of the project.</p>
+      <div class="recursos">
+        <a class="btn" href="../out/manual.en.html">Discoveries guide</a>
+        <a class="btn" aria-disabled="true">Repository · coming soon</a>
+        <a class="btn" aria-disabled="true">Release notes · coming soon</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BlunderFind · GNU GPL v3 license</p>
+    <p>Created by Manoale62, the first test subject: their own games are the first tests.</p>
+    <p>Contact: to be defined</p>
+  </footer>
+
+</div>
+</body>
+</html>
