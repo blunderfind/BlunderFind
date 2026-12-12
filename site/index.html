@@ -152,6 +152,14 @@
 
   <section>
     <div class="caixa">
+      <h2>Who it is for</h2>
+      <p class="legenda">One question, answered well: <em>which mistake costs me the most points?</em></p>
+      <p style="text-align:center;max-width:680px;margin:0 auto">BlunderFind is for players who want to understand their <strong>own</strong> mistakes, from beginners to club players. It is not a tool for studying master games or huge databases (other programs do that well), and it does not replace a coach: it shows you where to look, and what to ask yourself at the board.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
       <h2>How it works</h2>
       <p class="legenda">Four steps. No account, no cloud.</p>
       <div class="passos">
@@ -180,7 +188,21 @@
           <a class="btn primario" href="https://github.com/blunderfind/BlunderFind/releases/latest/download/BlunderFind-linux-x64.tar.gz">BlunderFind 1.0.0 · download</a>
         </div>
       </div>
+      <p class="aviso" style="text-align:center">Requirements: Windows 10 or 11 (64-bit) or Linux x86-64; about 330 MB of free space; a UCI chess engine, which you add yourself (see <a href="#first-steps">First steps</a>).</p>
       <p class="aviso">There is no signed installer yet, so Windows may show a warning the first time you open it. Check the download with the SHA256SUMS.txt file on the releases page.</p>
+    </div>
+  </section>
+
+  <section id="first-steps">
+    <div class="caixa">
+      <h2>First steps</h2>
+      <p class="legenda">About five minutes, once.</p>
+      <div class="passos">
+        <div class="passo"><h3>1. Open it</h3><p>Unzip the file first (do not run it from inside the zip), then open <code>BlunderFind.exe</code> (on Linux: <code>./blunderfind.sh</code>). If Windows shows a blue warning, click <em>More info</em>, then <em>Run anyway</em>.</p></div>
+        <div class="passo"><h3>2. Get an engine</h3><p>BlunderFind does not include one. <a href="https://stockfishchess.org/download/">Stockfish</a> is the strongest; <a href="https://maiachess.com/">Maia</a> plays like a human and is great for training. Unzip them anywhere, for example a folder called Engines.</p></div>
+        <div class="passo"><h3>3. Tell it who you are</h3><p>In <em>Engines</em>, choose that folder. In <em>Settings</em>, type your name as it appears in your games (your Lichess or Chess.com username).</p></div>
+        <div class="passo"><h3>4. Import and analyze</h3><p>Export your games as a PGN from Lichess or Chess.com, import the file, and start the analysis. The first report appears when it finishes.</p></div>
+      </div>
     </div>
   </section>
 
@@ -199,6 +221,7 @@
   <footer>
     <p>BlunderFind · GNU GPL v3 license</p>
     <p>Created by Manoale62, the first test subject: their own games are the first tests.</p>
+    <p>Developed with the help of an AI coding assistant (Claude, by Anthropic). The program itself uses no generative AI when it runs.</p>
     <p>Questions or ideas: <a href="https://github.com/blunderfind/BlunderFind/issues">GitHub Issues</a></p>
   </footer>
 

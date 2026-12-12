@@ -152,6 +152,14 @@
 
   <section>
     <div class="caixa">
+      <h2>Para quem é</h2>
+      <p class="legenda">Uma pergunta, bem respondida: <em>qual erro me custa mais pontos?</em></p>
+      <p style="text-align:center;max-width:680px;margin:0 auto">O BlunderFind é para quem quer entender os <strong>próprios</strong> erros, do iniciante ao jogador de clube. Não é uma ferramenta para estudar partidas de mestres ou bases enormes (outros programas fazem isso muito bem) e não substitui um treinador: ele mostra onde olhar e o que perguntar a si mesmo diante do tabuleiro.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
       <h2>Como funciona</h2>
       <p class="legenda">Quatro passos, sem conta e sem nuvem.</p>
       <div class="passos">
@@ -180,7 +188,21 @@
           <a class="btn primario" href="https://github.com/blunderfind/BlunderFind/releases/latest/download/BlunderFind-linux-x64.tar.gz">BlunderFind 1.0.0 · baixar</a>
         </div>
       </div>
+      <p class="aviso" style="text-align:center">Requisitos: Windows 10 ou 11 (64 bits) ou Linux x86-64; uns 330 MB livres; uma engine de xadrez UCI, que você mesmo adiciona (veja <a href="#primeiros-passos">Primeiros passos</a>).</p>
       <p class="aviso">Ainda não há instalador assinado, então o Windows pode mostrar um aviso na primeira abertura. Confira o download com o arquivo SHA256SUMS.txt da página de versões.</p>
+    </div>
+  </section>
+
+  <section id="primeiros-passos">
+    <div class="caixa">
+      <h2>Primeiros passos</h2>
+      <p class="legenda">Uns cinco minutos, uma vez só.</p>
+      <div class="passos">
+        <div class="passo"><h3>1. Abra</h3><p>Descompacte o arquivo antes (não abra de dentro do zip) e abra o <code>BlunderFind.exe</code> (no Linux: <code>./blunderfind.sh</code>). Se o Windows mostrar um aviso azul, clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.</p></div>
+        <div class="passo"><h3>2. Pegue uma engine</h3><p>O BlunderFind não traz nenhuma. O <a href="https://stockfishchess.org/download/">Stockfish</a> é o mais forte; o <a href="https://maiachess.com/">Maia</a> joga como um humano e é ótimo para treinar. Descompacte onde quiser, por exemplo numa pasta chamada Engines.</p></div>
+        <div class="passo"><h3>3. Diga quem é você</h3><p>Em <em>Engines</em>, escolha essa pasta. Em <em>Ajustes</em>, digite o seu nome como aparece nas partidas (o usuário no Lichess ou no Chess.com).</p></div>
+        <div class="passo"><h3>4. Importe e analise</h3><p>Exporte as suas partidas em PGN do Lichess ou do Chess.com, importe o arquivo e inicie a análise. O primeiro relatório aparece quando ela terminar.</p></div>
+      </div>
     </div>
   </section>
 
@@ -199,6 +221,7 @@
   <footer>
     <p>BlunderFind · Licença GNU GPL v3</p>
     <p>Criado por Manoale62, a primeira cobaia: as próprias partidas de quem criou são os primeiros testes.</p>
+    <p>Desenvolvido com a ajuda de um assistente de programação com IA (Claude, da Anthropic). O programa em si não usa IA generativa quando roda.</p>
     <p>Dúvidas ou ideias: <a href="https://github.com/blunderfind/BlunderFind/issues">Issues no GitHub</a></p>
   </footer>
 
