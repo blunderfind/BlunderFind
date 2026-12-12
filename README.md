@@ -6,7 +6,7 @@ A chess GUI that finds the pattern behind your blunders. Made for anyone who wan
 
 Import your games as PGN, let the engine of your choice analyze them, and see where you lose points: the one weak spot that costs you the most, mates you missed, advantages you did not convert, the move that decided each game, and your progress over time. Everything runs on your computer; your games never leave it.
 
-> **Status:** pre-release. **Windows:** get it from the Microsoft Store (link to come). **Linux:** download it here (see [Install](#install)). [Privacy policy](PRIVACY.md).
+> **Website:** [https://blunderfind.github.io/BlunderFind/](https://blunderfind.github.io/BlunderFind/) · **Download:** [Windows and Linux](https://github.com/blunderfind/BlunderFind/releases/latest) (see [Install](#install)). **Status:** pre-release. [Privacy policy](PRIVACY.md).
 
 ## Features
 
@@ -72,7 +72,7 @@ BlunderFind was developed by its author with the help of an AI coding assistant 
 
 ## Install
 
-**Windows:** from the Microsoft Store (link to come). **Linux:** download it here, as below.
+Download the portable package for your system from the [latest release](https://github.com/blunderfind/BlunderFind/releases/latest), or from the [website](https://blunderfind.github.io/BlunderFind/). The Microsoft Store version is planned.
 
 Pre-release builds are published with a `SHA256SUMS.txt` file. To check a download on Windows (PowerShell):
 
