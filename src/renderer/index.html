@@ -426,6 +426,8 @@
       <div class="acoes"><button type="button" data-manual data-i18n="ui.settings.open_guide">Open the discoveries guide</button> <button type="button" id="btnManualUsuario" data-i18n="ui.settings.open_manual">Open the user manual (PDF)</button></div>
       <p class="hint" data-i18n="ui.settings.guide_hint">A guide to what your games can show you (not a manual of buttons).</p>
 
+      <p class="comece" data-i18n="ui.settings.start">New here? Two steps: 1) write your player names below; 2) import your games on the Games screen and analyze them in “Game analysis”.</p>
+
       <h3 data-i18n="ui.settings.language">Language</h3>
       <div class="campos">
         <label><span data-i18n="ui.settings.language.label">Interface language</span>
@@ -437,9 +439,12 @@
         </label>
       </div>
 
+      <div class="nomes-destaque">
       <h3 data-i18n="ui.settings.names">Your player names</h3>
       <p class="hint" data-i18n="ui.settings.names.hint">The names you play under (Lichess, Chess.com, Lucas Chess…), separated by commas. The app turns the board to your side and uses them to tell your moves from your opponent’s.</p>
       <input id="ajNomes" type="text" placeholder="Manoale62, Alencar" autocomplete="off" spellcheck="false">
+      <p id="ajNomesAviso" class="aviso" data-i18n="ui.settings.names.comma" hidden>Use a comma between the names, not a space.</p>
+      </div>
 
       <h3 data-i18n="ui.settings.board">Board</h3>
       <div class="campos">
