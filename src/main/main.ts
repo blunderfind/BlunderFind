@@ -1,5 +1,6 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, screen, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, net, screen, shell, type IpcMainInvokeEvent } from 'electron';
 import { MIN_WINDOW, DEFAULT_WINDOW, normalizeWindow, normalizeZoom, nextZoom } from '../core/windowState';
+import { isLinkKey, LINKS, readLatest, type UpdateResult } from '../core/updates';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, dirname, join } from 'node:path';
@@ -314,6 +315,35 @@ function registerIpc(): void {
       return [...seen.values()];
     } catch {
       return [];
+    }
+  });
+  // About: the version, and a check for a newer one ONLY when the user clicks. The address is fixed (LINKS.api), nothing
+  // is sent (no data, no cookies), the answer is only read, and nothing is downloaded or run. In the automatic test
+  // there is no network.
+  ipcMain.handle('sobre:versao', (): string => app.getVersion());
+  ipcMain.handle('sobre:procurar', async (): Promise<UpdateResult> => {
+    if (smoke) return { status: 'error' };
+    try {
+      const res = await net.fetch(LINKS.api, {
+        headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'BlunderFind' },
+        redirect: 'error',
+        credentials: 'omit',
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) return { status: 'error' };
+      return readLatest(await res.text(), app.getVersion());
+    } catch {
+      return { status: 'error' };
+    }
+  });
+  ipcMain.handle('sobre:abrir', async (_e, key: unknown): Promise<string> => {
+    if (!isLinkKey(key)) return 'invalid';
+    if (smoke) return '';
+    try {
+      await shell.openExternal(LINKS[key]);
+      return '';
+    } catch (e) {
+      return e instanceof Error ? e.message : String(e);
     }
   });
   ipcMain.handle('manual:usuario', async (): Promise<string> => {

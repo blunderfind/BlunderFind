@@ -1,4 +1,5 @@
 import { initProfiles } from './profiles';
+import { initAbout } from './about';
 import { $ } from './ui';
 import type { TextKey } from '../core/i18n';
 import { onLanguageChange, setLanguage, t, translateText } from './language';
@@ -210,6 +211,7 @@ initGlossary();
 initReport();
 initBoardColor();
 initScale();
+initAbout();
 initScaleBar();
 initWheelZoom();
 initNavigation();

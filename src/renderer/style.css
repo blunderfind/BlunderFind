@@ -608,6 +608,13 @@ textarea {
 /* the - and + buttons of the board size: yellow circles, so they are noticed */
 .escala-tab button { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid #ffd43b; font-weight: 800; line-height: 1; }
 .escala-tab button:hover:not(:disabled) { background: #ffd43b; color: #1d1d1b; }
+/* About dialog */
+.sobre-versao { font-weight: 700; color: var(--destaque); margin: 0 0 8px; }
+.sobre-atualizar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.sobre-links { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+.link-botao { background: none; border: none; padding: 0; color: var(--destaque); text-decoration: underline; cursor: pointer; font: inherit; }
+.link-botao:hover { filter: brightness(1.2); }
+
 /* ---------- janelas estreitas ---------- */
 @media (max-width: 1180px) {
   #viewPartidas { grid-template-columns: 250px minmax(380px, 1fr) 290px; }
