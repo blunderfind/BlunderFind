@@ -109,6 +109,7 @@ export const pt: Record<keyof typeof en, Message> = {
   'ui.board.size': 'Tamanho do tabuleiro',
   'ui.board.smaller': 'Diminuir o tabuleiro',
   'ui.board.larger': 'Aumentar o tabuleiro',
+  'ui.board.splitter.tip': 'Arraste para os lados para aumentar ou diminuir só o tabuleiro; clique duas vezes para voltar',
   'ui.games.analyze_this': 'Analisar esta partida',
   'ui.today.challenge': 'Desafio de hoje',
   'ui.today.challenge_go': 'Aceitar o desafio',

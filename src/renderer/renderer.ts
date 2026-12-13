@@ -73,7 +73,7 @@ function initBoardColor(): void {
 }
 
 /* board size (a fraction of the maximum that fits in the window) */
-const SCALE = { min: 0.5, max: 1, passo: 0.05, isDefault: 0.85 };
+const SCALE = { min: 0.5, max: 1.3, passo: 0.05, isDefault: 0.85 };
 
 function applyScale(v: number): void {
   const valor = Math.max(SCALE.min, Math.min(SCALE.max, Math.round(v * 100) / 100));
@@ -104,6 +104,36 @@ function initScale(): void {
     b.addEventListener('click', () => applyScale(ler() + Number(b.dataset['escala']) * SCALE.passo));
   }
   $('ajEscala').addEventListener('input', () => applyScale(Number($<HTMLInputElement>('ajEscala').value) / 100));
+}
+
+/** The yellow vertical bar next to the board: dragging it changes only the board size (not the text). */
+function initScaleBar(): void {
+  const bar = $('divisorTab');
+  const ler = () => Number(document.documentElement.style.getPropertyValue('--escala-tabuleiro')) || SCALE.isDefault;
+  let start: { x: number; escala: number } | null = null;
+  // the board is as tall as (window height - 260px) x scale, so moving the bar by dx pixels changes it by dx pixels
+  const base = () => Math.max(200, window.innerHeight - 260);
+  bar.addEventListener('pointerdown', (e) => {
+    start = { x: e.clientX, escala: ler() };
+    bar.setPointerCapture(e.pointerId);
+    bar.classList.add('arrastando');
+    e.preventDefault();
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (start) applyScale(start.escala + (e.clientX - start.x) / base());
+  });
+  const stop = () => {
+    start = null;
+    bar.classList.remove('arrastando');
+  };
+  bar.addEventListener('pointerup', stop);
+  bar.addEventListener('pointercancel', stop);
+  bar.addEventListener('dblclick', () => applyScale(SCALE.isDefault));
+  bar.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    applyScale(ler() + (e.key === 'ArrowRight' ? 1 : -1) * SCALE.passo);
+  });
 }
 
 /** After restoring a backup: re-reads the saved visual preferences and applies them (theme, color and board size). */
@@ -180,6 +210,7 @@ initGlossary();
 initReport();
 initBoardColor();
 initScale();
+initScaleBar();
 initWheelZoom();
 initNavigation();
 initPlay((id) => {
