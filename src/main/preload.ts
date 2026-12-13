@@ -23,6 +23,11 @@ const api: BlunderFindApi = {
     open: () => ipcRenderer.invoke('manual:abrir'),
     openUserManual: () => ipcRenderer.invoke('manual:usuario'),
   },
+  about: {
+    version: () => ipcRenderer.invoke('sobre:versao'),
+    checkUpdate: () => ipcRenderer.invoke('sobre:procurar'),
+    openLink: (key) => ipcRenderer.invoke('sobre:abrir', key),
+  },
   profiles: {
     state: () => ipcRenderer.invoke('perfis:estado'),
     create: (name) => ipcRenderer.invoke('perfis:criar', name),

@@ -37,6 +37,9 @@
     <button type="button" class="nav" data-manual title="Discoveries guide: what your games can show you" data-i18n-title="ui.nav.guide.tip">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span data-i18n="ui.nav.guide">Guide</span>
     </button>
+    <button type="button" id="btnSobre" class="nav" title="About BlunderFind: version, links and check for updates" data-i18n-title="ui.nav.about.tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="ui.nav.about">About</span>
+    </button>
     <button type="button" id="btnTabuleiro" class="nav fim" title="Board color (green, brown, blue)" data-i18n-title="ui.nav.board.tip">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></svg><span id="rotuloTabuleiro">Green</span>
     </button>
@@ -560,6 +563,26 @@
   </form>
 </dialog>
 
+<dialog id="dlgSobre">
+  <form method="dialog">
+    <h2 data-i18n="ui.about.title">About BlunderFind</h2>
+    <p id="sobreVersao" class="sobre-versao"></p>
+    <p data-i18n="ui.about.what">Finds the pattern behind your chess blunders.</p>
+    <div class="sobre-atualizar">
+      <button id="btnProcurarAtualizacao" type="button" class="primario" data-i18n="ui.about.check">Check for updates</button>
+      <button id="btnAbrirDownload" type="button" data-i18n="ui.about.download" hidden>Open the download page</button>
+    </div>
+    <p id="sobreResultado" class="aviso" role="status" hidden></p>
+    <p class="hint" data-i18n="ui.about.privacy">The check happens only when you click the button.</p>
+    <p class="sobre-links">
+      <button id="btnSobreSite" type="button" class="link-botao" data-i18n="ui.about.site">Project page</button>
+      <button id="btnSobreIssues" type="button" class="link-botao" data-i18n="ui.about.issues">Questions or ideas (GitHub)</button>
+    </p>
+    <p class="hint" data-i18n="ui.about.contact">Contact: contact.blunderfind@gmail.com</p>
+    <p class="hint" data-i18n="ui.about.credits">Built with chess.js and chessground.</p>
+    <div class="botoes"><button value="cancel" data-i18n="ui.about.close">Close</button></div>
+  </form>
+</dialog>
 <dialog id="dlgPerfis">
   <form method="dialog">
     <h2 data-i18n="ui.profiles.title">Profiles</h2>

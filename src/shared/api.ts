@@ -63,6 +63,15 @@ export interface BlunderFindApi {
     /** opens the user manual (PDF) of the screen's language; empty text if it worked */
     openUserManual(): Promise<string>;
   };
+  /** The About window: version and, only when the user clicks, a check for a newer version. */
+  about: {
+    /** the version of this program, e.g. "1.0.1" */
+    version(): Promise<string>;
+    /** asks GitHub (read only, nothing is sent) for the latest published version; never downloads or installs anything */
+    checkUpdate(): Promise<{ status: 'newer' | 'current'; latest: string } | { status: 'error' }>;
+    /** opens a fixed project page in the browser; empty text if it worked */
+    openLink(key: 'releases' | 'site' | 'issues'): Promise<string>;
+  };
   /** Profiles: separate workspaces (games, analyses, notes, "my names"); the screen reloads after a change. */
   profiles: {
     state(): Promise<ProfilesView>;
