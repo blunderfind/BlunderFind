@@ -106,6 +106,7 @@ export const en = {
   'ui.board.size': 'Board size',
   'ui.board.smaller': 'Smaller board',
   'ui.board.larger': 'Larger board',
+  'ui.board.splitter.tip': 'Drag left or right to make only the board bigger or smaller; double-click to go back',
   'ui.games.analyze_this': 'Analyze this game',
   'ui.today.challenge': 'Challenge of the day',
   'ui.today.challenge_go': 'Take the challenge',

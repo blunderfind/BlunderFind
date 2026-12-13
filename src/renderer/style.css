@@ -189,7 +189,7 @@ main { min-width: 0; height: 100vh; overflow: hidden; display: flex; flex-direct
 .vazio-centro { margin: auto; text-align: center; color: var(--suave); }
 
 /* ---------- tabuleiro ---------- */
-/* --escala-tabuleiro (50% to 100%) is adjusted by the − and + buttons and by Settings */
+/* --escala-tabuleiro (50% to 130%; 100% = the largest board that fits the window height, above that the column scrolls) is adjusted by the − and + buttons and by Settings */
 #areaPartida { width: min(100%, calc((100vh - 260px) * var(--escala-tabuleiro, 0.85))); }
 .tab-e-barra { display: flex; gap: 8px; }
 #tabuleiro { flex: 1; aspect-ratio: 1; margin: 0 0 20px 18px; }
@@ -598,6 +598,16 @@ textarea {
 .previa-explica { margin: 0 0 10px; line-height: 1.45; }
 .previa-total { font-size: 18px; font-weight: 600; margin: 16px 0 2px; }
 
+/* vertical yellow bar at the right edge of the board column: drag to resize only the board */
+#viewPartidas { position: relative; }
+.divisor-tab { position: absolute; grid-column: 2 / 3; grid-row: 1 / 2; top: 0; bottom: 0; right: -7px; width: 14px; z-index: 5; cursor: col-resize; touch-action: none; display: flex; justify-content: center; }
+.divisor-tab::before { content: ''; width: 5px; height: 100%; border-radius: 3px; background: #ffd43b; }
+.divisor-tab:hover::before, .divisor-tab:focus-visible::before, .divisor-tab.arrastando::before { background: #f5b800; width: 7px; }
+#viewPartidas.zen .divisor-tab { grid-column: 1 / 2; }
+#viewPartidas.dois-paineis .divisor-tab { display: none; }
+/* the - and + buttons of the board size: yellow circles, so they are noticed */
+.escala-tab button { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid #ffd43b; font-weight: 800; line-height: 1; }
+.escala-tab button:hover:not(:disabled) { background: #ffd43b; color: #1d1d1b; }
 /* ---------- janelas estreitas ---------- */
 @media (max-width: 1180px) {
   #viewPartidas { grid-template-columns: 250px minmax(380px, 1fr) 290px; }
