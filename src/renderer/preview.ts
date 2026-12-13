@@ -1,10 +1,12 @@
-import { count, monthsOfFile, pacesOfFile, defaultPaces, controlLabel, NO_PACE, type PreviewFilter } from '../core/preview';
+import { count, monthsOfFile, pacesOfFile, defaultPaces, controlLabel, correspondenceDays, NO_PACE, type PreviewFilter } from '../core/preview';
 import type { ImportPreview } from '../shared/api';
 import { chosenLanguage, t } from './language';
 import { $, makeElement } from './ui';
 
 const paceLabel = (controle: string): string => {
   if (controle === NO_PACE) return t('ui.preview.no_pace');
+  const dias = correspondenceDays(controle);
+  if (dias !== undefined) return t(dias === 1 ? 'ui.preview.correspondence_day' : 'ui.preview.correspondence_days', { n: dias });
   return controlLabel(controle) ?? (/^\d+\/\d+$/.test(controle) ? t('ui.preview.correspondence') : controle);
 };
 

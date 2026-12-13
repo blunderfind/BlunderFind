@@ -888,6 +888,8 @@ export const pt: Record<keyof typeof en, Message> = {
   'ui.preview.pace.hint': 'Partidas com menos de 5 minutos começam desmarcadas: jogo muito rápido raramente ensina o básico. Marque as que quiser.',
   'ui.preview.no_pace': 'Sem ritmo',
   'ui.preview.correspondence': 'Por correspondência',
+  'ui.preview.correspondence_day': 'Por correspondência · 1 dia/lance',
+  'ui.preview.correspondence_days': 'Por correspondência · {n} dias/lance',
   'ui.preview.min_moves': 'Mínimo de lances por jogador',
   'ui.preview.from': 'De',
   'ui.preview.to': 'Até',

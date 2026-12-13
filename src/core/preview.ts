@@ -116,6 +116,17 @@ export function count(registros: PreviewRecord[], f: PreviewFilter): PreviewCoun
   return c;
 }
 
+/**
+ * Days per move of a correspondence pace: "1/259200" (1 move every 259200 s) → 3. Undefined when it is not a whole
+ * number of days for one move (other forms keep the generic "Correspondence" label).
+ */
+export function correspondenceDays(controle: string): number | undefined {
+  const m = /^(\d+)\/(\d+)$/.exec(controle);
+  if (!m || Number(m[1]) !== 1) return undefined;
+  const seconds = Number(m[2]);
+  return seconds > 0 && seconds % 86400 === 0 ? seconds / 86400 : undefined;
+}
+
 /** "300+3" as chess people read it: "5+3"; under 1 minute, "30s+0". */
 export function controlLabel(controle: string): string | undefined {
   const m = /^(\d+)(?:\+(\d+))?$/.exec(controle);
