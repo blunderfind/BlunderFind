@@ -91,7 +91,8 @@
 <tr><td>◀ ▶ and the start and end buttons</td><td>Step through the moves. Keyboard: ← → , Home and End.</td></tr>
 <tr><td>⇅ (or the F key)</td><td>Flips the board.</td></tr>
 <tr><td><b>mistake arrows</b></td><td>On the mistake: <b>green</b> the best move, <b>yellow</b> what was played. On the next position, <b>red</b> what the opponent could do.</td></tr>
-<tr><td>− and +</td><td>Board size. Ctrl + and Ctrl − zoom the whole window; Ctrl 0 resets.</td></tr>
+<tr><td>− and + (yellow circles)</td><td>Board size, up to 130% (above 100% the board column scrolls). Ctrl + and Ctrl − zoom the whole window, text included; Ctrl 0 resets.</td></tr>
+<tr><td>Yellow vertical bar</td><td>Between the board and the right panel. Drag it left or right and only the board changes size; the text stays the same. Double-click to go back; the ← → keys also work when it is selected.</td></tr>
 <tr><td>The bar and the chart</td><td>Show who is better, move by move. Red lines mark serious mistakes.</td></tr>
 <tr><td><b>Continue from here against the engine</b></td><td>Plays the position on the board against an engine.</td></tr>
 </table><p>If neither name is yours, a <b>This is me</b> button appears beside each player: one click teaches the program your name.</p><p>The <b>yellow bar</b>, between the explanations and the tabs, can be dragged up or down to give one side more room. A double click goes back to automatic, and the program remembers the position.</p><h2 id="summary">Summary tab</h2><p>Tells the game in sentences (result, the move that weighed most, the weakest phase) and shows <b>one card per player</b>: average loss per move, estimated accuracy, how many moves were among the engine’s best, inaccuracies, mistakes, blunders and average time. Below, the average loss by phase.</p><figure><img src="manual-img/en/resumo.jpg"><figcaption>Summary, with one card per player.</figcaption></figure><h2 id="critical">Critical tab</h2><p>Lists the moments that decided the game. Each card has the symbol in the corner, and a click goes to the move.</p><table>
@@ -122,7 +123,7 @@
 <tr><th>Section</th><th>What it does</th></tr>
 <tr><td>Manuals</td><td>Open the Discoveries guide and this manual in PDF.</td></tr>
 <tr><td>Language</td><td>Portuguese, English or the system’s.</td></tr>
-<tr><td>Your player names</td><td>Every name you play under, separated by commas.</td></tr>
+<tr><td>Your player names</td><td>Every name you play under, separated by <b>commas</b>. A space is not enough: “Manoale62 Alencar” is <b>one</b> name; write “Manoale62, Alencar”. Games under a name that is not listed stay out of the Charts. A red warning appears when there is a space and no comma.</td></tr>
 <tr><td>Board</td><td>Size, and whether to show where a piece can go (off is training without hints).</td></tr>
 <tr><td>Move to another computer</td><td>Saves and restores a backup file.</td></tr>
 <tr><td>Importing games</td><td>Minimum moves per player.</td></tr>
@@ -130,8 +131,9 @@
 <tr><td>Example games</td><td>Loads games to try the program.</td></tr>
 <tr><td>Bring in ChessLog</td><td>Imports a local ChessLog backup.</td></tr>
 <tr><td>Game analysis</td><td>Engine, depth, lines per position and how many games at once.</td></tr>
-<tr><td>Analyze the most recent games</td><td>Chooses how many to analyze, newest first.</td></tr>
-</table><figure><img src="manual-img/en/ajustes2.jpg"><figcaption>More settings.</figcaption></figure>
+<tr><td>Analyze the most recent games</td><td>Analyzes the games that are not analyzed yet, newest first, up to the number you choose. If it says there is nothing to analyze, every game is already analyzed or none matches: check “Your player names” above.</td></tr>
+</table><p>The section titles are in yellow so they are easy to find, and a short “Starting out?” note at the top says what to do first: write your names, then import and analyze your games.</p>
+<h2>About and updates</h2><p>The <b>About</b> button (left menu, under Guide) shows the version, the project page, the contact e-mail and the credits. <b>Check for updates</b> asks GitHub, <b>only when you click it</b>, which version is the latest. It sends nothing about you or your games, and it downloads and installs nothing: if there is a newer version, the <b>Open the download page</b> button opens the project’s download page in your browser, and you choose what to download. To update the zip version, extract the new one to a new folder and copy your <code>data</code> subfolder into it before deleting the old folder.</p><figure><img src="manual-img/en/ajustes2.jpg"><figcaption>More settings.</figcaption></figure>
 </section>
 <section class="parte" id="data">
 <h1>9. Where your data lives, and backups</h1>
@@ -145,7 +147,7 @@
 <h1>10. Common problems</h1>
 <table>
 <tr><th>What happens</th><th>What to do</th></tr>
-<tr><td>The charts are empty</td><td>Check your name in Settings and that the open profile holds your games.</td></tr>
+<tr><td>The charts are empty, or show fewer games than the Games list</td><td>Check your names in Settings: they must be separated by commas (“Manoale62, Alencar”), and the open profile must hold your games. The Charts title may say “192 of 2,366 analyzed games” when a filter hides some.</td></tr>
 <tr><td>“No engine found”</td><td>On Engines, choose the right folder.</td></tr>
 <tr><td>A game shows no mistakes</td><td>It has no evaluation: click Analyze this game.</td></tr>
 <tr><td>The game list disappeared</td><td>Zen mode is on: click the Zen button.</td></tr>
@@ -174,7 +176,7 @@
 </section>
 <section class="parte" id="notice">
 <h1>12. Use, privacy and license</h1>
-<h2>It is a support tool</h2><p>BlunderFind shows <b>where</b> and <b>how often</b> a pattern appears, not <b>why</b>. Evaluations come from an engine with a depth limit: a deeper reading can change the judgement of a move. Few games give a fragile diagnosis. The program promises no rating gain and does not replace a coach.</p><h2>Privacy</h2><p>No account, no telemetry, no cloud. The program does not update itself. Games, analyses and notes stay on your computer. The files <b>you</b> export (PGN with notes, backup, report) contain your data: mind who you send them to. If you keep the data folder inside a cloud service, that service will copy it.</p><h2>How it was made</h2><p>The program was developed by its author with the help of an AI coding assistant (Claude, by Anthropic). While running, it <b>uses no generative AI</b>. The engines you connect are yours and may use neural networks inside.</p><h2>License and thanks</h2><p>Free software, under GPL-3.0-or-later. It uses the chessground board (Lichess), chess.js rules and Electron, and talks to Stockfish, Lc0, Maia and Patricia. The idea came from using Lucas Chess, by Lucas Monge; this is an independent project, not affiliated with it.</p>
+<h2>It is a support tool</h2><p>BlunderFind shows <b>where</b> and <b>how often</b> a pattern appears, not <b>why</b>. Evaluations come from an engine with a depth limit: a deeper reading can change the judgement of a move. Few games give a fragile diagnosis. The program promises no rating gain and does not replace a coach.</p><h2>Privacy</h2><p>No account, no telemetry, no cloud. The program never looks for updates by itself: only if you open About and click Check for updates, it asks GitHub for the latest version number (nothing about you is sent, and nothing is downloaded or installed). Games, analyses and notes stay on your computer. The files <b>you</b> export (PGN with notes, backup, report) contain your data: mind who you send them to. If you keep the data folder inside a cloud service, that service will copy it.</p><h2>How it was made</h2><p>The program was developed by its author with the help of an AI coding assistant (Claude, by Anthropic). While running, it <b>uses no generative AI</b>. The engines you connect are yours and may use neural networks inside.</p><h2>License and thanks</h2><p>Free software, under GPL-3.0-or-later. It uses the chessground board (Lichess), chess.js rules and Electron, and talks to Stockfish, Lc0, Maia and Patricia. The idea came from using Lucas Chess, by Lucas Monge; this is an independent project, not affiliated with it.</p>
 </section>
 </body>
 </html>

@@ -39,12 +39,12 @@ Importe as suas partidas em PGN, deixe o engine que você escolher analisá-las 
 - **Escolha o seu engine** (qualquer um que fale UCI). Várias partidas são analisadas ao mesmo tempo. Num notebook de 2020 com 8 threads (Intel i5-10210U), o Stockfish 19 em profundidade 14 com 3 linhas, 4 partidas por vez, levou cerca de 7 segundos por partida em média; o seu tempo depende do computador e dos ajustes.
 - **Traga as suas partidas de vários lugares:** arquivos PGN, pastas, texto colado, backups do Lucas Chess e do ChessLog e os relógios do Lichess. Vêm 20 partidas de exemplo.
 - **Leve tudo para outro computador** com um arquivo de backup (Windows e Linux). O perfil fica em cache, então abre rápido.
-- **Fácil de ler:** coordenadas fora do tabuleiro, barras de rolagem sempre visíveis, zoom, três cores de tabuleiro e temas claro e escuro.
+- **Fácil de ler:** coordenadas fora do tabuleiro, barras de rolagem sempre visíveis, zoom, três cores de tabuleiro e temas claro e escuro. Uma barra amarela entre o tabuleiro e o painel lateral muda só o tamanho do tabuleiro (o texto continua igual).
 - Português e inglês. Gratuito e de código aberto.
 
 ## O que é e o que não é
 
-- **Local.** Sem conta, sem precisar de internet, sem telemetria. O programa não se atualiza sozinho (a versão da Microsoft Store é atualizada pela loja).
+- **Local.** Sem conta, sem precisar de internet, sem telemetria. O programa nunca procura atualizações sozinho: só se você abrir **Sobre** e clicar em **Procurar atualização**, ele pergunta ao GitHub qual é o número da versão mais recente (nada sobre você é enviado, e nada é baixado nem instalado). A versão da Microsoft Store é atualizada pela loja.
 - **Sem IA generativa.** As respostas do programa sobre um lance ("Foi erro mesmo?", "O que eu devia ter jogado?", "Por que não este lance?") são montadas com os números que o seu engine calculou e com as regras do xadrez. A mesma posição sempre recebe a mesma resposta. Não há chatbot nem texto escrito por modelo de linguagem.
 - **Os engines que você conecta são seus.** Stockfish, Lc0, Maia e outros podem usar redes neurais por dentro. Eles rodam no seu computador e não fazem parte deste repositório.
 - **Mostra um padrão, não uma causa.** O programa conta onde e quantas vezes. Por que acontece é você quem descobre. Ele não promete nada sobre o seu rating.

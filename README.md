@@ -37,12 +37,12 @@ Import your games as PGN, let the engine of your choice analyze them, and see wh
 - **Choose your engine** (anything that speaks UCI). Several games are analyzed at the same time. On a 2020 laptop with 8 threads (Intel i5-10210U), Stockfish 19 at depth 14 with 3 lines, 4 games at a time, took about 7 seconds per game on average; your time depends on your computer and settings.
 - **Bring your games from many places:** PGN files, folders, pasted text, Lucas Chess and ChessLog backups, and Lichess clocks. 20 example games come with the program.
 - **Take everything to another computer** with one backup file (Windows and Linux). Your profile is cached, so it opens fast.
-- **Easy to read:** coordinates outside the board, scroll bars that are always visible, zoom, three board colors, light and dark themes.
+- **Easy to read:** coordinates outside the board, scroll bars that are always visible, zoom, three board colors, light and dark themes. A yellow bar between the board and the side panel resizes only the board (the text stays the same).
 - English and Portuguese. Free and open source.
 
 ## What it is, and what it is not
 
-- **Local.** No account, no internet needed, no telemetry. The program does not update itself (the Microsoft Store version is updated by the Store).
+- **Local.** No account, no internet needed, no telemetry. The program never looks for updates by itself: only if you open **About** and click **Check for updates**, it asks GitHub for the latest version number (nothing about you is sent, and nothing is downloaded or installed). The Microsoft Store version is updated by the Store.
 - **No generative AI.** The answers the program gives about a move ("Was that really a mistake?", "What should I have played?", "Why not this move?") are built from the numbers your chess engine calculated and from the rules of chess. The same position always gets the same answer. There is no chatbot and no text written by a language model.
 - **The engines you connect are yours.** Stockfish, Lc0, Maia and others may use neural networks inside themselves. They run on your computer, and they are not part of this repository.
 - **It shows a pattern, not a cause.** The program counts where and how often. Why it happens is for you to work out. It makes no promise about your rating.

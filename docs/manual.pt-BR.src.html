@@ -151,7 +151,8 @@
 <tr><td>Setas ◀ ▶ e botões de início e fim</td><td>Andam pelos lances. No teclado: ← → , Home e End.</td></tr>
 <tr><td>⇅ (ou tecla F)</td><td>Vira o tabuleiro.</td></tr>
 <tr><td><b>setas do erro</b></td><td>No lance do erro: <b>verde</b> o melhor lance, <b>amarela</b> o que foi jogado. Na posição seguinte, <b>vermelha</b> o que o adversário podia fazer.</td></tr>
-<tr><td>− e +</td><td>Tamanho do tabuleiro. Ctrl + e Ctrl − ampliam a janela inteira; Ctrl 0 volta.</td></tr>
+<tr><td>− e + (círculos amarelos)</td><td>Tamanho do tabuleiro, até 130% (acima de 100% a coluna do tabuleiro rola). Ctrl + e Ctrl − ampliam a janela inteira, texto incluído; Ctrl 0 volta.</td></tr>
+<tr><td>Barra amarela em pé</td><td>Entre o tabuleiro e o painel da direita. Arraste para os lados e só o tabuleiro muda de tamanho; o texto continua igual. Clique duas vezes para voltar; as teclas ← → também funcionam quando ela está selecionada.</td></tr>
 <tr><td>Barra ao lado e gráfico embaixo</td><td>Mostram quem está melhor, lance a lance. As linhas vermelhas marcam os erros graves.</td></tr>
 <tr><td><b>Continuar daqui contra a engine</b></td><td>Joga a posição do tabuleiro contra um engine.</td></tr>
 </table>
@@ -346,7 +347,7 @@
 <tr><th>Seção</th><th>O que faz</th></tr>
 <tr><td>Manuais</td><td>Abrem o Manual das descobertas e este manual em PDF.</td></tr>
 <tr><td>Idioma</td><td>Português, inglês ou o do sistema.</td></tr>
-<tr><td>Seus nomes de jogador</td><td>Todos os nomes com que você joga, separados por vírgula.</td></tr>
+<tr><td>Seus nomes de jogador</td><td>Todos os nomes com que você joga, separados por <b>vírgula</b>. Só o espaço não basta: “Manoale62 Alencar” é <b>um</b> nome só; escreva “Manoale62, Alencar”. As partidas de um nome que não está na lista ficam de fora dos Gráficos. Aparece um aviso vermelho quando há espaço e nenhuma vírgula.</td></tr>
 <tr><td>Tabuleiro</td><td>Tamanho, e se mostra para onde a peça pode ir (desligado é treino sem dicas).</td></tr>
 <tr><td>Mudar de computador</td><td>Salva e restaura um arquivo de cópia de segurança.</td></tr>
 <tr><td>Importando partidas</td><td>Mínimo de lances por jogador.</td></tr>
@@ -354,8 +355,10 @@
 <tr><td>Partidas de exemplo</td><td>Carrega partidas para experimentar.</td></tr>
 <tr><td>Trazer o ChessLog</td><td>Importa o backup do ChessLog local.</td></tr>
 <tr><td>Análise das partidas</td><td>Engine, profundidade, linhas por posição e quantas partidas ao mesmo tempo.</td></tr>
-<tr><td>Analisar as partidas mais recentes</td><td>Escolhe quantas analisar, das mais novas para as mais antigas.</td></tr>
+<tr><td>Analisar as partidas mais recentes</td><td>Analisa as partidas que ainda não foram analisadas, das mais novas para as mais antigas, até o número que você escolher. Se disser que não há nada para analisar, todas já foram analisadas ou nenhuma serve: confira “Seus nomes de jogador” acima.</td></tr>
 </table>
+<p>Os títulos das seções são amarelos para ficarem fáceis de achar, e uma nota curta “Começando agora?” no topo diz o que fazer primeiro: escrever seus nomes, depois importar e analisar suas partidas.</p>
+<h2>Sobre e atualizações</h2><p>O botão <b>Sobre</b> (menu da esquerda, embaixo de Guia) mostra a versão, a página do projeto, o e-mail de contato e os créditos. <b>Procurar atualização</b> pergunta ao GitHub, <b>só quando você clica</b>, qual é a versão mais recente. Não envia nada sobre você nem sobre as suas partidas e não baixa nem instala nada: se houver uma versão mais nova, o botão <b>Abrir a página de download</b> abre a página de download do projeto no navegador, e você escolhe o que baixar. Para atualizar a versão em zip, extraia a nova em uma pasta nova e copie para ela a subpasta <code>data</code> antes de apagar a pasta antiga.</p>
 <figure><img src="manual-img/ajustes2.jpg"><figcaption>Mais opções de Ajustes.</figcaption></figure>
 </section>
 
@@ -375,7 +378,7 @@
 <h1>10. Problemas comuns</h1>
 <table>
 <tr><th>O que acontece</th><th>O que fazer</th></tr>
-<tr><td>Os gráficos aparecem vazios</td><td>Confira seu nome em Ajustes e se o perfil aberto é o das suas partidas.</td></tr>
+<tr><td>Os gráficos aparecem vazios, ou com menos partidas que a lista</td><td>Confira seus nomes em Ajustes: precisam estar separados por vírgula (“Manoale62, Alencar”), e o perfil aberto precisa ser o das suas partidas. O título dos Gráficos pode dizer “192 de 2.366 partidas analisadas” quando um filtro esconde algumas.</td></tr>
 <tr><td>“Nenhum engine encontrado”</td><td>Em Engines, escolha a pasta certa.</td></tr>
 <tr><td>Não aparecem erros na partida</td><td>Ela não tem avaliação: clique em Analisar esta partida.</td></tr>
 <tr><td>A lista de partidas sumiu</td><td>O modo Zen está ligado: clique no botão Zen.</td></tr>
@@ -409,7 +412,7 @@
 <h2>É uma ferramenta de apoio</h2>
 <p>O BlunderFind mostra <b>onde</b> e <b>quantas vezes</b> um padrão aparece, não <b>por quê</b>. As avaliações vêm de um engine, com um limite de profundidade: uma leitura mais funda pode mudar o julgamento de um lance. Poucas partidas dão um diagnóstico frágil. O programa não promete melhora de rating e não substitui um treinador.</p>
 <h2>Privacidade</h2>
-<p>Sem conta, sem telemetria e sem nuvem. O programa não se atualiza sozinho. As partidas, análises e notas ficam no seu computador. Os arquivos que <b>você</b> exporta (PGN com notas, cópia de segurança, relatório) contêm os seus dados: cuide de para quem os envia. Se você guardar a pasta de dados dentro de um serviço de nuvem, esse serviço vai copiá-la.</p>
+<p>Sem conta, sem telemetria e sem nuvem. O programa nunca procura atualizações sozinho: só se você abrir Sobre e clicar em Procurar atualização, ele pergunta ao GitHub qual é o número da versão mais recente (nada sobre você é enviado, e nada é baixado nem instalado). As partidas, análises e notas ficam no seu computador. Os arquivos que <b>você</b> exporta (PGN com notas, cópia de segurança, relatório) contêm os seus dados: cuide de para quem os envia. Se você guardar a pasta de dados dentro de um serviço de nuvem, esse serviço vai copiá-la.</p>
 <h2>Como foi feito</h2>
 <p>O programa foi desenvolvido pelo autor com a ajuda de um assistente de programação com IA (Claude, da Anthropic). Quando está rodando, <b>não usa IA generativa</b>. Os engines que você conecta são seus e podem usar redes neurais por dentro.</p>
 <h2>Licença e agradecimentos</h2>
