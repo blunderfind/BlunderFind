@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Library } from '../src/core/library';
-import { count, monthsOfFile, passes, pacesOfFile, defaultPaces, controlLabel, NO_PACE } from '../src/core/preview';
+import { count, monthsOfFile, passes, pacesOfFile, defaultPaces, controlLabel, correspondenceDays, NO_PACE } from '../src/core/preview';
 
 const SANS = ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6', 'Ba4', 'Nf6', 'O-O', 'Be7', 'Re1', 'b5', 'Bb3', 'd6', 'c3', 'O-O', 'h3', 'Nb8', 'd4', 'Nbd7'];
 
@@ -91,5 +91,15 @@ describe('prévia da importação', () => {
     expect(controlLabel('45+0')).toBe('45s+0');
     expect(controlLabel('1/86400')).toBeUndefined();
     expect(controlLabel(NO_PACE)).toBeUndefined();
+  });
+
+  it('lê os dias por lance de um ritmo por correspondência', () => {
+    expect(correspondenceDays('1/86400')).toBe(1);
+    expect(correspondenceDays('1/259200')).toBe(3);
+    expect(correspondenceDays('1/604800')).toBe(7);
+    expect(correspondenceDays('40/7200')).toBeUndefined();
+    expect(correspondenceDays('1/3600')).toBeUndefined();
+    expect(correspondenceDays('300+3')).toBeUndefined();
+    expect(correspondenceDays(NO_PACE)).toBeUndefined();
   });
 });

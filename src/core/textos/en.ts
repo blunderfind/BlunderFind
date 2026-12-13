@@ -885,6 +885,8 @@ export const en = {
   'ui.preview.pace.hint': 'Games under 5 minutes start unchecked: very fast games rarely teach the basics. Tick any you want.',
   'ui.preview.no_pace': 'No time control',
   'ui.preview.correspondence': 'Correspondence',
+  'ui.preview.correspondence_day': 'Correspondence · 1 day/move',
+  'ui.preview.correspondence_days': 'Correspondence · {n} days/move',
   'ui.preview.min_moves': 'Minimum moves per player',
   'ui.preview.from': 'From',
   'ui.preview.to': 'To',
