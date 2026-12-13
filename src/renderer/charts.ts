@@ -1266,7 +1266,8 @@ function draw(): void {
   const a = aggregate(filtered);
   const diag = diagnose(filtered, a);
   $('grRelatorio').hidden = a.n === 0;
-  $('grContagem').textContent = String(a.n);
+  // the games on screen against the analyzed ones the charts can use (variants and unknown results stay out)
+  $('grContagem').textContent = a.n === allGames.length ? String(a.n) : t('ui.charts.count_of', { n: a.n, total: allGames.length });
   const empty = $('grVazio');
   const conteudo = $('grConteudo');
   if (allGames.length === 0) {

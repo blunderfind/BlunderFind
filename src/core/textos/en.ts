@@ -1071,6 +1071,7 @@ export const en = {
   /* Charts screen: texts written by the code */
   'ui.charts.no_name': 'No name',
   'ui.charts.all_sources': 'All ({n})',
+  'ui.charts.count_of': '{n} of {total} analyzed games',
   'ui.charts.base_badge': 'THE BASE OF YOUR GAME',
   'ui.charts.base_empty': 'No weak spot stands out in the filtered games.',
   'ui.charts.base_little': 'Still only a few games ({n}). With {min} or more, the program points to your main weak spot.',
