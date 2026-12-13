@@ -95,7 +95,7 @@ npm start
 
 ## Agradecimentos
 
-- A ideia nasceu de usar o **Lucas Chess**, de Lucas Monge. O BlunderFind lê PGNs do Lucas Chess e backups do ChessLog, e o resumo da partida segue as regras do relatório do Lucas Chess (perda média por lance, momentos críticos). É um projeto independente, escrito do zero, sem vínculo com o Lucas Chess.
+- A ideia nasceu de usar o **[Lucas Chess](https://lucaschess.pythonanywhere.com)**, de Lucas Monge, que gentilmente lista o BlunderFind na seção "Related projects" do site dele. Obrigado, Lucas! O BlunderFind lê PGNs do Lucas Chess e backups do ChessLog, e o resumo da partida segue as regras do relatório do Lucas Chess (perda média por lance, momentos críticos). É um projeto independente, escrito do zero, sem vínculo com o Lucas Chess.
 - **Lichess**: o tabuleiro ([chessground](https://github.com/lichess-org/chessground)) e as exportações de partidas que muita gente usa como fonte.
 - **Stockfish, Lc0, Maia, Patricia**: os engines com que o programa conversa pelo protocolo UCI.
 - **chess.js** (regras do xadrez) e **Electron**.
