@@ -555,7 +555,10 @@ button.secundario { background: transparent; color: var(--suave); font-size: 12p
 .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .campos label { display: grid; gap: 4px; color: var(--suave); font-size: 13px; }
 .campos select, .campos input { width: 100%; }
-#viewAjustes h3 { margin-top: 22px; }
+#viewAjustes h3 { margin-top: 30px; padding-bottom: 6px; border-bottom: 1px solid var(--linha); color: var(--titulo-amarelo); }
+#viewAjustes .nomes-destaque { margin-top: 30px; padding: 4px 16px 16px; border: 2px solid var(--titulo-amarelo); border-radius: 10px; }
+#viewAjustes .nomes-destaque h3 { margin-top: 12px; border-bottom: 0; }
+#viewAjustes .comece { margin: 14px 0 0; padding: 10px 14px; border: 2px solid var(--titulo-amarelo); border-radius: 10px; }
 
 /* ---------- engines ---------- */
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -24,8 +24,15 @@ async function save(parcial: Partial<Config>): Promise<void> {
   showSaved();
 }
 
+/** Names are separated by commas: a space between two names would make them a single name, so warn about it. */
+function avisoNomes(): void {
+  const v = $<HTMLInputElement>('ajNomes').value.trim();
+  $('ajNomesAviso').hidden = !(v.includes(' ') && !v.includes(','));
+}
+
 function fill(c: Config): void {
   $<HTMLInputElement>('ajNomes').value = c.myNames.join(', ');
+  avisoNomes();
   $<HTMLInputElement>('ajProf').value = String(c.depth);
   $<HTMLInputElement>('ajSimultaneas').value = String(c.parallelAnalyses);
   $<HTMLSelectElement>('ajMultipv').value = c.multipv === 1 ? '1' : '3';
@@ -218,6 +225,7 @@ export async function initSettings(aoMudar: (c: Config) => void, aoImportar: () 
     if (entraram === 0) msg.textContent = t('ui.settings.recent.none');
   });
 
+  $('ajNomes').addEventListener('input', avisoNomes);
   $('ajNomes').addEventListener('change', () => {
     const nomes = $<HTMLInputElement>('ajNomes').value.split(',').map((n) => n.trim());
     void save({ myNames: nomes });
