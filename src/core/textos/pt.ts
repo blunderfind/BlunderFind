@@ -1074,6 +1074,7 @@ export const pt: Record<keyof typeof en, Message> = {
   /* tela Gráficos: textos escritos pelo código */
   'ui.charts.no_name': 'Sem nome',
   'ui.charts.all_sources': 'Todas ({n})',
+  'ui.charts.count_of': '{n} de {total} partidas analisadas',
   'ui.charts.base_badge': 'O BASE DO SEU JOGO',
   'ui.charts.base_empty': 'Nenhum ponto fraco se destaca nas partidas filtradas.',
   'ui.charts.base_little': 'Ainda são poucas partidas ({n}). Com {min} ou mais, o programa aponta o seu ponto fraco principal.',
