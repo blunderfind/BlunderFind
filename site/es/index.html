@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlunderFind — una interfaz de ajedrez que encuentra el patrón detrás de tus errores</title>
+<meta name="description" content="Importa tus partidas en PGN y descubre el patrón que más puntos te cuesta. Gratis y de código abierto.">
+<link rel="icon" href="../img/capivara.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="https://blunderfind.github.io/BlunderFind/">
+<link rel="alternate" hreflang="pt-BR" href="https://blunderfind.github.io/BlunderFind/pt/index.html">
+<link rel="alternate" hreflang="es" href="https://blunderfind.github.io/BlunderFind/es/index.html">
+</head>
+<body>
+
+<div class="fita"><a href="https://github.com/blunderfind/BlunderFind">Fork en GitHub</a></div>
+
+<div class="wrap">
+
+  <nav class="idiomas" aria-label="Idioma">
+    <a href="../index.html" hreflang="en">English</a> · <a href="../pt/index.html" hreflang="pt-BR">Português</a> · <a href="index.html" aria-current="page">Español</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <img class="icone" src="../img/capivara.svg" alt="Mascota de BlunderFind: un capibara sonriente con un peón en la cabeza">
+      <h1>BlunderFind</h1>
+      <p class="sub">Una interfaz de ajedrez que encuentra el patrón detrás de tus errores</p>
+      <p class="versao" style="font-size:15px;margin-top:-8px">Funciona en tu ordenador: sin cuenta, sin IA en la nube, sin necesidad de internet.</p>
+      <div class="selos">
+        <span class="selo">Gratis y de código abierto</span>
+        <span class="selo">Windows</span>
+        <span class="selo">Linux</span>
+        <span class="selo">Versión portátil</span>
+        <span class="selo">English, Português y Español (borrador)</span>
+      </div>
+      <p class="versao">Versión 1.1.0</p>
+      <p class="intro">Importa cualquier PGN y mira, en un solo mapa, el patrón que más puntos te cuesta. No es una base de datos de millones de partidas: es un informe sobre <strong>tus</strong> partidas, hecho para quien quiere entender sus propios errores.</p>
+      <p class="aviso">La interfaz en español es un primer borrador y puede contener errores. Si notas alguno, por favor avísame (más abajo, en «Ayuda a traducir»).</p>
+      <div class="botoes">
+        <a class="btn primario" href="#descarga">Descargar</a>
+        <a class="btn" href="#descubrimientos">Ver qué hace</a>
+        <a class="btn" href="#guia">Leer la guía</a>
+        <a class="btn" href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="pilha">
+      <div class="moldura a"><img src="../img/partida-claro.png" alt="Una partida abierta en la jugada decisiva, con una flecha roja que muestra la respuesta del rival"></div>
+      <div class="moldura b"><img src="../img/partida-escuro-marrom.png" alt="Tema oscuro con tablero marrón y el resumen de la partida" loading="lazy"></div>
+    </div>
+  </header>
+
+  <section id="guia">
+    <div class="guia-destaque">
+      <div>
+        <span class="etiqueta verde-etq">UNA GUÍA PARA TUS PROPIAS PARTIDAS</span>
+        <h2>La Guía de Descubrimientos</h2>
+        <p>No es un manual de botones: es una guía de lo que tus propias partidas intentan decirte, con ejemplos reales y un plan de cuatro semanas. Unos diez minutos de lectura. Por ahora está en inglés y en portugués; tu navegador puede traducirla.</p>
+      </div>
+      <a class="btn primario" href="https://github.com/blunderfind/BlunderFind/blob/main/docs/discoveries-guide.md">Leer la guía (en inglés)</a>
+    </div>
+  </section>
+
+  <section id="descubrimientos">
+    <div class="caixa">
+      <h2>Qué hace</h2>
+      <p class="legenda">Cuatro cosas. Sin botones que memorizar.</p>
+      <div class="grade quatro">
+        <article class="cartao">
+          <h3>Encontrar</h3>
+          <p>El patrón detrás de tus derrotas. La BASE es un mapa del punto débil que más te cuesta, con la causa en palabras sencillas.</p>
+          <a href="#base">Ver un ejemplo →</a>
+        </article>
+        <article class="cartao">
+          <h3>Leer</h3>
+          <p>Un informe en palabras. Los momentos clave con flechas en el tablero, listo para imprimir o guardar en PDF.</p>
+          <a href="#informe">Ver un ejemplo →</a>
+        </article>
+        <article class="cartao">
+          <h3>Preguntar</h3>
+          <p>«¿Fue realmente un error?» y «¿Qué debí jugar?», respondidas con los números del motor y las reglas del ajedrez.</p>
+          <a href="#sin-chatbot">Cómo responde →</a>
+        </article>
+        <article class="cartao">
+          <h3>Entrenar</h3>
+          <p>Reanuda desde la posición donde falló y juégala contra Maia, Stockfish o el motor que prefieras.</p>
+          <a href="#entrenar">Ver un ejemplo →</a>
+        </article>
+      </div>
+      <p class="aviso" style="text-align:center">Además: una cola de tareas para etiquetar tus derrotas • cualquier motor UCI (Stockfish, Lc0, Maia, Patricia) • cualquier PGN (Lichess, Chess.com, Lucas Chess…) • temas claro y oscuro • notas en cada jugada • una guía breve</p>
+    </div>
+  </section>
+
+  <section id="base">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta">LA BASE DE TU JUEGO</span>
+        <h2>Mira el mapa completo, no solo la jugada.</h2>
+        <p>Cuando solo miras la jugada que tienes delante, no ves el patrón. BlunderFind mide cuántas de tus derrotas vienen del mismo problema y te muestra primero el mayor.</p>
+        <ul class="lista">
+          <li>Un solo error en una posición que aún estaba bien</li>
+          <li>Grandes ventajas que nunca se convierten en victorias</li>
+          <li>Mates que dejas escapar</li>
+          <li>La fase de la partida donde más pierdes</li>
+        </ul>
+        <p style="margin-top:14px;color:var(--suave);font-size:14px">El programa mide dónde y con qué frecuencia. Muestra el patrón, pero no puede probar la causa. Esa parte es tuya.</p>
+      </div>
+      <div class="moldura"><img src="../img/graficos-base.png" alt="La pantalla Gráficos con la BASE del juego resaltada" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="flecha">
+    <div class="destaque inverso">
+      <div class="moldura"><img src="../img/partida-claro.png" alt="Momento crítico de una partida con la flecha roja" loading="lazy"></div>
+      <div>
+        <span class="etiqueta verde-etq">UNA ETIQUETA REAL, NO ESCRITA A MANO</span>
+        <h2>El error explicado, con la flecha en el tablero.</h2>
+        <p>Cada momento crítico muestra lo que costó la jugada, cuál era la mejor y cómo respondió tu rival. La etiqueta sale del análisis y tú solo la confirmas.</p>
+        <p>El resumen de la partida junta los dos bandos: pérdida media por jugada, precisión estimada, cuántas de tus jugadas estuvieron entre las primeras elecciones del motor y los errores que decidieron la partida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="informe">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">EL INFORME</span>
+        <h2>Un informe que puedes imprimir o guardar en PDF.</h2>
+        <p>Un clic construye el informe de tus partidas: tu principal punto débil, los números en palabras y, para cada tipo de error, los momentos más pesados dibujados en el tablero. La flecha verde es la mejor jugada del motor y la amarilla es la que jugaste.</p>
+        <p>Imprímelo o guárdalo en PDF. Se construye en tu ordenador, y tus partidas nunca salen de él.</p>
+      </div>
+      <div class="moldura"><img src="../img/relatorio-exemplo.png" alt="Una página del informe: los momentos más pesados de un tipo de error, cada uno en un tablero con una flecha verde para la mejor jugada y una amarilla para la jugada realizada" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="sin-chatbot">
+    <div class="caixa frase-destaque">
+      <span class="etiqueta verde-etq">SIN CHATBOT</span>
+      <h2>Explicado por reglas, no por texto generado.</h2>
+      <p>BlunderFind no usa IA generativa. Cuando preguntas «¿Fue realmente un error?» o «¿Qué debí jugar?», la respuesta se construye con los números que calculó tu motor de ajedrez y con las reglas del ajedrez. La misma posición recibe siempre la misma respuesta, y funciona sin internet.</p>
+      <p>Los motores que conectes (Stockfish, Lc0, Maia) pueden usar redes neuronales por dentro. Funcionan en tu ordenador, y son tuyos.</p>
+    </div>
+  </section>
+
+  <section id="entrenar">
+    <div class="destaque">
+      <div>
+        <span class="etiqueta verde-etq">ENTRENA DESDE EL ERROR</span>
+        <h2>Vuelve a jugar la posición que perdiste.</h2>
+        <p>Haz clic en «Jugar la mejor jugada y continuar contra el motor» y la partida se reanuda desde ahí. Se guarda como una variante de entrenamiento y queda fuera de tus estadísticas.</p>
+        <p>Tú eliges la fuerza: Maia juega como un humano en muchos niveles, y Stockfish y Lc0 llegan tan lejos como quieras.</p>
+      </div>
+      <div class="moldura"><img src="../img/jogar.png" alt="La pantalla Jugar, jugando contra un motor" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Para quién es</h2>
+      <p class="legenda">Una pregunta, bien respondida: <em>¿qué error me cuesta más puntos?</em></p>
+      <p style="text-align:center;max-width:680px;margin:0 auto">BlunderFind es para jugadores que quieren entender sus <strong>propios</strong> errores, desde principiantes hasta jugadores de club. No es una herramienta para estudiar partidas de maestros ni bases de datos enormes (otros programas lo hacen bien), y no sustituye a un entrenador: te muestra dónde mirar y qué preguntarte frente al tablero.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Cómo funciona</h2>
+      <p class="legenda">Cuatro pasos. Sin cuenta, sin nube.</p>
+      <div class="passos">
+        <div class="passo"><h3>Importar</h3><p>Un PGN, una carpeta entera o texto pegado. El origen se reconoce solo.</p></div>
+        <div class="passo"><h3>Analizar</h3><p>Con tu propio motor a la profundidad que elijas, o aprovechando la evaluación que ya trae el PGN.</p></div>
+        <div class="passo"><h3>Descubrir</h3><p>La BASE, los momentos críticos, las fases y las aperturas que más te cuestan.</p></div>
+        <div class="passo"><h3>Entrenar</h3><p>Vuelve a jugar la jugada decisiva contra el motor y comprueba si el patrón cambia.</p></div>
+      </div>
+      <p class="aviso" style="text-align:center">Tus partidas se quedan en tu ordenador. No se envía nada a internet.</p>
+    </div>
+  </section>
+
+  <section id="descarga">
+    <div class="caixa">
+      <h2>Descargar</h2>
+      <p class="legenda">Versión portátil: descomprime y abre, sin instalador. Los motores como Stockfish no se incluyen: tú eliges el tuyo.</p>
+      <div class="download">
+        <div class="cartao">
+          <h3>Windows</h3>
+          <small>x86_64 · paquete portátil (.zip)</small>
+          <a class="btn primario" href="https://github.com/blunderfind/BlunderFind/releases/latest/download/BlunderFind-portable.zip">BlunderFind 1.1.0 · descargar</a>
+        </div>
+        <div class="cartao">
+          <h3>Linux</h3>
+          <small>x86_64 · paquete portátil (.tar.gz)</small>
+          <a class="btn primario" href="https://github.com/blunderfind/BlunderFind/releases/latest/download/BlunderFind-linux-x64.tar.gz">BlunderFind 1.1.0 · descargar</a>
+        </div>
+      </div>
+      <p class="aviso" style="text-align:center">Requisitos: Windows 10 u 11 (64 bits) o Linux x86-64; unos 330 MB de espacio libre; un motor de ajedrez UCI, que añades tú mismo (mira los <a href="#primeros-pasos">Primeros pasos</a>).</p>
+      <p class="aviso">Todavía no hay un instalador firmado, así que Windows puede mostrar una advertencia la primera vez que lo abras. Comprueba la descarga con el archivo SHA256SUMS.txt de la página de versiones.</p>
+    </div>
+  </section>
+
+  <section id="primeros-pasos">
+    <div class="caixa">
+      <h2>Primeros pasos</h2>
+      <p class="legenda">Unos cinco minutos, una sola vez.</p>
+      <div class="passos">
+        <div class="passo"><h3>1. Ábrelo</h3><p>Primero descomprime el archivo (no lo ejecutes desde dentro del zip) y luego abre <code>BlunderFind.exe</code> (en Linux: <code>./blunderfind.sh</code>). Si Windows muestra una advertencia azul, haz clic en <em>Más información</em> y luego en <em>Ejecutar de todas formas</em>.</p></div>
+        <div class="passo"><h3>2. Consigue un motor</h3><p>BlunderFind no incluye ninguno. Empieza con <a href="https://stockfishchess.org/download/">Stockfish</a>: una sola descarga, y es todo lo que necesitas para empezar. Descomprímelo donde quieras, por ejemplo en una carpeta llamada Engines. <em>Opcional, más adelante, para entrenar:</em> Maia juega como un humano, pero viene en dos piezas, un «cuerpo» (el programa <a href="https://lczero.org/">Lc0</a>) y un «cerebro» (un archivo de pesos de la carpeta <code>maia_weights</code> del <a href="https://github.com/CSSLab/maia-chess">repositorio oficial de Maia</a>). Guarda ambos en la misma carpeta.</p></div>
+        <div class="passo"><h3>3. Dile quién eres</h3><p>En <em>Motores</em>, elige esa carpeta. En <em>Ajustes</em>, escribe tu nombre tal como aparece en tus partidas (tu usuario de Lichess o Chess.com). Para cambiar el idioma, usa «Idioma de la interfaz» en <em>Ajustes</em>.</p></div>
+        <div class="passo"><h3>4. Importa y analiza</h3><p>Exporta tus partidas como PGN desde Lichess o Chess.com, importa el archivo y empieza el análisis. El primer informe aparece cuando termina.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="caixa">
+      <h2>¿Dudas, problemas o ideas?</h2>
+      <p class="legenda">No hace falta cuenta. Solo escribe un correo, en cualquier idioma: respondo en el tuyo.</p>
+      <div class="recursos">
+        <a class="btn primario" href="mailto:contact.blunderfind@gmail.com?subject=BlunderFind">Enviar un correo</a>
+      </div>
+      <p class="aviso" style="text-align:center">contact.blunderfind@gmail.com<br>Leo todos los mensajes, pero respondo a mi ritmo: es un proyecto gratuito, hecho por una sola persona.</p>
+    </div>
+  </section>
+
+  <section id="traducir">
+    <div class="caixa">
+      <h2>Ayuda a traducir BlunderFind</h2>
+      <p class="legenda">Los análisis están escritos en frases sencillas, así que pueden traducirse a cualquier idioma, sin cuenta, sin recoger datos y sin pagar nada. El español ya está incluido como primer borrador: puede contener errores, y si ves alguno, por favor avísame. El chino, el hindi, el francés, el uzbeko y más idiomas son bienvenidos.</p>
+      <div class="recursos">
+        <a class="btn primario" href="mailto:contact.blunderfind@gmail.com?subject=BlunderFind%20traducci%C3%B3n">Quiero ayudar a traducir</a>
+      </div>
+      <p class="aviso" style="text-align:center">Escribe al correo de arriba indicando el idioma. Te envío una hoja de cálculo (Excel, LibreOffice o Google Sheets): solo rellenas una columna, y te doy el crédito por tu nombre, o te mantengo en el anonimato si lo prefieres. No hace falta saber programar ni usar GitHub.</p>
+    </div>
+  </section>
+
+  <section id="relacionados">
+    <div class="caixa">
+      <h2>Proyectos relacionados</h2>
+      <p class="legenda">Programas que inspiraron a BlunderFind o que funcionan bien con él.</p>
+      <div class="download" style="grid-template-columns:1fr;max-width:640px;margin:0 auto">
+        <article class="cartao">
+          <h3>Lucas Chess</h3>
+          <small>Una forma sencilla de jugar y entrenar ajedrez en tu PC</small>
+          <p>La idea de BlunderFind nació de usar Lucas Chess. BlunderFind lee sus archivos PGN, y su creador, Lucas Monge, tuvo la amabilidad de incluir BlunderFind entre sus proyectos relacionados. ¡Gracias, Lucas!</p>
+          <a href="https://lucaschess.pythonanywhere.com">Visitar Lucas Chess →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="caixa">
+      <h2>Recursos</h2>
+      <p class="legenda">Código, guía y la historia del proyecto.</p>
+      <div class="recursos">
+        <a class="btn" href="https://github.com/blunderfind/BlunderFind/blob/main/docs/discoveries-guide.md">Guía de descubrimientos (en inglés)</a>
+        <a class="btn" href="https://github.com/blunderfind/BlunderFind">Repositorio</a>
+        <a class="btn" href="https://github.com/blunderfind/BlunderFind/releases">Todas las versiones</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BlunderFind · licencia GNU GPL v3</p>
+    <p>Creado por Manoale62, el primer sujeto de pruebas: sus propias partidas son las primeras pruebas.</p>
+    <p>Desarrollado con la ayuda de un asistente de programación con IA (Claude, de Anthropic). El programa en sí no usa IA generativa cuando funciona.</p>
+    <p>La idea nació de <a href="https://lucaschess.pythonanywhere.com">Lucas Chess</a>, que tuvo la amabilidad de incluir BlunderFind entre sus proyectos relacionados. ¡Gracias, Lucas!</p>
+    <p>Dudas o ideas: <a href="#contacto">correo</a> o <a href="https://github.com/blunderfind/BlunderFind/issues">Issues de GitHub</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
