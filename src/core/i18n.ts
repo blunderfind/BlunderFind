@@ -1,4 +1,6 @@
 import { en } from './textos/en';
+import { es } from './textos/es';
+import { localizeMoves } from './notation';
 import { pt } from './textos/pt';
 
 /**
@@ -6,8 +8,8 @@ import { pt } from './textos/pt';
  * them (the compiler warns if one is missing). To add a language (e.g. Spanish): create `textos/es.ts`, include it
  * here and in `IDIOMAS`; while a key is missing, the translator falls back to English.
  */
-export type Language = 'en' | 'pt';
-export const LANGUAGES: readonly Language[] = ['en', 'pt'];
+export type Language = 'en' | 'pt' | 'es';
+export const LANGUAGES: readonly Language[] = ['en', 'pt', 'es'];
 export const DEFAULT_LANGUAGE: Language = 'en';
 
 /** "auto" follows the system language. */
@@ -36,7 +38,7 @@ export interface Msg {
 
 export const msg = (id: TextKey, params?: Params): Msg => (params ? { id, params } : { id });
 
-export const DICTIONARIES: Partial<Record<Language, Dictionary>> = { en, pt };
+export const DICTIONARIES: Partial<Record<Language, Dictionary>> = { en, pt, es };
 
 /** pt-BR, pt-PT... → 'pt'; any language still without a translation → English. */
 export function systemLanguage(locale: string | undefined): Language {
@@ -48,7 +50,7 @@ export function resolveLanguage(preferencia: LanguagePreference | undefined, loc
   return preferencia && preferencia !== 'auto' ? preferencia : systemLanguage(locale);
 }
 
-const LOCAL: Record<Language, string> = { en: 'en-US', pt: 'pt-BR' };
+const LOCAL: Record<Language, string> = { en: 'en-US', pt: 'pt-BR', es: 'es-ES' };
 
 /**
  * Replaces {name} with the parameter. {name:2} formats a number with 2 decimal places in the language's style (7,9 in
@@ -67,7 +69,21 @@ function interpolate(modelo: string, p: Params, idioma: Language, t: Translator)
   });
 }
 
-export function createTranslator(idioma: Language, fontes: Partial<Record<Language, Dictionary>> = DICTIONARIES): Translator {
+/** The parameters that carry moves (in the standard English letters): they are rewritten in the chosen notation. */
+const MOVE_PARAMS = ['san', 'best', 'move', 'reply', 'list', 'arrow'];
+
+function withNotation(params: Params, notacao: Language): Params {
+  if (notacao === 'en') return params;
+  const out: Params = { ...params };
+  for (const nome of MOVE_PARAMS) {
+    const v = out[nome];
+    if (typeof v === 'string') out[nome] = localizeMoves(v, notacao);
+  }
+  return out;
+}
+
+/** `notacao`: the letters of the pieces in the moves (by default, the language's own). */
+export function createTranslator(idioma: Language, fontes: Partial<Record<Language, Dictionary>> = DICTIONARIES, notacao: Language = idioma): Translator {
   const cldr = new Intl.PluralRules(idioma);
   // the official pt rule treats 0 as singular ("0 partida"); the program has always said "0 partidas", which sounds
   // more natural
@@ -83,7 +99,8 @@ export function createTranslator(idioma: Language, fontes: Partial<Record<Langua
     }
     return undefined;
   };
-  const t: Translator = (chave, params = {}) => {
+  const t: Translator = (chave, entrada = {}) => {
+    const params = withNotation(entrada, notacao);
     const m = procurar(chave, params);
     if (m === undefined) return chave; // key without a translation: shows the key itself (visible in the tests)
     return typeof m === 'function' ? m(params, t as LooseTranslator) : interpolate(m, params, idioma, t);

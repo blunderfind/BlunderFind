@@ -439,9 +439,21 @@
             <option value="auto" data-i18n="ui.settings.language.auto">Automatic (system language)</option>
             <option value="en">English</option>
             <option value="pt">Português</option>
+            <option value="es">Español</option>
           </select>
         </label>
       </div>
+      <div class="campos">
+        <label><span data-i18n="ui.settings.notation.label">Move notation (piece letters)</span>
+          <select id="ajNotacao">
+            <option value="auto" data-i18n="ui.settings.notation.auto">Same as the interface language</option>
+            <option value="en">English (K Q R B N)</option>
+            <option value="pt">Português (R D T B C)</option>
+            <option value="es">Español (R D T A C)</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" data-i18n="ui.settings.notation.hint">Which letters name the pieces in the moves.</p>
 
       <div class="nomes-destaque">
       <h3 data-i18n="ui.settings.names">Your player names</h3>
@@ -579,6 +591,7 @@
       <button id="btnSobreIssues" type="button" class="link-botao" data-i18n="ui.about.issues">Questions or ideas (GitHub)</button>
     </p>
     <p class="hint" data-i18n="ui.about.contact">Contact: contact.blunderfind@gmail.com</p>
+    <p class="hint" data-i18n="ui.about.translation">Translations other than English and Portuguese are first drafts and may contain mistakes.</p>
     <p class="hint" data-i18n="ui.about.credits">Built with chess.js and chessground.</p>
     <div class="botoes"><button value="cancel" data-i18n="ui.about.close">Close</button></div>
   </form>

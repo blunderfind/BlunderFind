@@ -65,7 +65,7 @@ export interface BlunderFindApi {
   };
   /** The About window: version and, only when the user clicks, a check for a newer version. */
   about: {
-    /** the version of this program, e.g. "1.0.1" */
+    /** the version of this program, e.g. "1.1.0" */
     version(): Promise<string>;
     /** asks GitHub (read only, nothing is sent) for the latest published version; never downloads or installs anything */
     checkUpdate(): Promise<{ status: 'newer' | 'current'; latest: string } | { status: 'error' }>;

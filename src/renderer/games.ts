@@ -10,7 +10,7 @@ import { materialFromFen } from '../core/material';
 import type { TextKey, Param, Msg } from '../core/i18n';
 import { Chess } from 'chess.js';
 import { $, decimal, makeElement, formatDate, showMaterial, type PositionRequest } from './ui';
-import { onLanguageChange, say, message, t, translateText } from './language';
+import { onLanguageChange, say, message, showMoves, t, translateText } from './language';
 import { tagDescription, tagName } from './tags';
 import { pickRecent } from '../core/selection';
 import { drawNextStepCard } from './nextStepCard';
@@ -715,7 +715,7 @@ const COSTLY_MIN = 40;
 function eventButton(c: CriticalMove, classe: string, rotulo: string, detalheTxt: string): HTMLButtonElement {
   const b = makeElement('button', `evento ${classe}`);
   b.type = 'button';
-  const forte = makeElement('b', undefined, `${c.number}${c.san}`);
+  const forte = makeElement('b', undefined, `${c.number}${showMoves(c.san)}`);
   b.append(forte, document.createTextNode(` ${rotulo}`));
   b.append(makeElement('small', undefined, detalheTxt));
   // the symbol of the move in the corner, colored by how serious it was (??, ?, ?!, or # for a missed mate)
@@ -1142,7 +1142,7 @@ function drawMoves(d: GameDetail): void {
     // each row: move number | White | its words | Black | its words. If the starting position is Black's, White's cells stay empty
     if (l.side === 'white') box.append(makeElement('span', 'num', `${l.number}.`));
     else if (i === 0) box.append(makeElement('span', 'num', `${l.number}.`), makeElement('span'), makeElement('span'));
-    const b = makeElement('button', undefined, l.san);
+    const b = makeElement('button', undefined, showMoves(l.san));
     b.type = 'button';
     b.dataset['ply'] = String(l.ply);
     const nag = l.nags.find((n) => NAG_SYMBOL[n]);

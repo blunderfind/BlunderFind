@@ -5,7 +5,7 @@ import { createTranslator, say, type Language } from '../src/core/i18n';
 import { timeBand, sidePoints, summarizeGame, type FullSummary } from '../src/core/report';
 
 /** The general comment in the requested language (the core returns sentences still without a language). */
-const frases = (r: FullSummary, idioma: Language = 'pt'): string[] => r.text.map((par) => par.map((f) => say(createTranslator(idioma), f)).join(' '));
+const frases = (r: FullSummary, idioma: Language = 'pt'): string[] => r.text.map((par) => par.map((f) => say(createTranslator(idioma, undefined, 'en'), f)).join(' '));
 const tudo = (r: FullSummary, idioma: Language = 'pt'): string => frases(r, idioma).join(' ');
 
 const pos = (uci: string, cp: number): AnalyzedPosition => ({ lines: [{ uci, cp }] });

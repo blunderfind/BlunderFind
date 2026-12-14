@@ -83,7 +83,7 @@ describe('aplicarAnalise', () => {
     expect(r.analysis).toMatchObject({ engine: 'Stockfish 19', multipv: 3 });
     // the limit is a text without a language: the screen translates it on the spot
     expect(r.analysis?.limit).toEqual({ id: 'limit.depth', params: { n: 14 } });
-    expect(say(createTranslator('pt'), r.analysis!.limit)).toBe('profundidade 14');
+    expect(say(createTranslator('pt', undefined, 'en'), r.analysis!.limit)).toBe('profundidade 14');
     expect(say(createTranslator('en'), r.analysis!.limit)).toBe('depth 14');
   });
 
@@ -100,7 +100,7 @@ describe('aplicarAnalise', () => {
     // the program's comment is text without a language; the PGN's (comentario) is erased when there is its own
     // analysis
     expect(qh5.comment).toBeUndefined();
-    const frase = (idioma: 'pt' | 'en') => qh5.appComment!.map((f) => say(createTranslator(idioma), f)).join(' ');
+    const frase = (idioma: 'pt' | 'en') => qh5.appComment!.map((f) => say(createTranslator(idioma, undefined, 'en'), f)).join(' ');
     expect(frase('pt')).toContain('Erro grave: Qh5. Você estava em posição igual e ficou perdendo.');
     expect(frase('pt')).toContain('O melhor era Nf3.');
     expect(frase('en')).toContain('Blunder: Qh5. You were on equal terms and ended up losing.');

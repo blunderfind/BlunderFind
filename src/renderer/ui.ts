@@ -69,7 +69,7 @@ export function showMaterial(barra: HTMLElement, m: Material, lado: 'white' | 'b
 export function formatDate(d: string): string {
   const m = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(d);
   if (!m) return d.replace(/\?/g, '–');
-  if (chosenLanguage() === 'pt') return `${m[3]}/${m[2]}/${m[1]}`;
+  if (chosenLanguage() === 'pt' || chosenLanguage() === 'es') return `${m[3]}/${m[2]}/${m[1]}`;
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))));
 }
 

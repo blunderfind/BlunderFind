@@ -3,7 +3,7 @@ import { classifyMistake, type MistakeType } from '../src/core/mistakes';
 import { createTranslator, say } from '../src/core/i18n';
 
 const en = createTranslator('en');
-const pt = createTranslator('pt');
+const pt = createTranslator('pt', undefined, 'en');
 const emIngles = (t: MistakeType | undefined) => (t ? say(en, t.reason) : undefined);
 const emPortugues = (t: MistakeType | undefined) => (t ? say(pt, t.reason) : undefined);
 

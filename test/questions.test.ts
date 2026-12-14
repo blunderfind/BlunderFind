@@ -21,8 +21,8 @@ function pastor() {
   return applyAnalysis(d, a);
 }
 
-const fala = (p: Question, idioma: Language = 'pt'): string => p.answer.map((f) => say(createTranslator(idioma), f)).join(' ');
-const pergunta = (p: Question, idioma: Language = 'pt'): string => say(createTranslator(idioma), p.question);
+const fala = (p: Question, idioma: Language = 'pt'): string => p.answer.map((f) => say(createTranslator(idioma, undefined, 'en'), f)).join(' ');
+const pergunta = (p: Question, idioma: Language = 'pt'): string => say(createTranslator(idioma, undefined, 'en'), p.question);
 
 describe('mate deixado escapar em posição que continua ganha', () => {
   /** 4.d3?! lets 4.Qxf7# go, but White is still winning. */
@@ -100,7 +100,7 @@ describe('perguntas sobre um erro grave', () => {
   });
 
   it('as avaliações viram palavras, do lado de quem jogou', () => {
-    const diz = (a: Parameters<typeof positionState>[0]) => say(createTranslator('pt'), positionState(a));
+    const diz = (a: Parameters<typeof positionState>[0]) => say(createTranslator('pt', undefined, 'en'), positionState(a));
     expect(diz({ cp: 450 })).toBe('ganhando');
     expect(diz({ cp: 150 })).toBe('melhor');
     expect(diz({ cp: 50 })).toBe('um pouco melhor');
@@ -118,7 +118,7 @@ describe('perguntas sobre um erro grave', () => {
 });
 
 describe('a mudança da posição em palavras', () => {
-  const di = (idioma: Language, x: Parameters<typeof say>[1]): string => say(createTranslator(idioma), x);
+  const di = (idioma: Language, x: Parameters<typeof say>[1]): string => say(createTranslator(idioma, undefined, 'en'), x);
 
   it('diz de onde para onde a posição foi', () => {
     const x = positionChange({ cp: 150 }, { cp: -20 }, 170);
@@ -177,7 +177,7 @@ describe('partida em que ninguém sou eu: sem "você"', () => {
     const { withoutYou } = await import('../src/core/neutral');
     const { msg } = await import('../src/core/i18n');
     const m = msg('ans.cost_mistake', { san: 'Ne4', from: msg('ans.state_better'), to: msg('ans.state_equal') });
-    expect(say(createTranslator('pt'), withoutYou(m, 'black'))).toBe('Sim, foi um erro: antes de Ne4 as pretas estavam melhor; depois, passaram a estar em posição igual.');
+    expect(say(createTranslator('pt', undefined, 'en'), withoutYou(m, 'black'))).toBe('Sim, foi um erro: antes de Ne4 as pretas estavam melhor; depois, passaram a estar em posição igual.');
     expect(say(createTranslator('en'), withoutYou(m, 'white'))).toBe('Yes, it was a mistake: before Ne4 White was better; afterwards equal terms.'.replace('equal terms', 'on equal terms'));
     expect(withoutYou(msg('ans.because'), 'white').id).toBe('ans.because');
   });

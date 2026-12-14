@@ -1,6 +1,9 @@
+import { localizeMoves, resolveNotation, type NotationPreference } from '../core/notation';
 import { createTranslator, say as sayWith, errorMessage, resolveLanguage, translateMessage, type TextKey, type Language, type Params, type LanguagePreference, type Msg } from '../core/i18n';
 
 let currentLanguage: Language = 'en';
+let notationPreference: NotationPreference = 'auto';
+let currentNotation: Language = 'en';
 let translate = createTranslator(currentLanguage);
 let firstTime = true;
 const listeners: Array<() => void> = [];
@@ -16,6 +19,9 @@ export const message = (e: unknown): string => errorMessage(translate, e);
 export const translateText = (texto: string): string => translateMessage(translate, texto);
 
 export const chosenLanguage = (): Language => currentLanguage;
+
+/** A move (or a text with moves) from the program, with the piece letters of the chosen notation. */
+export const showMoves = (texto: string): string => localizeMoves(texto, currentNotation);
 
 /**
  * Registers something that has to be redrawn when the language changes (labels built by the code, not by the HTML).
@@ -50,10 +56,22 @@ export function setLanguage(preferencia: LanguagePreference): boolean {
   const novo = resolveLanguage(preferencia, navigator.language);
   const mudou = novo !== currentLanguage;
   currentLanguage = novo;
-  translate = createTranslator(novo);
-  document.documentElement.lang = novo === 'pt' ? 'pt-BR' : 'en';
+  currentNotation = resolveNotation(notationPreference, novo);
+  translate = createTranslator(novo, undefined, currentNotation);
+  document.documentElement.lang = novo === 'pt' ? 'pt-BR' : novo === 'es' ? 'es' : 'en';
   translatePage(document, firstTime);
   firstTime = false;
+  if (mudou) for (const fn of listeners) fn();
+  return mudou;
+}
+
+/** Applies the notation preference ("auto" = the interface language's). Returns true if the letters changed. */
+export function setNotation(preferencia: NotationPreference): boolean {
+  notationPreference = preferencia;
+  const novo = resolveNotation(preferencia, currentLanguage);
+  const mudou = novo !== currentNotation;
+  currentNotation = novo;
+  translate = createTranslator(currentLanguage, undefined, currentNotation);
   if (mudou) for (const fn of listeners) fn();
   return mudou;
 }

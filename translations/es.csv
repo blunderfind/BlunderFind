@@ -1,0 +1,1114 @@
+﻿key;English;es
+piece.p;pawn;peón
+piece.n;knight;caballo
+piece.b;bishop;alfil
+piece.r;rook;torre
+piece.q;queen;dama
+piece.k;king;rey
+piece.x;piece;pieza
+error.mate;after this move the opponent had mate in {n};tras esta jugada el rival tenía mate en {n}
+error.tactic_check;the opponent replied with check ({san}) and gained a tempo;el rival respondió con jaque ({san}) y ganó un tiempo
+error.positional;the position got worse without an immediate tactic from the opponent;la posición empeoró sin una táctica inmediata del rival
+ui.nav.label;Main navigation;Navegación principal
+ui.nav.games;Games;Partidas
+ui.nav.play;Play;Jugar
+ui.nav.charts;Charts;Gráficos
+ui.nav.engines;Engines;Motores
+ui.nav.settings;Settings;Ajustes
+ui.nav.guide;Guide;Guía
+ui.nav.play.tip;Play against an engine (Maia, Stockfish…);Jugar contra un motor (Maia, Stockfish…)
+ui.nav.charts.tip;The big picture of your game: your main weak spot, results, phases and progress;El panorama de tu juego: tu principal punto débil, resultados, fases y progreso
+ui.nav.settings.tip;Settings: your names and the analysis;Ajustes: tus nombres y el análisis
+ui.nav.guide.tip;Discoveries guide: what your games can show you;Guía de descubrimientos: lo que tus partidas pueden mostrarte
+ui.nav.board.tip;Board color (green, brown, blue);Color del tablero (verde, marrón, azul)
+ui.nav.theme.tip;Switch theme (automatic, light, dark);Cambiar el tema (automático, claro, oscuro)
+ui.theme.auto;Auto;Auto
+ui.theme.light;Light;Claro
+ui.theme.dark;Dark;Oscuro
+ui.board.green;Green;Verde
+ui.board.brown;Brown;Marrón
+ui.board.blue;Blue;Azul
+ui.games.title;Games;Partidas
+ui.games.import;Import PGN…;Importar PGN…
+ui.games.folder;Folder…;Carpeta…
+ui.games.paste;Paste…;Pegar…
+ui.games.search;Search player…;Buscar jugador…
+ui.games.search.aria;Search player;Buscar jugador
+ui.games.filter_source.aria;Filter by source;Filtrar por origen
+ui.games.filter_mine.aria;Filter by my result;Filtrar por mi resultado
+ui.games.filter.all;All games;Todas las partidas
+ui.games.filter.homework;Homework: losses without a label;Tarea: derrotas sin etiqueta
+ui.games.filter.losses;My losses;Mis derrotas
+ui.games.filter.wins;My wins;Mis victorias
+ui.games.filter.draws;My draws;Mis tablas
+ui.games.next_loss;Next loss without a label ▶;Próxima derrota sin etiqueta ▶
+ui.games.analyze_missing;Analyze games without an evaluation;Analizar partidas sin evaluación
+ui.games.deepen;Deepen with my engine;Profundizar con mi motor
+ui.games.deepen.tip;Optional: the games already have the evaluation from the PGN. Analyzing with your engine adds the best move, the top 3 and the green arrows.;Opcional: las partidas ya traen la evaluación del PGN. Analizar con tu motor añade la mejor jugada, las 3 mejores y las flechas verdes.
+ui.games.cancel;Cancel;Cancelar
+ui.games.empty;No games yet. Import a PGN file to get started.;Aún no hay partidas. Importa un archivo PGN para empezar.
+ui.games.pick;Choose a game from the list.;Elige una partida de la lista.
+ui.games.keys_hint;Use the ← → arrow keys to step through the moves and F to flip the board.;Usa las flechas ← → para recorrer las jugadas y la tecla F para girar el tablero.
+ui.games.evalbar.tip;Evaluation (White at the top of the green bar);Evaluación (las blancas arriba en la barra verde)
+ui.games.btn_start.tip;Start (Home);Inicio (Inicio)
+ui.games.btn_prev.tip;Previous move (←);Jugada anterior (←)
+ui.games.btn_next.tip;Next move (→);Jugada siguiente (→)
+ui.games.btn_end.tip;End (End);Final (Fin)
+ui.games.btn_flip.tip;Flip the board (F);Girar el tablero (F)
+ui.games.arrows;mistake arrows;flechas del error
+ui.games.arrows.tip;"On the mistake: green arrow = the best move, yellow = what was played; on the next position, red arrow = what the opponent could do";"En el error: flecha verde = la mejor jugada, amarilla = la que se jugó; en la posición siguiente, flecha roja = lo que podía hacer el rival"
+ui.profiles.main;Main;Principal
+ui.profiles.label;Profile;Perfil
+ui.profiles.manage;Manage profiles;Gestionar perfiles
+ui.profiles.title;Profiles;Perfiles
+ui.profiles.hint;A profile is a separate workspace with its own games, analyses, notes and “my names”. Use one per book or study, so it does not mix with your own games.;Un perfil es un espacio de trabajo aparte, con sus propias partidas, análisis, notas y «mis nombres». Usa uno por libro o estudio, para que no se mezcle con tus propias partidas.
+ui.profiles.new_placeholder;New profile name;Nombre del nuevo perfil
+ui.profiles.create;Create;Crear
+ui.profiles.close;Close;Cerrar
+ui.profiles.games;{count} games;{count} partidas
+ui.profiles.rename;Rename;Renombrar
+ui.profiles.delete;Delete;Eliminar
+ui.profiles.delete_sure;Delete with its {count} games?;¿Eliminar con sus {count} partidas?
+ui.error.unknown;Something went wrong.;Algo salió mal.
+ui.moves.words_white;The words describe the position after each move, from White’s side (the side at the bottom of the board).;Las palabras describen la posición después de cada jugada, desde el lado de las blancas (el lado de abajo del tablero).
+ui.moves.words_black;The words describe the position after each move, from Black’s side (the side at the bottom of the board).;Las palabras describen la posición después de cada jugada, desde el lado de las negras (el lado de abajo del tablero).
+ui.moves.mate_for;mate in {n};mate en {n}
+ui.moves.mate_against;mated in {n};mate recibido en {n}
+ui.deep.hint;Reads the critical moves again with a deeper search, to check the first reading.;Vuelve a leer las jugadas críticas con una búsqueda más profunda, para comprobar la primera lectura.
+ui.deep.depth.tip;Search depth: deeper is slower (about 5 to 10 minutes per game at 22 on a laptop).;Profundidad de búsqueda: más profunda es más lenta (unos 5 a 10 minutos por partida con 22 en un portátil).
+ui.deep.button;Deepen critical moves;Profundizar las jugadas críticas
+ui.deep.cancel;Cancel;Cancelar
+ui.deep.progress;Deepening the critical moves… {done} of {total} positions;Profundizando las jugadas críticas… {done} de {total} posiciones
+ui.deep.done;Deepened {count} critical moves.;Se profundizaron {count} jugadas críticas.
+ui.deep.line;Deeper check (depth {depth}): {arrow}.;Comprobación más profunda (profundidad {depth}): {arrow}.
+ui.deep.best;The best was {best}.;La mejor era {best}.
+ui.deep.verdict_same;It confirms the first reading.;Confirma la primera lectura.
+ui.deep.verdict_milder;At this depth it is not a serious mistake: the first reading was too harsh.;A esta profundidad no es un error grave: la primera lectura fue demasiado dura.
+ui.deep.verdict_smaller;Still a mistake, but smaller than the first reading showed.;Sigue siendo un error, pero menor de lo que mostró la primera lectura.
+ui.deep.verdict_harsher;At this depth it is worse than the first reading showed.;A esta profundidad es peor de lo que mostró la primera lectura.
+ui.deep.verdict_no_mate;At this depth the mate was not there to be missed.;A esta profundidad el mate no estaba ahí para dejarlo escapar.
+ui.games.zen;Zen;Zen
+ui.games.zen.tip;Zen mode: hides the game list and gives the explanations more room.;Modo Zen: oculta la lista de partidas y da más espacio a las explicaciones.
+ui.board.size;Board size;Tamaño del tablero
+ui.board.smaller;Smaller board;Tablero más pequeño
+ui.board.larger;Larger board;Tablero más grande
+ui.board.splitter.tip;"Drag left or right to make only the board bigger or smaller; double-click to go back";"Arrastra a izquierda o derecha para agrandar o reducir solo el tablero; doble clic para volver"
+ui.nav.about;About;Acerca de
+ui.nav.about.tip;About BlunderFind: version, links and check for updates;Acerca de BlunderFind: versión, enlaces y búsqueda de actualizaciones
+ui.about.title;About BlunderFind;Acerca de BlunderFind
+ui.about.version;Version {v};Versión {v}
+ui.about.what;Finds the pattern behind your chess blunders. Free software (GPL-3.0), made by one person. It runs on your computer: your games are not sent anywhere, and there is no generative AI.;Encuentra el patrón detrás de tus errores en el ajedrez. Software libre (GPL-3.0), hecho por una persona. Funciona en tu ordenador: tus partidas no se envían a ninguna parte y no hay inteligencia artificial generativa.
+ui.about.check;Check for updates;Buscar actualizaciones
+ui.about.checking;Checking…;Buscando…
+ui.about.newer;Version {v} is available.;La versión {v} está disponible.
+ui.about.download;Open the download page;Abrir la página de descarga
+ui.about.current;You have the latest version ({v}).;Ya tienes la última versión ({v}).
+ui.about.error;Could not check (no internet, or GitHub did not answer). You can open the download page and look yourself.;No se pudo comprobar (sin internet, o GitHub no respondió). Puedes abrir la página de descarga y mirar tú mismo.
+ui.about.privacy;The check happens only when you click the button. It sends nothing about you or your games, and the program downloads and installs nothing: you decide what to download.;La búsqueda solo ocurre cuando haces clic en el botón. No envía nada sobre ti ni sobre tus partidas, y el programa no descarga ni instala nada: tú decides qué descargar.
+ui.about.site;Project page;Página del proyecto
+ui.about.issues;Questions or ideas (GitHub);Dudas o ideas (GitHub)
+ui.about.contact;"Contact: contact.blunderfind@gmail.com (write in your own language; I answer in it)";"Contacto: contact.blunderfind@gmail.com (escribe en tu idioma; respondo en él)"
+ui.about.translation;The translations other than English and Portuguese are first drafts and may contain mistakes. If you notice one, please tell me: it helps a lot, and I will fix it.;Las traducciones distintas del inglés y del portugués son primeros borradores y pueden contener errores. Si notas alguno, avísame, por favor: ayuda mucho, y lo corregiré.
+ui.about.credits;Built with chess.js and the Lichess chessground board. Thanks to Lucas Chess for the support and for listing this project.;Hecho con chess.js y el tablero chessground de Lichess. Gracias a Lucas Chess por el apoyo y por incluir este proyecto en su lista.
+ui.about.open_failed;Could not open the link.;No se pudo abrir el enlace.
+ui.about.close;Close;Cerrar
+ui.games.analyze_this;Analyze this game;Analizar esta partida
+ui.today.challenge;Challenge of the day;Reto del día
+ui.today.challenge_go;Take the challenge;Aceptar el reto
+ui.today.challenge_text;Game from {date}, move {n}. Think first: what would you play here?;Partida del {date}, jugada {n}. Piensa primero: ¿qué jugarías aquí?
+ui.today.homework;Homework;Tarea
+ui.today.seen;Mistakes you could have seen;Errores que podías haber visto
+ui.today.seen_go;See the list;Ver la lista
+ui.today.seen_some;You have {n} mistakes that a closer look could have avoided.;Tienes {n} errores que una mirada más atenta habría evitado.
+ui.today.seen_none;Open Charts and look for these mistakes in your games.;Abre Gráficos y busca estos errores en tus partidas.
+ui.today.pattern;Your main weak spot;Tu principal punto débil
+ui.today.pattern_text;The Charts screen shows which kind of mistake repeats most in your games.;La pantalla Gráficos muestra qué tipo de error se repite más en tus partidas.
+ui.today.pattern_go;See it;Verlo
+ui.today.progress;How you are improving;Cómo estás mejorando
+ui.today.progress_text;Compare your recent games with the older ones.;Compara tus partidas recientes con las más antiguas.
+ui.today.progress_go;See the progress;Ver el progreso
+ui.games.close;Close game;Cerrar partida
+ui.games.close.tip;Closes this game and goes back to the study cards;Cierra esta partida y vuelve a las tarjetas de estudio
+ui.games.continue;Continue from here against the engine;Continuar desde aquí contra el motor
+ui.games.splitter.tip;"Drag up or down to share the space; double-click to go back to automatic";"Arrastra arriba o abajo para repartir el espacio; doble clic para volver al automático"
+ui.games.continue.tip;Plays against the engine from the position on the board;Juega contra el motor desde la posición del tablero
+ui.games.tab.moves;Moves;Jugadas
+ui.games.tab.summary;Summary;Resumen
+ui.games.tab.notes;Notes;Notas
+ui.games.tab.opponent;Opponent;Rival
+ui.opp.opponent;Opponent;Rival
+ui.opp.v.no_analysis;Analyze this game with the app first to read the opponent.;Analiza primero esta partida con el programa para leer al rival.
+ui.opp.v.too_short;There are too few moves after the opening to tell anything.;Hay muy pocas jugadas después de la apertura para poder decir algo.
+ui.opp.v.nothing;No serious mistake by the opponent from move 11 on. That alone says nothing: many people play cleanly.;Ningún error grave del rival desde la jugada 11. Eso por sí solo no dice nada: mucha gente juega limpio.
+ui.opp.v.human;Signs of a human: {n} serious mistake(s) in positions that were not lost. The biggest was {san} at move {number}, which lost {pawns} pawns.;Señales de una persona: {n} error(es) grave(s) en posiciones que no estaban perdidas. El mayor fue {san} en la jugada {number}, que perdió {pawns} peones.
+ui.opp.v.late;At least one came late in the game (move 25 or later).;Al menos uno llegó tarde en la partida (jugada 25 o posterior).
+ui.opp.even;The opponent’s time per move is very even. This is only a sign to look at: it also happens with players who play fast and steady.;El tiempo del rival por jugada es muy parejo. Es solo una señal para mirar: también ocurre con jugadores que juegan rápido y con ritmo constante.
+ui.opp.col.metric;Measure;Medida
+ui.opp.col.you;You;Tú
+ui.opp.col.opp;Opponent;Rival
+ui.opp.row.loss;Average loss per move (from move 11);Pérdida media por jugada (desde la jugada 11)
+ui.opp.row.top1;Moves equal to the engine’s first choice;Jugadas iguales a la primera elección del motor
+ui.opp.row.top3;Moves among the engine’s top 3;Jugadas entre las 3 mejores del motor
+ui.opp.row.serious;Serious mistakes;Errores graves
+ui.opp.row.time;Median time per move;Tiempo mediano por jugada
+ui.opp.row.spread;Time spread (lower = more even);Dispersión del tiempo (menor = más parejo)
+ui.opp.mistakes;The opponent’s serious mistakes (click to see on the board);Los errores graves del rival (haz clic para verlos en el tablero)
+ui.opp.note;These are signs, not proof. Only the site, with much more data, can say whether someone used an engine.;Son señales, no pruebas. Solo el sitio, con muchos más datos, puede decir si alguien usó un motor.
+ui.games.tab.critical;Critical;Críticas
+ui.games.tab.info;Info;Info
+ui.games.use_label;Use this label;Usar esta etiqueta
+ui.games.labels;Labels;Etiquetas
+ui.games.my_notes;My notes;Mis notas
+ui.games.notes.placeholder;What happened? What would I do differently?;¿Qué pasó? ¿Qué haría distinto?
+ui.games.ttt_link.placeholder;Link to the game on Take Take Take;Enlace a la partida en Take Take Take
+ui.games.ttt_text.placeholder;Summary pasted from Take Take Take;Resumen pegado desde Take Take Take
+ui.play.title;Play against an engine;Jugar contra un motor
+ui.play.from_position;Start from a position:;Empezar desde una posición:
+ui.play.use_standard;Use the normal starting position;Usar la posición inicial normal
+ui.play.no_engines;No engine found. Open <b>Engines</b> and choose the folder where they are.;No se encontró ningún motor. Abre <b>Motores</b> y elige la carpeta donde están.
+ui.play.opponent;Opponent;Rival
+ui.play.color;Your color;Tu color
+ui.play.white;White;Blancas
+ui.play.black;Black;Negras
+ui.play.random;Random;Al azar
+ui.play.time;Time (minutes + increment);Tiempo (minutos + incremento)
+ui.play.time.rapid;10 + 6 (rapid);10 + 6 (rápida)
+ui.play.time.blitz5;5 + 3 (blitz);5 + 3 (blitz)
+ui.play.time.blitz3;3 + 2 (blitz);3 + 2 (blitz)
+ui.play.time.none;No clock;Sin reloj
+ui.play.elo;Engine strength (Elo, optional);Fuerza del motor (Elo, opcional)
+ui.play.elo.placeholder;full strength;fuerza máxima
+ui.play.analyze_after;Analyze the game when it ends;Analizar la partida al terminar
+ui.play.hint;Maia plays with 1 node, imitating a human player of the chosen level. The game is saved to the game list when it ends.;Maia juega con 1 nodo, imitando a un jugador humano del nivel elegido. La partida se guarda en la lista de partidas al terminar.
+ui.play.start;Start game;Empezar partida
+ui.play.status;Choose an opponent and start.;Elige un rival y empieza.
+ui.play.back_to_list;Back to the game list;Volver a la lista de partidas
+ui.play.new_game;New game;Nueva partida
+ui.play.try_again;Try again;Intentarlo de nuevo
+ui.play.resign;Resign;Abandonar la partida
+ui.play.abandon;Abandon without saving;Salir sin guardar
+ui.play.abandon.tip;Leaves the game without saving anything;Sale de la partida sin guardar nada
+ui.play.moves;Moves;Jugadas
+ui.charts.title;Charts;Gráficos
+ui.charts.how_to_read;How to read this page →;Cómo leer esta página →
+ui.charts.how_to_read.tip;What each number means and what you can discover;Qué significa cada número y qué puedes descubrir
+ui.charts.source;Source;Origen
+ui.charts.color;Color;Color
+ui.charts.color.both;White and Black;Blancas y negras
+ui.charts.color.white;White;Blancas
+ui.charts.color.black;Black;Negras
+ui.charts.period;Period;Período
+ui.charts.period.all;All time;Todo el tiempo
+ui.charts.period.30;Last 30 days;Últimos 30 días
+ui.charts.period.90;Last 90 days;Últimos 90 días
+ui.charts.period.180;Last 6 months;Últimos 6 meses
+ui.charts.opponent;Opponent;Rival
+ui.charts.opponent.placeholder;name contains…;el nombre contiene…
+ui.charts.variations;include training variations;incluir variantes de entrenamiento
+ui.charts.loading_n;Calculating your profile… {done} of {total} games;Calculando tu perfil… {done} de {total} partidas
+ui.charts.loading;Calculating your profile… (the first time it takes a few seconds);Calculando tu perfil… (la primera vez tarda unos segundos)
+ui.charts.sub.better;Am I improving?;¿Estoy mejorando?
+ui.charts.sub.phase;By phase;Por fase
+ui.charts.sub.pace;Pace;Ritmo
+ui.charts.sub.months;Score by month;Puntuación por mes
+ui.charts.sub.opponents;Opponents;Rivales
+ui.remain.title;Opponents to look at;Rivales para mirar
+ui.remain.explain;Games where you can read the analysis of the opponent. The ones with a serious mistake in a position that was not lost (a sign of a human) are taken out. What is left is a short list to look at.;Partidas en las que se puede leer el análisis del rival. Se descartan las que tienen un error grave en una posición que no estaba perdida (señal de una persona). Lo que queda es una lista corta para revisar.
+ui.remain.none;There are no analyzed games with the opponent read yet. The first time, the Charts take a while to recalculate.;Aún no hay partidas analizadas con el rival leído. La primera vez, los Gráficos tardan un poco en recalcularse.
+ui.remain.counts;{total} games read: {human} with signs of a human, {short} too short, {clean} with no serious mistake from the opponent.;{total} partidas leídas: {human} con señales de una persona, {short} demasiado cortas, {clean} sin ningún error grave del rival.
+ui.remain.col.rating;Rating;Rating
+ui.remain.col.top1;Engine’s 1st choice;1.ª elección del motor
+ui.remain.col.loss;Average loss;Pérdida media
+ui.remain.showing;Showing {n} of {total}, those closest to the engine first.;Mostrando {n} de {total}, primero las más cercanas al motor.
+ui.remain.note;Having no serious mistake is NOT proof of an engine: strong players and short, forced games play clean too. Look at the game, and only the site can decide.;No tener ningún error grave NO es prueba de un motor: los jugadores fuertes y las partidas cortas y forzadas también salen limpias. Mira la partida, y solo el sitio puede decidir.
+ui.today.strong;What you already do well;Lo que ya haces bien
+ui.today.strong_text;The Charts screen also shows your good habits, with the games where they happened.;La pantalla Gráficos también muestra tus buenos hábitos, con las partidas donde ocurrieron.
+ui.today.strong_go;See them;Verlos
+ui.strong.badge;The strong side of your game;El lado fuerte de tu juego
+ui.strong.list;Your good habits:;Tus buenos hábitos:
+ui.strong.heading;What you already do well;Lo que ya haces bien
+ui.strong.keep;Keep doing this. These are habits worth repeating, and they help your rating over time.;Sigue así. Son hábitos que vale la pena repetir, y con el tiempo ayudan a tu rating.
+ui.strong.chances;chances you took;oportunidades que aprovechaste
+ui.strong.chances.text;"Your opponent made a clear mistake {of} times; in {n} of them ({pct}%) your next move did not waste it.";"Tu rival cometió un error claro {of} veces; en {n} de ellas ({pct}%) tu jugada siguiente no lo desaprovechó."
+ui.strong.stronger;games held against much stronger players;partidas sostenidas contra jugadores mucho más fuertes
+ui.strong.stronger.text;Of {of} games against players rated 200 or more above you, you won or drew {n} ({pct}%).;De {of} partidas contra jugadores con 200 o más de rating por encima del tuyo, ganaste o hiciste tablas en {n} ({pct}%).
+ui.strong.converted;big advantages turned into wins;grandes ventajas convertidas en victorias
+ui.strong.converted.text;You reached +3 or more in {of} games and won {n} of them ({pct}%).;Llegaste a +3 o más en {of} partidas y ganaste {n} de ellas ({pct}%).
+ui.strong.clean;games without a serious mistake;partidas sin ningún error grave
+ui.strong.clean.text;{n} of your {of} games with 20 moves or more ({pct}%) had no serious mistake of yours.;{n} de tus {of} partidas de 20 jugadas o más ({pct}%) no tuvieron ningún error grave tuyo.
+ui.whatif.title;What if you converted more?;¿Y si convirtieras más?
+ui.whatif.intro;You had a big advantage (+3 or more) in {ahead} games and won {won} of them ({pct}). This is what changes if you win more of those, and nothing else.;Tuviste una gran ventaja (+3 o más) en {ahead} partidas y ganaste {won} de ellas ({pct}). Esto es lo que cambia si ganas más de esas, y nada más.
+ui.whatif.col.goal;Goal;Objetivo
+ui.whatif.col.conversion;Advantages won;Ventajas ganadas
+ui.whatif.col.score;Overall score;Puntuación total
+ui.whatif.col.strength;Estimated strength;Fuerza estimada
+ui.whatif.today;Today;Hoy
+ui.whatif.better;8 points more;8 puntos más
+ui.whatif.goal;Strength of;Fuerza de
+ui.whatif.unreachable;A strength of {n} is not reached by converting alone: it also takes fewer mistakes elsewhere.;Una fuerza de {n} no se alcanza solo convirtiendo: también hacen falta menos errores en otras partes.
+ui.whatif.note;A rough estimate with the Elo formula, against the same opponents. It is not the rating of the site, and as your rating goes up your opponents get stronger too. Use the share of advantages won as your thermometer.;Una estimación aproximada con la fórmula Elo, contra los mismos rivales. No es el rating del sitio, y a medida que sube tu rating tus rivales también son más fuertes. Usa la proporción de ventajas ganadas como tu termómetro.
+ui.next.badge;Do this next;Haz esto ahora
+ui.next.ask.tactic;what does my opponent threaten now, a check or a capture?;¿qué amenaza ahora mi rival, un jaque o una captura?
+ui.next.ask.loose_piece;does this move leave a piece undefended?;¿esta jugada deja una pieza sin defensa?
+ui.next.ask.mate;can my king be checked or mated after this move?;¿pueden darle jaque o mate a mi rey después de esta jugada?
+ui.next.ask.positional;which of my pieces gets worse, and can I trade and simplify?;¿cuál de mis piezas queda peor, y puedo cambiar y simplificar?
+ui.next.today;Three games for today. Look at the position, choose your move, then check.;Tres partidas para hoy. Mira la posición, elige tu jugada y luego comprueba.
+ui.next.game;Game {n} · {opponent};Partida {n} · {opponent}
+ui.next.done;Done for today. Come back tomorrow.;Terminado por hoy. Vuelve mañana.
+ui.next.goal;"Your goal: strength of {n}. You win {now}% of your big advantages; the goal asks for about {need}%.";"Tu objetivo: fuerza de {n}. Ganas el {now}% de tus grandes ventajas; el objetivo pide cerca del {need}%."
+ui.next.goal_far;Your goal: strength of {n}. It takes more wins from your advantages and fewer mistakes elsewhere.;Tu objetivo: fuerza de {n}. Hace falta ganar más de tus ventajas y cometer menos errores en otras partes.
+ui.next.preparing;Preparing your task for today…;Preparando tu tarea de hoy…
+ui.next.title.red;Stop losing by one move;Deja de perder por una sola jugada
+ui.next.title.green;Finish the games you are winning;Termina las partidas que estás ganando
+ui.next.task.red;Before every move, ask: {question};Antes de cada jugada, pregúntate: {question}
+ui.next.task.green;When you are clearly ahead, ask before every move: {question};Cuando vayas claramente por delante, antes de cada jugada pregúntate: {question}
+ui.next.why.red;It is the most common reason in your losses decided by one move ({share}%).;Es la causa más común en tus derrotas decididas por una sola jugada ({share}%).
+ui.next.why.green;It is the most common reason in the big advantages you did not win ({share}%).;Es la causa más común en las grandes ventajas que no ganaste ({share}%).
+ui.next.word.tactic;Tactic: a forcing move that wins something. Here, right after your move, your opponent had a check or a capture that hurt you.;Táctica: una jugada forzada que gana algo. Aquí, justo después de tu jugada, tu rival tenía un jaque o una captura que te perjudicó.
+ui.next.word.loose_piece;Undefended piece: no other piece of yours protects it. Your opponent takes it and you cannot take back.;Pieza sin defensa: ninguna otra pieza tuya la protege. Tu rival la captura y tú no puedes recapturar.
+ui.next.word.mate;Mate: your king is attacked and has no way out. Here your move allowed a forced mate.;Mate: tu rey está atacado y no tiene salida. Aquí tu jugada permitió un mate forzado.
+ui.next.word.positional;Position got worse: your opponent had no check or capture right away. Usually a piece or your king ended up badly placed.;La posición empeoró: tu rival no tenía jaque ni captura inmediata. Normalmente una pieza o tu rey quedó mal colocado.
+ui.side.more;See in detail ▼;Ver en detalle ▼
+ui.side.less;Hide the details ▲;Ocultar los detalles ▲
+ui.side.red;Red side;Lado rojo
+ui.side.green;Green side;Lado verde
+ui.gap.none;No single heavy mistake;Ningún error grave concreto
+ui.gap.chances;chances you did not take;oportunidades que no aprovechaste
+ui.gap.chances.text;Of {of} clear mistakes by your opponents, your next move wasted {n}. By the kind of your move:;De {of} errores claros de tus rivales, tu jugada siguiente desaprovechó {n}. Por tipo de tu jugada:
+ui.gap.converted;big advantages not turned into wins;grandes ventajas no convertidas en victorias
+ui.gap.converted.text;You reached +3 in {of} games and did not win {n}. By the heaviest mistake of each game:;Llegaste a +3 en {of} partidas y no ganaste {n}. Por el error más grave de cada partida:
+ui.gap.clean;games with a serious mistake;partidas con un error grave
+ui.gap.clean.text;{n} of your {of} longer games had a serious mistake. By the heaviest mistake of each game:;{n} de tus {of} partidas más largas tuvieron un error grave. Por el error más grave de cada partida:
+ui.gap.stronger;losses to much stronger players;derrotas contra jugadores mucho más fuertes
+ui.gap.stronger.text;You lost {n} of {of} games against players 200 or more above you. By the heaviest mistake of each game:;Perdiste {n} de {of} partidas contra jugadores 200 o más por encima de ti. Por el error más grave de cada partida:
+ui.charts.sub.openings;Openings;Aperturas
+ui.charts.better;Are you improving?;¿Estás mejorando?
+ui.charts.better_needs;There are not enough games yet. You need at least two months with 10 analyzed games each.;Todavía no hay partidas suficientes. Hacen falta al menos dos meses con 10 partidas analizadas cada uno.
+ui.charts.better_yes;Yes: in the last 3 months you lose {recent} cp per move, against {before} cp in the 3 months before.;Sí: en los últimos 3 meses pierdes {recent} cp por jugada, frente a {before} cp en los 3 meses anteriores.
+ui.charts.better_no;A bit worse: in the last 3 months you lose {recent} cp per move, against {before} cp in the 3 months before.;Un poco peor: en los últimos 3 meses pierdes {recent} cp por jugada, frente a {before} cp en los 3 meses anteriores.
+ui.charts.better_same;About the same: in the last 3 months you lose {recent} cp per move, against {before} cp in the 3 months before.;Más o menos igual: en los últimos 3 meses pierdes {recent} cp por jugada, frente a {before} cp en los 3 meses anteriores.
+ui.charts.col.month;Month;Mes
+ui.charts.col.games;Games;Partidas
+ui.charts.col.loss;Average loss per move;Pérdida media por jugada
+ui.charts.col.serious;Serious mistakes per game;Errores graves por partida
+ui.charts.col.myrating;Your rating;Tu rating
+ui.charts.col.opprating;Opponents’ rating;Rating de los rivales
+ui.charts.better_rating;Playing against stronger opponents makes the positions harder: if your loss holds while the opponents’ rating goes up, that is progress.;Jugar contra rivales más fuertes hace las posiciones más difíciles: si tu pérdida se mantiene mientras sube el rating de los rivales, eso es progreso.
+ui.strength.title;Loss by opponent strength;Pérdida según la fuerza del rival
+ui.strength.col.band;Opponent;Rival
+ui.strength.col.share;Share of games;Proporción de partidas
+ui.strength.much_weaker;Much weaker (200+ below you);Mucho más débil (200+ por debajo de ti)
+ui.strength.weaker;Weaker (50 to 200 below);Más débil (50 a 200 por debajo)
+ui.strength.similar;Similar (within 50);Similar (dentro de 50)
+ui.strength.stronger;Stronger (50 to 200 above);Más fuerte (50 a 200 por encima)
+ui.strength.much_stronger;Much stronger (200+ above);Mucho más fuerte (200+ por encima)
+ui.strength.note;If your loss is about the same against every band, your play does not fall apart against stronger players. The share of games shows how much of your history is against them.;Si tu pérdida es parecida contra todos los niveles, tu juego no se desmorona contra jugadores más fuertes. La proporción de partidas muestra cuánto de tu historial es contra ellos.
+ui.charts.better_note;Lower is better. Small differences (under 5%) count as the same. Only analyzed games with at least 12 moves count.;Menos es mejor. Las diferencias pequeñas (menos del 5%) cuentan como iguales. Solo cuentan las partidas analizadas con al menos 12 jugadas.
+ui.charts.by_phase;Where you lose points, by phase;Dónde pierdes puntos, por fase
+ui.charts.conversion;Advantages that turn into wins;Ventajas que se convierten en victorias
+ui.charts.evolution;Month-by-month progress;Progreso mes a mes
+ui.charts.openings;Most played openings;Aperturas más jugadas
+ui.settings.title;Settings;Ajustes
+ui.settings.open_manual;Open the user manual (PDF);Abrir el manual del usuario (PDF)
+ui.settings.open_guide;Open the discoveries guide;Abrir la guía de descubrimientos
+ui.settings.start;"New here? Two steps: 1) write your player names below; 2) import your games on the Games screen and analyze them in “Game analysis”.";"¿Eres nuevo? Dos pasos: 1) escribe abajo tus nombres de jugador; 2) importa tus partidas en la pantalla Partidas y analízalas en «Análisis de las partidas»."
+ui.settings.names.comma;Use a comma between the names, not a space. Example: Manoale62, Alencar;Usa una coma entre los nombres, no un espacio. Ejemplo: Manoale62, Alencar
+ui.settings.guide_hint;Discoveries guide: what your games can show you. User manual: every screen and button.;Guía de descubrimientos: lo que tus partidas pueden mostrarte. Manual del usuario: cada pantalla y cada botón.
+ui.settings.language;Language;Idioma
+ui.settings.language.label;Interface language;Idioma de la interfaz
+ui.settings.notation.label;Move notation (piece letters);Notación de las jugadas (letras de las piezas)
+ui.settings.notation.auto;Same as the interface language;Igual que el idioma de la interfaz
+ui.settings.notation.hint;Which letters name the pieces in the moves, on screen. Choose English if the book you are reading uses it (N = knight, B = bishop). Your games, files and exports keep the standard English letters.;Qué letras nombran las piezas en las jugadas, en pantalla. Elige inglés si el libro que lees lo usa (N = caballo, B = alfil). Tus partidas, archivos y exportaciones conservan las letras inglesas estándar.
+ui.settings.language.auto;Automatic (system language);Automático (idioma del sistema)
+ui.settings.names;Your player names;Tus nombres de jugador
+ui.settings.names.hint;The names you play under (Lichess, Chess.com, Lucas Chess…), separated by COMMAS. Add every name you use, on every site: games played under a name that is not here are left out of the charts. The app also turns the board to your side and uses them to tell your moves from your opponent’s.;Los nombres con los que juegas (Lichess, Chess.com, Lucas Chess…), separados por COMAS. Añade todos los nombres que uses, en todos los sitios: las partidas jugadas con un nombre que no esté aquí quedan fuera de los gráficos. El programa también gira el tablero hacia tu lado y los usa para distinguir tus jugadas de las de tu rival.
+ui.settings.board;Board;Tablero
+ui.settings.board_size;Board size:;Tamaño del tablero:
+ui.settings.board_size.hint;"Applies to the Games and Play screens. You can also use the − and + buttons next to the board. To zoom the whole interface: Ctrl + and Ctrl − (or Ctrl with the mouse wheel); Ctrl 0 goes back to 100%.";"Se aplica a las pantallas Partidas y Jugar. También puedes usar los botones − y + junto al tablero. Para ampliar toda la interfaz: Ctrl + y Ctrl − (o Ctrl con la rueda del ratón); Ctrl 0 vuelve al 100%."
+ui.settings.show_destinations;Show where a piece can go when I pick it up;Mostrar adónde puede ir una pieza cuando la levanto
+ui.settings.show_destinations.hint;Off (default) is training without hints: when you click a piece only its square is highlighted, and after the move you see where it came from and where it went.;Desactivado (por defecto) es entrenar sin ayudas: al hacer clic en una pieza solo se resalta su casilla, y después de la jugada ves de dónde salió y adónde fue.
+ui.settings.chesslog;Bring in ChessLog;Traer ChessLog
+ui.settings.chesslog.hint;"Imports the local ChessLog backup (in ChessLog: Backup → ""Download backup (.json)""): games, labels, notes, Take Take Take summaries, comments and marks on each move, and your names. Nothing is deleted in ChessLog, games that already exist here are not duplicated, and what you already wrote here takes priority.";"Importa la copia de seguridad local de ChessLog (en ChessLog: Backup → ""Download backup (.json)""): partidas, etiquetas, notas, resúmenes de Take Take Take, comentarios y marcas en cada jugada, y tus nombres. No se borra nada en ChessLog, las partidas que ya existen aquí no se duplican, y lo que ya escribiste aquí tiene prioridad."
+ui.settings.chesslog.import;Import ChessLog backup…;Importar copia de ChessLog…
+ui.settings.analysis;Game analysis;Análisis de las partidas
+ui.settings.analysis.hint;Analysis is done by an engine, in the background. The deeper it goes, the more reliable and the slower it is. The report always shows the depth it was done at.;El análisis lo hace un motor, en segundo plano. Cuanto más profundo, más fiable y más lento. El informe siempre muestra la profundidad con la que se hizo.
+ui.settings.analysis_engine;Analysis engine;Motor de análisis
+ui.settings.engine_auto;Automatic (first Stockfish found);Automático (el primer Stockfish encontrado)
+ui.settings.depth;Depth (Stockfish and similar);Profundidad (Stockfish y similares)
+ui.settings.lines;Lines per position;Líneas por posición
+ui.settings.lines.one;1 (faster);1 (más rápido)
+ui.settings.lines.three;"3 (lets us measure the ""top 3"")";3 (permite medir el «top 3»)
+ui.settings.analysis.footnote;"Maia always plays with 1 node (human level); neural-network engines (Lc0) use 800 nodes per position.";"Maia siempre juega con 1 nodo (nivel humano); los motores de red neuronal (Lc0) usan 800 nodos por posición."
+ui.engines.title;Engines;Motores
+ui.engines.hint;The app talks to any UCI engine (Stockfish, Lc0, Maia, Patricia…). Choose the folder where they are and the app finds, checks and lists each one. Maia’s networks become one engine per level.;El programa habla con cualquier motor UCI (Stockfish, Lc0, Maia, Patricia…). Elige la carpeta donde están y el programa encuentra, comprueba y lista cada uno. Las redes de Maia se convierten en un motor por nivel.
+ui.engines.choose_folder;Choose engines folder…;Elegir carpeta de motores…
+ui.engines.search_again;Search again;Buscar de nuevo
+ui.engines.add;Add engine…;Añadir motor…
+ui.engines.col.name;Name;Nombre
+ui.engines.col.type;Type;Tipo
+ui.engines.col.file;File;Archivo
+ui.engines.col.options;Options;Opciones
+ui.engines.col.test;Test;Prueba
+ui.dialog.promote;Promote the pawn to…;Coronar el peón en…
+ui.dialog.paste_title;Paste PGN;Pegar PGN
+ui.dialog.paste.placeholder;Paste one or more games in PGN here;Pega aquí una o más partidas en PGN
+ui.dialog.import;Import;Importar
+ui.dialog.cancel;Cancel;Cancelar
+side.white;White;blancas
+side.black;Black;negras
+term.time_forfeit;time forfeit;pérdida por tiempo
+term.abandoned;abandoned;abandonada
+term.rules_infraction;rules infraction;infracción de las reglas
+eval.checkmate;checkmate;jaque mate
+eval.stalemate;draw (stalemate);tablas (rey ahogado)
+eval.mate_word;mate;mate
+eval.cp;{sign}{v:1};{sign}{v:1}
+eval.plus;+{v:1};+{v:1}
+report.you;You;Tú
+report.term_paren; ({text}); ({text})
+report.term_comma;, {text};, {text}
+report.played.win;You played {side} against {opp} and won{term}.;Jugaste con {side} contra {opp} y ganaste{term}.
+report.played.loss;You played {side} against {opp} and lost{term}.;Jugaste con {side} contra {opp} y perdiste{term}.
+report.played.draw;You played {side} against {opp} and drew{term}.;Jugaste con {side} contra {opp} y empataste{term}.
+report.played.none;You played {side} against {opp}{term}.;Jugaste con {side} contra {opp}{term}.
+report.neutral;{white} (White) vs {black} (Black): {result}{term}.;{white} (blancas) contra {black} (negras): {result}{term}.
+report.avg_loss;Average loss per move: {a} cp ({qa}) vs {b} cp ({qb}).;Pérdida media por jugada: {a} cp ({qa}) frente a {b} cp ({qb}).
+report.accuracy;Estimated accuracy: {pa:1}% vs {pb:1}%.;Precisión estimada: {pa:1}% frente a {pb:1}%.
+report.topn_best;{hits} of your {total} moves ({pct}%) were the engine’s top choice.;{hits} de tus {total} jugadas ({pct}%) fueron la primera elección del motor.
+report.topn_n;{hits} of your {total} moves ({pct}%) were among the engine’s top {n} choices.;{hits} de tus {total} jugadas ({pct}%) estuvieron entre las {n} mejores elecciones del motor.
+report.critical;The move that weighed most was {move}. {change};La jugada que más pesó fue {move}. {change}
+report.critical_best;The best was {best}.;La mejor era {best}.
+report.critical_time;You spent {s} s on it.;Le dedicaste {s} s.
+report.critical_time_rushed;You spent {s} s on it (played too fast for what was at stake).;Le dedicaste {s} s (jugaste demasiado rápido para lo que había en juego).
+report.no_big_mistake;You made no mistake of 1 pawn or more in a position that wasn’t already lost.;No cometiste ningún error de 1 peón o más en una posición que no estuviera ya perdida.
+report.peak_kept;You reached {value} at move {n} and converted the advantage.;Llegaste a {value} en la jugada {n} y convertiste la ventaja.
+report.peak_lost_draw;You reached {value} at move {n} and didn’t convert it (draw).;Llegaste a {value} en la jugada {n} y no la convertiste (tablas).
+report.peak_lost_loss;You reached {value} at move {n} and didn’t convert it (loss).;Llegaste a {value} en la jugada {n} y no la convertiste (derrota).
+report.weakest_phase;Your weakest moves were moves {phase} (average loss of {loss} cp).;Tus jugadas más flojas fueron las jugadas {phase} (pérdida media de {loss} cp).
+report.hint_names;Tip: write your player name in Settings so this summary can talk to you.;Consejo: escribe tu nombre de jugador en Ajustes para que este resumen pueda hablarte a ti.
+ui.source.other;Other;Otros
+ui.games.all_sources;All sources ({n});Todos los orígenes ({n})
+ui.games.moves_count_one;{count} move;{count} jugada
+ui.games.moves_count_other;{count} moves;{count} jugadas
+ui.games.count_one;{count} game;{count} partida
+ui.games.count_other;{count} games;{count} partidas
+ui.games.badge.analyzed;analyzed;analizada
+ui.games.badge.pgn_eval;PGN eval;eval. del PGN
+ui.games.badge.variation;variation;variante
+ui.games.badge.variation.tip;Started from a position of another game (training). It is not counted with the normal games.;Empezó desde una posición de otra partida (entrenamiento). No se cuenta con las partidas normales.
+ui.games.analyze_missing.count;Analyze all games without an evaluation ({n});Analizar todas las partidas sin evaluación ({n})
+ui.games.deepen.count;Deepen with my engine ({n}, optional);Profundizar con mi motor ({n}, opcional)
+ui.games.reanalyze;Reanalyze;Reanalizar
+ui.eta.less_than_min;less than 1 min;menos de 1 min
+ui.eta.min;~{n} min;~{n} min
+ui.import.ambiguous; The text did not say which piece moved in: {list}. Check these moves.; El texto no decía qué pieza se movió a: {list}. Revisa estas jugadas.
+ui.paste.fen_confirm;This text is a position, without moves, so there is no game to keep. Play against the engine from this position?;Este texto es una posición, sin jugadas, así que no hay ninguna partida que guardar. ¿Jugar contra el motor desde esta posición?
+ui.paste.fen_desc;Pasted position;Posición pegada
+ui.blind.button;Annotate first;Anotar primero
+ui.blind.button.tip;Hides everything the engine says, so you write what you think first;Oculta todo lo que dice el motor, para que escribas primero lo que piensas
+ui.blind.check;Show / check with the engine;Mostrar / comprobar con el motor
+ui.seeable.from;From;Desde
+ui.seeable.to;To;Hasta
+ui.seeable.level;Compare with;Comparar con
+ui.seeable.auto;Automatic (by your rating);Automático (según tu rating)
+ui.seeable.none_in_period;No analyzed game in this period.;No hay ninguna partida analizada en este período.
+ui.charts.tab.geral;Overview;Resumen
+ui.charts.tab.mapa;Concept map;Mapa de conceptos
+ui.charts.tab.estudar;Mistakes to study;Errores para estudiar
+ui.charts.tab.evolucao;Progress;Progreso
+ui.charts.est.golpe;The blow;El golpe
+ui.charts.est.presente;The gift;El regalo
+ui.charts.est.vistos;Could have seen;Podías haberlo visto
+ui.charts.est.chances;Missed chances;Oportunidades perdidas
+ui.charts.est.conversao;Advantages;Ventajas
+ui.seeable.title;Errors you could have seen;Errores que podías haber visto
+ui.seeable.explain;Mistakes of yours that a closer look could have avoided. Good ones to study first.;Errores tuyos que una mirada más atenta habría evitado. Buenos para estudiar primero.
+ui.seeable.detail;Your move is rare for players of the compared level (under 5%) and the best one is natural for them (30% or more). The chances come from Maia, which imitates human players: it is an estimate.;Tu jugada es poco común entre los jugadores del nivel comparado (menos del 5%) y la mejor es natural para ellos (30% o más). Las probabilidades vienen de Maia, que imita a jugadores humanos: es una estimación.
+ui.seeable.no_games;It needs games analyzed by the app.;Hacen falta partidas analizadas por el programa.
+ui.seeable.show;Show;Mostrar
+ui.seeable.show_all;All;Todos
+ui.seeable.showing;Showing {n} of {total}, newest first.;Mostrando {n} de {total}, las más recientes primero.
+ui.seeable.kind;Type;Tipo
+ui.seeable.kind.all;All;Todos
+ui.seeable.col.kind;Type;Tipo
+ui.seeable.kind.loose_piece;Piece left hanging;Pieza dejada en prise
+ui.seeable.kind.tactic;Tactic allowed;Táctica permitida
+ui.seeable.kind.mate;Mate danger;Peligro de mate
+ui.seeable.kind.positional;Position got worse;La posición empeoró
+ui.blow.title;Where the blow came from;De dónde vino el golpe
+ui.blow.intro;In {n} losses decided by one move, the opponent punished it with a capture or a check. This is where it hit:;En {n} derrotas decididas por una sola jugada, el rival la castigó con una captura o un jaque. Aquí es donde golpeó:
+ui.blow.group.landed;The piece you had just moved;La pieza que acababas de mover
+ui.blow.group.left;Another piece;Otra pieza
+ui.blow.group.check;Your king;Tu rey
+ui.blow.landed_free;taken for free;capturada gratis
+ui.blow.landed_trade;taken, and the exchange cost you;capturada, y el cambio te costó
+ui.blow.left_trade;it was defended, but the exchange cost you;estaba defendida, pero el cambio te costó
+ui.blow.left_loose;already attacked, with no defender;ya estaba atacada, sin defensor
+ui.blow.left_defence;your move stopped defending it;tu jugada dejó de defenderla
+ui.blow.left_line;hit along a line your move opened;golpeada por una línea que tu jugada abrió
+ui.blow.check;a check, with nothing captured;un jaque, sin capturar nada
+ui.blow.before;Before you let go of the piece, look three times:;Antes de soltar la pieza, mira tres veces:
+ui.blow.look.landed;Where it lands, who can take it?;¿Dónde cae y quién puede capturarla?
+ui.blow.look.left;What does it leave behind, and what is already attacked?;¿Qué deja atrás y qué está ya atacado?
+ui.blow.look.check;What checks will the opponent have?;¿Qué jaques tendrá el rival?
+ui.blow.note;It reads only the first reply of the opponent. The three groups at the top leave out mates and mistakes of position.;Solo lee la primera respuesta del rival. Los tres grupos de arriba dejan fuera los mates y los errores de posición.
+ui.gift.title;Where the gift was;Dónde estaba el regalo
+ui.gift.intro;These are moves you did not see. The ones you got right are not counted here. In {n} chances you let go, this is what the best move was:;Son jugadas que no viste. Las que acertaste no se cuentan aquí. En {n} oportunidades que dejaste pasar, la mejor jugada fue esta:
+ui.gift.group.wrong;You did take, with the wrong piece;Sí capturaste, pero con la pieza equivocada
+ui.gift.gift_wrong_piece;another piece should have taken on that square;otra pieza debía haber capturado en esa casilla
+ui.gift.group.landed;Take the piece they had just moved;Captura la pieza que acababan de mover
+ui.gift.group.left;Take another piece;Captura otra pieza
+ui.gift.group.king;Go for their king;Ve a por su rey
+ui.gift.group.quiet;A calm move (no capture, no check);Una jugada tranquila (sin captura, sin jaque)
+ui.gift.gift_landed_free;it was free;era gratis
+ui.gift.gift_landed_trade;they could take back, and it still paid;podían recapturar, y aun así valía la pena
+ui.gift.gift_trade;it was defended, and it still paid;estaba defendida, y aun así valía la pena
+ui.gift.gift_loose;it was already without a defender;ya estaba sin defensor
+ui.gift.gift_defence;their move stopped defending it;su jugada dejó de defenderla
+ui.gift.gift_line;along a line their move opened;por una línea que su jugada abrió
+ui.gift.gift_mate;a forced mate;un mate forzado
+ui.gift.gift_check;a check;un jaque
+ui.gift.gift_threat;it attacked one of their pieces;atacaba una de sus piezas
+ui.gift.gift_quiet;nothing attacked right away;no atacaba nada de inmediato
+ui.gift.before;When your opponent moves, look three times:;Cuando tu rival mueva, mira tres veces:
+ui.gift.look.landed;Can I take what just moved?;¿Puedo capturar lo que acaba de moverse?
+ui.gift.look.left;What did it stop defending, and what is loose?;¿Qué dejó de defender y qué queda suelto?
+ui.gift.look.attack;Which checks do I have, and what can I attack?;¿Qué jaques tengo y qué puedo atacar?
+ui.gift.note;Calm moves that attack nothing need calculation: do not expect to see them at a glance. A chance is any clear mistake of theirs, from about a pawn up. Only games analyzed by the app are counted.;Las jugadas tranquilas que no atacan nada exigen cálculo: no esperes verlas de un vistazo. Una oportunidad es cualquier error claro suyo, a partir de más o menos un peón. Solo se cuentan las partidas analizadas por el programa.
+ui.gift.filter;Gift;Regalo
+ui.motif.title;Did it have a name?;¿Tenía nombre?
+ui.motif.red;{n} of the {total} replies that decided these losses were one of the four classic tactics:;{n} de las {total} respuestas que decidieron estas derrotas fueron una de las cuatro tácticas clásicas:
+ui.motif.green;{n} of the {total} best moves you missed were one of the four classic tactics:;{n} de las {total} mejores jugadas que dejaste pasar fueron una de las cuatro tácticas clásicas:
+ui.motif.fork;Fork;Horquilla
+ui.motif.fork.what;one piece attacks two at once;una pieza ataca a dos a la vez
+ui.motif.pin;Pin;Clavada
+ui.motif.pin.what;a piece cannot (or should not) leave: a bigger one is behind it;una pieza no puede (o no debe) moverse: detrás hay otra mayor
+ui.motif.skewer;Skewer;Ataque en línea
+ui.motif.skewer.what;the bigger piece in front leaves and the one behind falls;la pieza mayor de delante se aparta y cae la de detrás
+ui.motif.discovered;Discovered attack;Ataque descubierto
+ui.motif.discovered.what;a piece steps away and opens a second attack;una pieza se aparta y abre un segundo ataque
+ui.motif.note;Only these four, and only when it is clear. A tactic with no name here is still a tactic.;Solo estas cuatro, y solo cuando está claro. Una táctica sin nombre aquí sigue siendo una táctica.
+ui.map.title;Concept map;Mapa de conceptos
+ui.map.intro;The ideas every player needs to master. For each one I look at the chances your opponent gave: a mistake of theirs where the best move was exactly that idea. Then I check whether you took the chance or let it go.;Las ideas que todo jugador necesita dominar. Para cada una miro las oportunidades que dio tu rival: un error suyo en el que la mejor jugada era justo esa idea. Luego compruebo si aprovechaste la oportunidad o la dejaste pasar.
+ui.map.you;You;Tú
+ui.map.state.mastered;mastered;dominado
+ui.map.state.learning;learning;aprendiendo
+ui.map.state.needs_work;needs work;hay que trabajarlo
+ui.map.state.few_data;not enough data;faltan datos
+ui.map.loose_piece;Loose piece;Pieza suelta
+ui.map.loose_piece.what;an undefended piece that could be taken for free;una pieza sin defensa que podía capturarse gratis
+ui.map.taken;Took;Aprovechó
+ui.map.missed;Let go;Dejó pasar
+ui.map.suffered;Suffered;Sufrió
+ui.map.few;There are still few chances of this kind (the minimum is {min}) to say whether you have mastered it.;Todavía hay pocas oportunidades de este tipo (el mínimo es {min}) para decir si lo dominas.
+ui.map.overall;"In total, your opponents gave {given} chances; you took {taken} ({pct}%). The map splits those chances by idea: the ones that do not show up here were of another kind.";"En total, tus rivales dieron {given} oportunidades; aprovechaste {taken} ({pct}%). El mapa reparte esas oportunidades por idea: las que no aparecen aquí eran de otro tipo."
+ui.map.line_chances;Chances: {n}. You took {taken} ({pct}%) and let {missed} go.;Oportunidades: {n}. Aprovechaste {taken} ({pct}%) y dejaste pasar {missed}.
+ui.map.line_losses;Losses it decided: {n} of {of} ({pct}%).;Derrotas que decidió: {n} de {of} ({pct}%).
+ui.map.legend;Mastered: you take {mastered}% or more of the chances. Learning: between {work}% and {mastered}%. Needs work: under {work}%, or this idea decided {share}% or more of your losses. Gray: fewer than {min} chances, not enough to tell yet.;Dominado: aprovechas el {mastered}% o más de las oportunidades. Aprendiendo: entre el {work}% y el {mastered}%. Hay que trabajarlo: menos del {work}%, o esta idea decidió el {share}% o más de tus derrotas. Gris: menos de {min} oportunidades, aún no bastan para saberlo.
+ui.map.note;“Took” means your move did not give back the advantage your opponent gave: it is the same criterion as the “chances taken” card. It does not prove you saw the idea, only that you did not waste it. The buttons open lists of games, so their numbers count games, not chances.;«Aprovechó» significa que tu jugada no devolvió la ventaja que te dio tu rival: es el mismo criterio que la tarjeta de «oportunidades aprovechadas». No prueba que vieras la idea, solo que no la desperdiciaste. Los botones abren listas de partidas, así que sus números cuentan partidas, no oportunidades.
+ui.letgo.title;Chances you let go;Oportunidades que dejaste pasar
+ui.letgo.explain;Your opponent made a clear mistake and your next move did not take advantage of it. These are good ones to practice seeing the chance.;Tu rival cometió un error claro y tu jugada siguiente no lo aprovechó. Son buenas para practicar a ver la oportunidad.
+ui.letgo.none;No chances let go in these games. Good!;No dejaste pasar ninguna oportunidad en estas partidas. ¡Muy bien!
+ui.letgo.found;{n} chances in {games} games.;{n} oportunidades en {games} partidas.
+ui.letgo.col.their;Their mistake;Su error
+ui.letgo.col.yours;You played;Jugaste
+ui.seeable.reveal;show;mostrar
+ui.seeable.no_maia;No Maia network was found among your engines (see the Engines screen).;No se encontró ninguna red Maia entre tus motores (mira la pantalla Motores).
+ui.seeable.col.played;You played;Jugaste
+ui.seeable.col.best;Best move;Mejor jugada
+ui.seeable.search;Look in the {n} analyzed games of this period;Buscar en las {n} partidas analizadas de este período
+ui.seeable.working;Asking Maia… game {done} of {total};Consultando a Maia… partida {done} de {total}
+ui.seeable.found;{n} errors in {games} games (compared with Maia {level}).;{n} errores en {games} partidas (comparados con Maia {level}).
+ui.try.next;Go on: what comes after the reply? ▶;Sigue: ¿qué viene después de la respuesta? ▶
+ui.try.reveal;Show me the move;Muéstrame la jugada
+try.thinking;Looking for the opponent’s reply…;Buscando la respuesta del rival…
+try.next_ask;Your opponent answers {san}. What do you play now?;Tu rival responde {san}. ¿Qué juegas ahora?
+try.next_no;❌ Not this one. Try again, or ask to see it.;❌ Esta no. Inténtalo de nuevo, o pide verla.
+try.next_answer;The move was {san} (green arrow).;La jugada era {san} (flecha verde).
+try.line_over;The line ends here.;La línea termina aquí.
+ui.try.button;What would I play now?;¿Qué jugaría ahora?
+try.ask;What would you play now? Make the move on the board.;¿Qué jugarías ahora? Haz la jugada en el tablero.
+try.best;✅ That is the best move.;✅ Esa es la mejor jugada.
+try.good;👍 Good choice, almost as good as the best.;👍 Buena elección, casi tan buena como la mejor.
+try.game_ok;👍 That was your move in the game, and it was not a mistake.;👍 Esa fue tu jugada en la partida, y no fue un error.
+try.game;❌ That was the move of the game. Try another.;❌ Esa fue la jugada de la partida. Prueba otra.
+try.no;❌ Not this one. Try again, or ask for a hint.;❌ Esta no. Inténtalo de nuevo, o pide una pista.
+ui.blind.hint;I want a hint;Quiero una pista
+hint.which_piece;Which piece should do the capture?;¿Qué pieza debería hacer la captura?
+hint.escape;Am I taking away a piece’s way out?;¿Le estoy quitando a una pieza su vía de escape?
+hint.general;Is there a capture to be made? What is the opponent threatening?;¿Hay alguna captura que hacer? ¿Qué amenaza el rival?
+ui.blind.label;What I was thinking at {move};Lo que pensaba en {move}
+ui.blind.start;Step to a move and write what you were thinking.;Ve a una jugada y escribe lo que pensabas.
+ui.blind.placeholder;Why did I play this? What did I see, what did I fear?;¿Por qué jugué esto? ¿Qué vi, qué temí?
+ui.blind.count;Moves with a note in this game: {count};Jugadas con nota en esta partida: {count}
+ui.top.critical;Critical moments ({n});Momentos críticos ({n})
+ui.top.mates;Missed mates ({n});Mates perdidos ({n})
+ui.top.chances;Chances not taken ({n});Oportunidades no aprovechadas ({n})
+ui.top.questions;Questions ({n});Preguntas ({n})
+ui.summary.wasted_title;Chances your opponent gave and you did not take ({wasted} of {given});Oportunidades que dio tu rival y no aprovechaste ({wasted} de {given})
+ui.summary.wasted;after their mistake {given};tras su error {given}
+ui.charts.chances;"Your opponents made {given} clear mistakes; your next move let {wasted} of them go ({pct}%), in {games} games.";"Tus rivales cometieron {given} errores claros; tu jugada siguiente dejó pasar {wasted} de ellos ({pct}%), en {games} partidas."
+ui.charts.chances_games;See the {n} games;Ver las {n} partidas
+ui.charts.chances_title;Chances not taken;Oportunidades no aprovechadas
+ui.share.button;Export with my notes;Exportar con mis notas
+ui.share.tip;A PGN file with your notes in it, to compare with someone;Un archivo PGN con tus notas, para comparar con otra persona
+ui.share.done;Saved: {file};Guardado: {file}
+dlg.export_game;Export the game with my notes;Exportar la partida con mis notas
+ui.import.done;Import finished: {parts}.;Importación terminada: {parts}.
+ui.import.none;No games found in that file.;No se encontraron partidas en ese archivo.
+ui.import.new_one;{count} new game;{count} partida nueva
+ui.import.new_other;{count} new games;{count} partidas nuevas
+ui.import.duplicate_one;{count} already existed;{count} ya existía
+ui.import.duplicate_other;{count} already existed;{count} ya existían
+ui.import.failed_one;{count} could not be read;{count} no se pudo leer
+ui.import.failed_other;{count} could not be read;{count} no se pudieron leer
+ui.import.first_problem; First problem (game {n}): {reason}; Primer problema (partida {n}): {reason}
+ui.homework.progress;Goal for today: label up to {n} losses. ({left} still have no label.);Objetivo de hoy: etiquetar hasta {n} derrotas. (Aún quedan {left} sin etiqueta.)
+ui.homework.done;Homework done: all {total} losses are labeled.;Tarea hecha: las {total} derrotas están etiquetadas.
+ui.saved;· saved;· guardado
+ui.not_saved;· not saved: {reason};· no guardado: {reason}
+ui.suggestion;Program suggestion: {label}. {text};Sugerencia del programa: {label}. {text}
+ui.suggestion.applied; (already applied); (ya aplicada)
+ui.suggestion.move;Move {move}: {reason}.;Jugada {move}: {reason}.
+ui.analysis.deepen_explain;These games already have the evaluation that came with the PGN (from another program), and the basic summary already works. Analyzing with your engine is OPTIONAL: it adds the best move (green arrow), the top 3 and the “best was…”.;Estas partidas ya tienen la evaluación que venía con el PGN (de otro programa), y el resumen básico ya funciona. Analizar con tu motor es OPCIONAL: añade la mejor jugada (flecha verde), las 3 mejores y el «lo mejor era…».
+ui.analysis.missing_explain;These games have no evaluation at all, so their mistakes can’t be shown yet.;Estas partidas no tienen ninguna evaluación, así que todavía no se pueden mostrar sus errores.
+ui.analysis.depth;depth {n};profundidad {n}
+ui.analysis.depth_from_settings;the depth set in Settings;la profundidad definida en Ajustes
+ui.analysis.eta;Estimated time: {eta}.;Tiempo estimado: {eta}.
+ui.analysis.eta_unknown;"Each game usually takes 1 to 2 minutes ({depth}); the estimate appears after the first one.";"Cada partida suele tardar de 1 a 2 minutos ({depth}); la estimación aparece después de la primera."
+ui.analysis.confirm;"{explain}
+
+Analyze {games} in the background?
+
+{time}
+You can keep using the app and cancel at any time.";"{explain}
+
+¿Analizar {games} en segundo plano?
+
+{time}
+Puedes seguir usando el programa y cancelar en cualquier momento."
+ui.analysis.progress;Analyzing game {n} of {all}: {name}{eta};Analizando la partida {n} de {all}: {name}{eta}
+ui.analysis.game_fallback;game;partida
+ui.analysis.remaining; · {eta} left; · faltan {eta}
+ui.analysis.analyzing;Analyzing…;Analizando…
+ui.analysis.failed;Couldn’t analyze {games}: {reason};No se pudo analizar {games}: {reason}
+ui.analysis.done_one;Analysis finished: {count} game analyzed.;Análisis terminado: {count} partida analizada.
+ui.analysis.done_other;Analysis finished: {count} games analyzed.;Análisis terminado: {count} partidas analizadas.
+ui.summary.no_eval;This game has no evaluation yet. Click “Analyze this game” to generate the summary.;Esta partida aún no tiene evaluación. Haz clic en «Analizar esta partida» para generar el resumen.
+ui.summary.basic;Basic summary, made with the evaluation that already comes in the PGN (from another program). It does not show the best move or the top 3. Click “Analyze this game” for the full summary with your engine.;Resumen básico, hecho con la evaluación que ya viene en el PGN (de otro programa). No muestra la mejor jugada ni las 3 mejores. Haz clic en «Analizar esta partida» para obtener el resumen completo con tu motor.
+ui.summary.you_suffix; (you); (tú)
+ui.summary.you_lc;you;tú
+ui.summary.both_sides;The two sides;Los dos lados
+ui.summary.col_white;{name} · White;{name} · Blancas
+ui.summary.col_black;{name} · Black;{name} · Negras
+ui.summary.avg_loss;Average loss per move;Pérdida media por jugada
+ui.summary.accuracy;Estimated accuracy;Precisión estimada
+ui.summary.topn_best;Engine’s top choice;Primera elección del motor
+ui.summary.topn_n;Among the engine’s top {n};Entre las {n} mejores del motor
+ui.summary.inaccuracies;Inaccuracies (?!);Imprecisiones (?!)
+ui.summary.mistakes;Mistakes (?);Errores (?)
+ui.summary.blunders;Blunders (??);Errores graves (??)
+ui.summary.avg_time;Average time per move;Tiempo medio por jugada
+ui.summary.by_phase;Average loss by phase (moves);Pérdida media por fase (jugadas)
+ui.summary.phase;Phase;Fase
+ui.summary.costliest;No serious mistake. The costliest moves (click to see on the board);Ningún error grave. Las jugadas más costosas (haz clic para verlas en el tablero)
+ui.summary.critical;Critical moments (click to see on the board);Momentos críticos (haz clic para verlos en el tablero)
+ui.summary.lost_pawns;{who} · the position got {amount} worse;{who} · la posición empeoró {amount}
+ui.summary.best_was;the best was {best};la mejor era {best}
+ui.summary.spent;spent: {s} s;tiempo: {s} s
+ui.summary.missed_mates;Missed mates;Mates perdidos
+ui.summary.mate_was_there;{who} · there was a mate in {n};{who} · había un mate en {n}
+ui.summary.the_move_was;the move was {best};la jugada era {best}
+ui.error.open_game;Couldn’t open the game.;No se pudo abrir la partida.
+ui.source.analysis;App analysis: {engine}, {limit}, {lines} per position.;Análisis del programa: {engine}, {limit}, {lines} por posición.
+ui.source.lines_one;{count} line;{count} línea
+ui.source.lines_other;{count} lines;{count} líneas
+ui.source.pgn;Evaluations from the PGN (made by another program). Analyze to use your engine.;Evaluaciones del PGN (hechas por otro programa). Analiza para usar tu motor.
+ui.source.none;This game has no evaluation. Click Analyze so the engine evaluates each move.;Esta partida no tiene evaluación. Haz clic en Analizar para que el motor evalúe cada jugada.
+ui.accuracy;accuracy {v:1}%;precisión {v:1}%
+ui.info.event;Event;Evento
+ui.info.date;Date;Fecha
+ui.info.result;Result;Resultado
+ui.info.opening;Opening;Apertura
+ui.info.termination;Termination;Final
+ui.info.source;Source;Origen
+ui.edit.white;White;Blancas
+ui.edit.black;Black;Negras
+ui.edit.event;Event;Evento
+ui.edit.date;Date (year.month.day);Fecha (año.mes.día)
+ui.edit.result;Result;Resultado
+ui.edit.save;Save;Guardar
+ui.edit.cancel;Cancel;Cancelar
+ui.edit.button;Edit details;Editar datos
+ui.edit.saved;Game updated.;Partida actualizada.
+ui.delete.button;Delete this game;Eliminar esta partida
+ui.delete.confirm;Delete this game from the library? Its analysis and notes go with it. This cannot be undone.;¿Eliminar esta partida de la biblioteca? Su análisis y sus notas se van con ella. No se puede deshacer.
+ui.delete.done;Game deleted.;Partida eliminada.
+err.edit_duplicate;another game in the library already has these details;otra partida de la biblioteca ya tiene estos datos
+ui.info.annotator;Annotated by;Comentada por
+ui.info.engine_game;Game against an engine;Partida contra un motor
+ui.info.engine_game_from;Game against an engine (from a position);Partida contra un motor (desde una posición)
+ui.moves.has_comment;You have a comment on this move;Tienes un comentario en esta jugada
+ui.moves.no_comment;No comment on this move.;Sin comentario en esta jugada.
+ui.moves.use_arrows;Use the ← → arrows to go through the game.;Usa las flechas ← → para recorrer la partida.
+ui.moves.your_comment;Your comment: ;Tu comentario: 
+ui.arrows.green_yellow;Green arrow: the best move. Yellow arrow: what was played. Step forward one move to see what the opponent could do.;Flecha verde: la mejor jugada. Flecha amarilla: lo que se jugó. Avanza una jugada para ver lo que podía hacer el rival.
+ui.arrows.yellow_only;Yellow arrow: the next move, which makes the position worse. Step forward one move to see the reply.;Flecha amarilla: la jugada siguiente, que empeora la posición. Avanza una jugada para ver la respuesta.
+ui.arrows.red_engine;Red arrow: what the opponent could do (the engine’s best reply). Step back one move to see what to play instead.;Flecha roja: lo que podía hacer el rival (la mejor respuesta del motor). Retrocede una jugada para ver qué jugar en su lugar.
+ui.arrows.red_played;Red arrow: what the opponent played in reply to the mistake.;Flecha roja: lo que jugó el rival en respuesta al error.
+ui.games.me;You;Tú
+ui.games.this_is_me;This is me;Este soy yo
+ui.games.this_is_me.tip;Tell the app this player is you: it analyzes your moves, not the opponent’s. The name is added to “my names” in Settings.;Dile al programa que este jugador eres tú: analiza tus jugadas, no las del rival. El nombre se añade a «mis nombres» en Ajustes.
+ui.arrows.green_reply;Green arrow: your best reply to the opponent’s mistake (the engine’s choice).;Flecha verde: tu mejor respuesta al error del rival (la elección del motor).
+ui.arrows.green_resign;Green arrow: the move the engine saw instead of resigning.;Flecha verde: la jugada que el motor vio en lugar de abandonar.
+ui.from.play_best;Play {best} (the best) and continue against the engine;Jugar {best} (la mejor) y continuar contra el motor
+ui.from.after;after {move};tras {move}
+ui.from.start;from the starting position;desde la posición inicial
+ui.from.desc;{game}, {where}.;{game}, {where}.
+ui.from.best_desc;{game}, playing {best} instead of {move}.;{game}, jugando {best} en lugar de {move}.
+term.checkmate;checkmate;jaque mate
+term.stalemate;stalemate;rey ahogado
+term.insufficient;insufficient material;material insuficiente
+term.repetition;threefold repetition;triple repetición
+term.fifty;fifty-move rule;regla de los cincuenta movimientos
+term.resignation;resignation;abandono
+ui.play.end.checkmate;Checkmate;Jaque mate
+ui.play.end.stalemate;Stalemate;Rey ahogado
+ui.play.end.insufficient;Insufficient material;Material insuficiente
+ui.play.end.repetition;Threefold repetition;Triple repetición
+ui.play.end.fifty;Fifty-move rule;Regla de los cincuenta movimientos
+ui.play.end.time;Time out;Tiempo agotado
+ui.play.end.resignation;Resignation;Abandono
+ui.play.result.draw;Draw. {reason}.;Tablas. {reason}.
+ui.play.result.won;You won. {reason}.;Ganaste. {reason}.
+ui.play.result.lost;You lost. {reason}.;Perdiste. {reason}.
+ui.play.saving;{result} Saving…;{result} Guardando…
+ui.play.saved;{result} Game saved.;{result} Partida guardada.
+ui.play.saved_analyzing;{result} Game saved and sent for analysis.;{result} Partida guardada y enviada a analizar.
+ui.play.save_failed;{result} Couldn’t save the game: {reason};{result} No se pudo guardar la partida: {reason}
+ui.play.confirm_replace;A game is in progress. Abandon it without saving to start from this position?;Hay una partida en curso. ¿Salir de ella sin guardar para empezar desde esta posición?
+ui.play.confirm_resign;Resign this game? It will be saved as a loss.;¿Abandonar esta partida? Se guardará como una derrota.
+ui.play.confirm_abandon;Abandon the game without saving? Nothing will be recorded.;¿Salir de la partida sin guardar? No se registrará nada.
+ui.play.opening_engine;Opening the engine…;Abriendo el motor…
+ui.play.your_turn;Your turn.;Es tu turno.
+ui.play.thinking;{name} is thinking…;{name} está pensando…
+ui.play.over;Game over.;Fin de la partida.
+ui.play.engine_error;Engine error: {reason};Error del motor: {reason}
+ui.play.cannot_open;Couldn’t open the engine: {reason};No se pudo abrir el motor: {reason}
+finding.cause.loose;left a piece undefended;dejó una pieza sin defensa
+finding.cause.tactic;allowed a tactic (check or capture);permitió una táctica (jaque o captura)
+finding.cause.mate;got mated;recibió mate
+finding.cause.positional;the position got worse with no immediate tactic;la posición empeoró sin una táctica inmediata
+finding.advantage.title;You reach big advantages and don’t convert them;Consigues grandes ventajas y no las conviertes
+finding.advantage.caption;games with +3 or more that didn’t become wins;partidas con +3 o más que no se convirtieron en victorias
+finding.advantage.text;In {n} of your {total} games ({pct}%) you reached +3 or more and didn’t win. Of the {games} games where you were clearly better, only {won} ({rate}%) became wins.;En {n} de tus {total} partidas ({pct}%) llegaste a +3 o más y no ganaste. De las {games} partidas en que estabas claramente mejor, solo {won} ({rate}%) se convirtieron en victorias.
+finding.advantage.train;Open one of these games at the move of biggest advantage and play against the engine from there until you convert.;Abre una de estas partidas en la jugada de mayor ventaja y juega contra el motor desde ahí hasta convertir.
+finding.mate.title;You let mates slip;Dejas escapar mates
+finding.mate.caption;mates missed in {games} games;mates perdidos en {games} partidas
+finding.mate.text;You had a forced mate and played something else {total} times, in {games} games ({pct}%).;Tenías un mate forzado y jugaste otra cosa {total} veces, en {games} partidas ({pct}%).
+finding.mate.train;Before every move when you’re ahead, look for all the checks and captures: the mate usually starts with one of them.;Antes de cada jugada, cuando vayas por delante, busca todos los jaques y capturas: el mate suele empezar con uno de ellos.
+finding.single.title;You lose games to a single mistake;Pierdes partidas por un solo error
+finding.single.caption;losses decided by one move in a position that was fine;derrotas decididas por una sola jugada en una posición que estaba bien
+finding.single.text;{n} of your {losses} losses ({pct}%) were decided by a single blunder in a position that was still equal or better.;{n} de tus {losses} derrotas ({pct}%) se decidieron por un único error grave en una posición que aún era igual o mejor.
+ui.charts.filter_end;Position at the end;Posición al final
+ui.charts.filter_all;all;todas
+ui.charts.filter_none;No evaluation;Sin evaluación
+ui.charts.ended_at;Ended at move {move};Terminó en la jugada {move}
+finding.notlost.title;You lose games that were not lost;Pierdes partidas que no estaban perdidas
+finding.notlost.caption;games lost without being lost;partidas perdidas sin estar perdidas
+finding.notlost.text;In {n} of your {losses} losses ({pct}%) the engine did not see the position as lost when the game ended. You resigned in {resigned} of them{won}.{rest};En {n} de tus {losses} derrotas ({pct}%) el motor no veía la posición como perdida cuando terminó la partida. Abandonaste en {resigned} de ellas{won}.{rest}
+finding.notlost.of_won;, and in {n} of those the engine saw you as winning;, y en {n} de esas el motor te veía ganando
+finding.notlost.unknown; In {n} the PGN does not say why it ended (often the clock or a lost connection).; En {n} el PGN no dice por qué terminó (a menudo el reloj o una conexión caída).
+finding.notlost.resigned;You resigned a position that was not lost;Abandonaste una posición que no estaba perdida
+finding.notlost.resigned_won;You resigned a position the engine saw as WON;Abandonaste una posición que el motor veía GANADA
+finding.notlost.won;The engine saw you winning (the PGN does not say why it ended);El motor te veía ganando (el PGN no dice por qué terminó)
+finding.notlost.train;"Open one of these games at the last move and look at the position you gave up; then keep playing against the engine from there.";"Abre una de estas partidas en la última jugada y mira la posición que abandonaste; luego sigue jugando contra el motor desde ahí."
+finding.single.train;Before moving, ask: what does this move leave undefended, and what is my opponent threatening now?;Antes de mover, pregúntate: ¿qué deja sin defensa esta jugada y qué amenaza ahora mi rival?
+finding.pace.title;You make more mistakes when you play fast;Cometes más errores cuando juegas rápido
+finding.pace.caption;of your blunders came on moves played in under 4 s;de tus errores graves llegaron en jugadas hechas en menos de 4 s
+finding.pace.text;{fast} of your {total} blunders ({pct}%) came on moves played in under 4 seconds, which are only {pctMoves}% of your moves. In {games} games there was a blunder like that.;{fast} de tus {total} errores graves ({pct}%) llegaron en jugadas hechas en menos de 4 segundos, que son solo el {pctMoves}% de tus jugadas. En {games} partidas hubo un error así.
+finding.pace.train;Before moving, pause for 3 seconds and look at everything your opponent just changed on the whole board, not only the move you planned.;Antes de mover, haz una pausa de 3 segundos y mira todo lo que tu rival acaba de cambiar en todo el tablero, no solo la jugada que habías planeado.
+finding.phase.opening;the opening;la apertura
+finding.phase.middlegame;the middlegame;el medio juego
+finding.phase.endgame;the endgame;el final
+finding.phase.title;Your weakest phase is {name} (moves {phase});Tu fase más débil es {name} (jugadas {phase})
+finding.phase.caption;average loss per move in moves {phase} (the overall average is {avg} cp);pérdida media por jugada en las jugadas {phase} (la media general es {avg} cp)
+finding.phase.text;In moves {phase} you lose {loss} cp per move, against {avg} cp over the whole game. In {games} games you lost more than 1 pawn per move in this phase.;En las jugadas {phase} pierdes {loss} cp por jugada, frente a {avg} cp en toda la partida. En {games} partidas perdiste más de 1 peón por jugada en esta fase.
+finding.phase.train;Review your losses looking only at moves {phase} and label what repeats.;Repasa tus derrotas mirando solo las jugadas {phase} y etiqueta lo que se repite.
+finding.opening.title;One opening is costing you games: {name};Una apertura te está costando partidas: {name}
+finding.opening.caption;losses with {name}, as {side};derrotas con {name}, con {side}
+finding.opening.text;As {side}, with {name}, you played {games} games and scored {score}% (the overall average is {avg}%).;Con {side}, con {name}, jugaste {games} partidas y puntuaste el {score}% (la media general es {avg}%).
+finding.opening.train;Study the first 6 moves of this opening (or switch to another one) and label the losses as opening theory.;Estudia las 6 primeras jugadas de esta apertura (o cambia a otra) y etiqueta las derrotas como teoría de apertura.
+err.unknown;unknown error;error desconocido
+err.engine_start;couldn’t start the engine: {reason};no se pudo iniciar el motor: {reason}
+err.engine_exit;the engine exited (code {code}){detail};el motor terminó (código {code}){detail}
+err.engine_timeout;timed out waiting for {what};se agotó el tiempo esperando {what}
+err.wait.uciok;"the reply to the ""uci"" command";"la respuesta al comando ""uci"""
+err.wait.readyok;the engine to get ready;que el motor estuviera listo
+err.wait.bestmove;the best move;la mejor jugada
+err.engine_noname;the engine did not report its name (id name);el motor no informó su nombre (id name)
+err.engine_nomove;the engine found no move;el motor no encontró ninguna jugada
+err.variant;unsupported variant: {name};variante no admitida: {name}
+err.pgn_format;move format not recognized;formato de jugada no reconocido
+err.pgn_illegal;illegal move ({move});jugada ilegal ({move})
+err.no_moves;game without moves;partida sin jugadas
+err.illegal_move;illegal move: {san} (after {plies} half-moves);jugada ilegal: {san} (tras {plies} medias jugadas)
+err.chesslog_json;the file is not valid JSON (use the ChessLog Backup button);el archivo no es un JSON válido (usa el botón Backup de ChessLog)
+err.chesslog_format;this doesn’t look like a ChessLog backup (the games are missing);esto no parece una copia de ChessLog (faltan las partidas)
+err.chesslog_nopgn;game without PGN;partida sin PGN
+err.chesslog_read;error reading the PGN;error al leer el PGN
+err.game_not_found;game not found;partida no encontrada
+err.game_not_found_lib;game not found in the library;partida no encontrada en la biblioteca
+err.engine_not_found;"engine not found; open ""Engines"" and search again";"motor no encontrado; abre ""Motores"" y busca de nuevo"
+err.deep_busy;Another analysis is running. Wait for it to finish before deepening.;Hay otro análisis en marcha. Espera a que termine antes de profundizar.
+err.deep_needs_analysis;"Analyze this game with the app first; then its critical moves can be deepened.";"Analiza primero esta partida con el programa; después se podrán profundizar sus jugadas críticas."
+err.profile_busy;Analyses are running. Wait for them to finish (or cancel them) before changing profile.;Hay análisis en marcha. Espera a que terminen (o cancélalos) antes de cambiar de perfil.
+err.no_game_running;no game in progress;no hay ninguna partida en curso
+err.no_analysis_engine;"No analysis engine. Open ""Engines"" and choose the folder where they are.";"No hay motor de análisis. Abre ""Motores"" y elige la carpeta donde están."
+err.manual_missing;the guide was not found next to the program;no se encontró la guía junto al programa
+dlg.all_files;All files;Todos los archivos
+dlg.pgn;PGN;PGN
+dlg.import_games;Import games (PGN);Importar partidas (PGN)
+dlg.import_folder;Import every PGN in a folder;Importar todos los PGN de una carpeta
+dlg.chesslog_title;ChessLog backup (.json);Copia de ChessLog (.json)
+dlg.chesslog_filter;ChessLog backup;Copia de ChessLog
+dlg.engines_folder;Folder where the engines are;Carpeta donde están los motores
+dlg.restart.message;A newer version of BlunderFind is ready. Restart now?;Hay una versión más reciente de BlunderFind lista. ¿Reiniciar ahora?
+dlg.restart.analysis;A game analysis is running. The games already finished stay saved.;Hay un análisis de partidas en marcha. Las partidas ya terminadas quedan guardadas.
+dlg.restart.files;An import or export is running.;Hay una importación o exportación en marcha.
+dlg.restart.game;A game against the engine is open. Its unsaved moves would be lost.;Hay una partida contra el motor abierta. Se perderían sus jugadas sin guardar.
+dlg.restart.keep;Keep this window;Mantener esta ventana
+dlg.restart.now;Restart now;Reiniciar ahora
+dlg.add_engine;Add a UCI engine;Añadir un motor UCI
+dlg.executable;Executable;Ejecutable
+ui.guide.open_failed;Couldn’t open the guide: {reason};No se pudo abrir la guía: {reason}
+ui.engines.family.stockfish;Stockfish;Stockfish
+ui.engines.family.lc0;Lc0 (neural network);Lc0 (red neuronal)
+ui.engines.family.maia;Maia (human-like);Maia (tipo humano)
+ui.engines.family.patricia;Patricia;Patricia
+ui.engines.family.uci;UCI;UCI
+ui.engines.test;Test;Probar
+ui.engines.remove;Remove;Quitar
+ui.engines.testing;testing…;probando…
+ui.engines.test.failed;Failed: {reason};Falló: {reason}
+ui.engines.test.ok;Works · 1st move {move}{note} · {time};Funciona · 1.ª jugada {move}{note} · {time}
+ui.engines.test.mate_note; (mate in {n}); (mate en {n})
+ui.engines.folder;Folder: {path};Carpeta: {path}
+ui.engines.no_folder;No folder chosen yet.;Aún no se ha elegido ninguna carpeta.
+ui.engines.found_one;{count} engine found;{count} motor encontrado
+ui.engines.found_other;{count} engines found;{count} motores encontrados
+ui.engines.ignored_one;{count} file ignored;{count} archivo ignorado
+ui.engines.ignored_other;{count} files ignored;{count} archivos ignorados
+ui.engines.ignored_detail;{summary} ({path}: {reason});{summary} ({path}: {reason})
+ui.engines.searching;Searching and testing engines… it may take a few seconds.;Buscando y probando motores… puede tardar unos segundos.
+ui.engines.search_error;Error searching for engines.;Error al buscar motores.
+ui.chesslog.importing;Importing… (it may take a few seconds);Importando… (puede tardar unos segundos)
+ui.chesslog.read;Backup read: {games} games. {new} new, {dup} were already here{failed}.;Copia leída: {games} partidas. {new} nuevas, {dup} ya estaban aquí{failed}.
+ui.chesslog.failed_suffix;, {n} could not be read;, {n} no se pudieron leer
+ui.chesslog.notes;Notes brought in: {labels} with labels, {notes} with notes, {ttt} with Take Take Take, {comments} with comments on moves.;Notas traídas: {labels} con etiquetas, {notes} con notas, {ttt} con Take Take Take, {comments} con comentarios en las jugadas.
+ui.chesslog.new_labels;New labels: {list}.;Etiquetas nuevas: {list}.
+ui.chesslog.names_added;Your names added: {list}.;Tus nombres añadidos: {list}.
+ui.chesslog.first_problem;First problem (game {n}): {reason};Primer problema (partida {n}): {reason}
+ui.chesslog.failed;Couldn’t import: {reason};No se pudo importar: {reason}
+tag.tactic_allowed;Allowed tactic;Táctica permitida
+tag.tactic_allowed.desc;A tactic allowed by my opponent.;Una táctica permitida por mi rival.
+tag.endgame_strategy;Endgame strategy;Estrategia de final
+tag.endgame_strategy.desc;I didn’t know the right plan for my side in the endgame.;No conocía el plan correcto para mi bando en el final.
+tag.king_safety;King safety;Seguridad del rey
+tag.king_safety.desc;I let my king show weaknesses and regretted it.;Dejé que mi rey mostrara debilidades y me arrepentí.
+tag.loose_pieces;Loose pieces;Piezas sueltas
+tag.loose_pieces.desc;I left a piece unprotected and regretted it.;Dejé una pieza sin protección y me arrepentí.
+tag.middlegame_strategy;Middlegame strategy;Estrategia de medio juego
+tag.middlegame_strategy.desc;I didn’t know the right plan for my side in the middlegame.;No conocía el plan correcto para mi bando en el medio juego.
+tag.missed_tactic;Missed tactic;Táctica perdida
+tag.missed_tactic.desc;I had a win but missed the moment.;Tenía una victoria, pero dejé pasar el momento.
+tag.opening_theory;Opening theory;Teoría de apertura
+tag.opening_theory.desc;I ended up in a bad position early on for lack of opening knowledge.;Acabé en una mala posición muy pronto por falta de conocimiento de la apertura.
+tag.too_fast;Played too fast;Jugué demasiado rápido
+tag.too_fast.desc;I made impatient decisions or without enough thought.;Tomé decisiones impacientes o sin pensar lo suficiente.
+tag.too_slow;Played too slowly;Jugué demasiado despacio
+tag.too_slow.desc;I spent too much time early on and ran into time trouble.;Gasté demasiado tiempo al principio y me quedé sin tiempo.
+limit.depth;depth {n};profundidad {n}
+limit.nodes;{n} nodes;{n} nodos
+limit.time;{n} ms per position;{n} ms por posición
+limit.default;default limit;límite por defecto
+comment.missed_mate;Missed mate: there was a mate in {n}, but {san} let the win slip.;Mate perdido: había un mate en {n}, pero {san} dejó escapar la victoria.
+comment.missed_mate_best;Missed mate: there was a mate in {n} with {best}, but {san} let the win slip.;Mate perdido: había un mate en {n} con {best}, pero {san} dejó escapar la victoria.
+comment.inaccuracy;Inaccuracy: {san}. {change};Imprecisión: {san}. {change}
+comment.mistake;Mistake: {san}. {change};Error: {san}. {change}
+comment.blunder;Blunder: {san}. {change};Error grave: {san}. {change}
+comment.best_was;The best was {best}.;La mejor era {best}.
+comment.rival_inaccuracy;Opponent’s inaccuracy: {san}.;Imprecisión del rival: {san}.
+comment.rival_mistake;Opponent’s mistake: {san}.;Error del rival: {san}.
+comment.rival_blunder;Opponent’s blunder: {san}.;Error grave del rival: {san}.
+comment.rival_missed_mate;The opponent missed a mate in {n} with {san}.;El rival perdió un mate en {n} con {san}.
+ui.charts.pace;How fast you play;Qué tan rápido juegas
+ui.charts.pace.none;No clock times yet. Add them in Settings → Extra data, from a Lichess export with clocks ticked.;Aún no hay tiempos de reloj. Añádelos en Ajustes → Datos extra, desde una exportación de Lichess con los relojes marcados.
+ui.charts.pace.summary;{fast}% of your {count} timed moves took under 4 seconds (counting from move 11, after the opening, which is played fast by nature).;El {fast}% de tus {count} jugadas con tiempo tardó menos de 4 segundos (contando desde la jugada 11, después de la apertura, que por naturaleza se juega rápido).
+ui.charts.pace.reading_fast;{blunders}% of your blunders happened in those fast moves: they pile up when you play fast, a sign of haste.;El {blunders}% de tus errores graves ocurrió en esas jugadas rápidas: se acumulan cuando juegas rápido, señal de prisa.
+ui.charts.pace.reading_even;{blunders}% of your blunders happened in those fast moves, which is not more than their share of your moves: in these games, haste does not explain your blunders.;El {blunders}% de tus errores graves ocurrió en esas jugadas rápidas, que no es más que su proporción entre tus jugadas: en estas partidas, la prisa no explica tus errores graves.
+ui.charts.pace.few;Too few blunders measured yet to say whether they concentrate in fast moves.;Todavía hay muy pocos errores graves medidos para decir si se concentran en las jugadas rápidas.
+ui.charts.pace.col.time;Time per move;Tiempo por jugada
+ui.charts.pace.col.moves;Your moves;Tus jugadas
+ui.charts.pace.col.blunders;Your blunders;Tus errores graves
+ui.charts.pace.col.loss;Average loss;Pérdida media
+ui.charts.pace.bucket.0;under 2 s;menos de 2 s
+ui.charts.pace.bucket.1;2 to 4 s;2 a 4 s
+ui.charts.pace.bucket.2;4 to 10 s;4 a 10 s
+ui.charts.pace.bucket.3;10 to 30 s;10 a 30 s
+ui.charts.pace.bucket.4;30 s or more;30 s o más
+ui.charts.pace.caveat;A clue, not proof: harder positions also take longer, so slow moves can hide more mistakes for that reason alone.;Una pista, no una prueba: las posiciones más difíciles también tardan más, así que las jugadas lentas pueden esconder más errores solo por eso.
+ui.settings.import;Importing games;Importar partidas
+ui.settings.min_moves;"Ignore games with fewer moves than this (per player; 0 imports everything)";"Ignorar partidas con menos jugadas que esto (por jugador; 0 importa todo)"
+ui.settings.min_moves.hint;"Very short games (a disconnection, an abort) rarely show a pattern and only add noise. This applies to PGN files, folders and pasted text; it does not apply to games you play here, to ChessLog, or to backups.";"Las partidas muy cortas (una desconexión, un abandono al inicio) rara vez muestran un patrón y solo añaden ruido. Se aplica a archivos PGN, carpetas y texto pegado; no se aplica a las partidas que juegas aquí, a ChessLog ni a las copias de seguridad."
+ui.preview.title;Choose what to import;Elige qué importar
+ui.preview.summary_one;"The file has {count} game; {known} already in your library.";"El archivo tiene {count} partida; {known} ya está en tu biblioteca."
+ui.preview.summary_other;"The file has {count} games; {known} already in your library.";"El archivo tiene {count} partidas; {known} ya están en tu biblioteca."
+ui.preview.pace;Time control;Control de tiempo
+ui.preview.pace.hint;Games under 5 minutes start unchecked: very fast games rarely teach the basics. Tick any you want.;Las partidas de menos de 5 minutos empiezan sin marcar: las partidas muy rápidas rara vez enseñan lo básico. Marca las que quieras.
+ui.preview.no_pace;No time control;Sin control de tiempo
+ui.preview.correspondence;Correspondence;Por correspondencia
+ui.preview.correspondence_day;Correspondence · 1 day/move;Por correspondencia · 1 día/jugada
+ui.preview.correspondence_days;Correspondence · {n} days/move;Por correspondencia · {n} días/jugada
+ui.preview.min_moves;Minimum moves per player;Mínimo de jugadas por jugador
+ui.preview.from;From;Desde
+ui.preview.to;To;Hasta
+ui.preview.total_none;Nothing will be imported;No se importará nada
+ui.preview.total_one;{count} game will be imported;Se importará {count} partida
+ui.preview.total_other;{count} games will be imported;Se importarán {count} partidas
+ui.preview.detail;Left out: {short} too short, {out} by your choices. With clock times: {clock}.;Excluidas: {short} demasiado cortas, {out} por tus elecciones. Con tiempos de reloj: {clock}.
+ui.preview.eta;Analyzing all of them would take {eta}.;Analizarlas todas tardaría {eta}.
+ui.import.filtered_one;{count} game left out by your choices;{count} partida excluida por tus elecciones
+ui.import.filtered_other;{count} games left out by your choices;{count} partidas excluidas por tus elecciones
+ui.eta.hours;~{n:1} h;~{n:1} h
+ui.preview.explain;Pick what comes in. Games you already have are never redone. Nothing is analyzed here: analysis is a separate step, and you can do it later.;Elige lo que entra. Las partidas que ya tienes nunca se repiten. Aquí no se analiza nada: el análisis es un paso aparte y puedes hacerlo después.
+ui.deepen.title;Choose what to deepen;Elige qué profundizar
+ui.deepen.button;Deepen;Profundizar
+ui.deepen.explain;These games came with an evaluation from another program, so the charts and the basic summary already work. Deepening runs your own engine over them and adds the best move (green arrow), the top 3 and “the best was…”. It is optional, takes about as long as a normal analysis, and you can pick which games below.;Estas partidas llegaron con una evaluación de otro programa, así que los gráficos y el resumen básico ya funcionan. Profundizar pasa tu propio motor por ellas y añade la mejor jugada (flecha verde), las 3 mejores y «la mejor era…». Es opcional, tarda más o menos lo mismo que un análisis normal, y abajo puedes elegir qué partidas.
+ui.deepen.summary_one;{count} game has an evaluation from the PGN and no analysis from your engine.;{count} partida tiene una evaluación del PGN y ningún análisis de tu motor.
+ui.deepen.summary_other;{count} games have an evaluation from the PGN and no analysis from your engine.;{count} partidas tienen una evaluación del PGN y ningún análisis de tu motor.
+ui.deepen.total_none;Nothing will be deepened;No se profundizará nada
+ui.deepen.total_one;{count} game will be deepened;Se profundizará {count} partida
+ui.deepen.total_other;{count} games will be deepened;Se profundizarán {count} partidas
+ui.deepen.detail;Left out by your choices: {out}.;Excluidas por tus elecciones: {out}.
+ui.settings.examples;Example games;Partidas de ejemplo
+ui.settings.examples.hint;About 20 real games, already analyzed, to explore the program before you have your own: a single mistake that decided a game, a missed mate, an advantage not converted, and a few clean wins. The opponents’ names are hidden. They are marked “example” and never count in your charts or in the analysis queue.;Unas 20 partidas reales, ya analizadas, para explorar el programa antes de tener las tuyas: un solo error que decidió una partida, un mate perdido, una ventaja sin convertir y unas cuantas victorias limpias. Los nombres de los rivales están ocultos. Llevan la marca «ejemplo» y nunca cuentan en tus gráficos ni en la cola de análisis.
+ui.settings.examples.load;Add the example games;Añadir las partidas de ejemplo
+ui.settings.examples.done_one;{count} example game added. Find it in Games, marked “example”.;{count} partida de ejemplo añadida. Búscala en Partidas, con la marca «ejemplo».
+ui.settings.examples.done_other;{count} example games added. Find them in Games, marked “example”.;{count} partidas de ejemplo añadidas. Búscalas en Partidas, con la marca «ejemplo».
+ui.settings.examples.already;The example games are already in your library.;Las partidas de ejemplo ya están en tu biblioteca.
+ui.settings.examples.missing;The example games file did not come with this copy of the program.;El archivo de las partidas de ejemplo no vino con esta copia del programa.
+ui.games.badge.example;example;ejemplo
+ui.games.badge.example.tip;An example game that comes with the program. It does not count in your charts.;Una partida de ejemplo que viene con el programa. No cuenta en tus gráficos.
+gloss.aria;What does “{term}” mean?;¿Qué significa «{term}»?
+gloss.loose.title;Undefended piece;Pieza sin defensa
+gloss.loose.text;A piece of yours that none of your other pieces protects. If the opponent captures it, you cannot capture back, so you lose it for nothing.;Una pieza tuya que ninguna otra pieza tuya protege. Si el rival la captura, no puedes recapturar, así que la pierdes por nada.
+gloss.loose.more;For example: you move a bishop to a square where nothing defends it, and the opponent simply takes it.;Por ejemplo: mueves un alfil a una casilla donde nada lo defiende, y el rival simplemente lo captura.
+gloss.loose.terms;undefended;sin defensa|sin defender
+gloss.tactic.title;Tactic allowed;Táctica permitida
+gloss.tactic.text;A tactic is a forcing move that wins something: a check, a capture or a double attack. “Allowed” means your move gave the opponent that chance.;Una táctica es una jugada forzada que gana algo: un jaque, una captura o un doble ataque. «Permitida» significa que tu jugada le dio esa oportunidad al rival.
+gloss.tactic.more;A fork is one kind: a single piece attacks two of yours at once, you can save only one, and the other is lost.;Una horquilla es un tipo: una sola pieza ataca dos tuyas a la vez, solo puedes salvar una, y la otra se pierde.
+gloss.tactic.terms;allowed a tactic|tactic allowed;permitió una táctica|táctica permitida
+gloss.mate.title;Getting mated;Recibir mate
+gloss.mate.text;Checkmate: the king is attacked and has no way out, so the game ends. Here the loss came from a mate, not from slowly losing material.;Jaque mate: el rey está atacado y no tiene salida, así que la partida termina. Aquí la derrota vino por un mate, no por perder material poco a poco.
+gloss.mate.more;It usually happens when the king is left exposed or a check is overlooked.;Suele ocurrir cuando el rey queda expuesto o se pasa por alto un jaque.
+gloss.mate.terms;got mated|had mate in;recibió mate|tenía mate en
+gloss.positional.title;Position got worse, with no tactic;La posición empeoró, sin táctica
+gloss.positional.text;Your move did not lose a piece or allow a trick right away. It made the position worse little by little: the engine sees the damage, but there is no single obvious blunder to point at.;Tu jugada no perdió una pieza ni permitió una trampa de inmediato. Empeoró la posición poco a poco: el motor ve el daño, pero no hay un único error evidente al que señalar.
+gloss.positional.more;For example: giving up the centre, weakening the squares around your king or leaving a piece badly placed.;Por ejemplo: ceder el centro, debilitar las casillas alrededor de tu rey o dejar una pieza mal colocada.
+gloss.positional.terms;no immediate tactic|without an immediate tactic;sin una táctica inmediata
+gloss.cp.title;cp: hundredths of a pawn;cp: centésimas de peón
+gloss.cp.text;A small unit for measuring advantage: 100 cp is worth one pawn. A loss of 60 cp per move means that, on average, your moves left the position about 0.6 of a pawn worse than the engine’s best move.;Una unidad pequeña para medir la ventaja: 100 cp equivalen a un peón. Una pérdida de 60 cp por jugada significa que, en promedio, tus jugadas dejaron la posición unos 0,6 de peón peor que la mejor jugada del motor.
+gloss.cp.more;Lower is better.;Menos es mejor.
+gloss.cp.terms;cp|hundredths of a pawn;cp|centésimas de peón
+gloss.accuracy.title;Accuracy;Precisión
+gloss.accuracy.text;How close your moves were to the engine’s best ones, from 0 to 100%. The closer to 100%, the fewer points you gave away.;Qué tan cerca estuvieron tus jugadas de las mejores del motor, de 0 a 100%. Cuanto más cerca del 100%, menos puntos regalaste.
+gloss.accuracy.more;It is an estimate made by this program and may differ from the number other sites show.;Es una estimación hecha por este programa y puede diferir del número que muestran otros sitios.
+gloss.accuracy.terms;estimated accuracy|accuracy;precisión estimada|precisión
+ask.title;Questions about this move;Preguntas sobre esta jugada
+ask.cost;Was that really a mistake? How much did it cost?;¿Fue realmente un error? ¿Cuánto costó?
+ask.should;What should I have played?;¿Qué debí jugar?
+ask.why_not;Why not {san}?;¿Por qué no {san}?
+ask.why_best;Why was {best} better?;¿Por qué era mejor {best}?
+ask.threat;What can the opponent do now?;¿Qué puede hacer ahora el rival?
+ask.resign;Was it necessary to resign?;¿Era necesario abandonar?
+ans.state_winning;winning;ganando
+ans.state_better;better;mejor
+ans.state_slightly_better;a bit better;algo mejor
+ans.state_equal;on equal terms;en igualdad
+ans.state_slightly_worse;a bit worse;algo peor
+ans.state_worse;worse;peor
+ans.state_losing;losing;perdiendo
+ans.state_mate_for;with a forced mate in {n};con un mate forzado en {n}
+ans.state_mate_against;losing, with the opponent mating in {n};perdiendo, con el rival dando mate en {n}
+state.change;You were {from} and ended up {to}.;Estabas {from} y acabaste {to}.
+state.keep;The position got {amount} worse, but you were still {to}.;La posición empeoró {amount}, pero seguías {to}.
+state.amount_only;The position got {amount} worse.;La posición empeoró {amount}.
+state.arrow;{from} → {to};{from} → {to}
+state.amount_little;a little;un poco
+state.amount_lot;quite a lot;bastante
+state.amount_much;a lot;mucho
+ans.cost_blunder;"Yes, it was a serious mistake: before {san} you were {from}; afterwards you were {to}.";"Sí, fue un error grave: antes de {san} estabas {from}; después estabas {to}."
+ans.cost_inaccuracy;"A small inaccuracy, not a serious mistake: before {san} you were {from}; afterwards, {to}.";"Una pequeña imprecisión, no un error grave: antes de {san} estabas {from}; después, {to}."
+who.white;White;las blancas
+who.black;Black;las negras
+ask.should_n;What should have been played?;¿Qué debería haberse jugado?
+state.change_n;{who} was {from} and ended up {to}.;Antes de la jugada, {who} estaban {from} y quedaron {to}.
+state.keep_n;The position got {amount} worse, but {who} was still {to}.;La posición empeoró {amount}, pero {who} seguían {to}.
+ans.cost_blunder_n;"Yes, it was a serious mistake: before {san} {who} was {from}; afterwards {to}.";"Sí, fue un error grave: antes de {san} {who} estaban {from}; después, quedaron {to}."
+ans.cost_inaccuracy_n;"A small inaccuracy, not a serious mistake: before {san} {who} was {from}; afterwards, {to}.";"Fue una pequeña imprecisión, no un error grave: antes de {san} {who} estaban {from}; después, {to}."
+ans.cost_mistake_n;"Yes, it was a mistake: before {san} {who} was {from}; afterwards {to}.";"Sí, fue un error: antes de {san} {who} estaban {from}; después, quedaron {to}."
+ans.cost_to_mate_n;"Yes, it was a serious mistake: before {san} {who} was {from}; after it, the opponent has mate in {n}.";"Sí, fue un error grave: antes de {san} {who} estaban {from}; después de ella, el rival tiene mate en {n}."
+ans.cost_missed_mate_n;Yes, it was a serious mistake: {who} had a forced mate in {n} and {san} let it go.;Sí, fue un error grave: {who} tenían un mate forzado en {n} y {san} lo dejó escapar.
+ans.should_n;The best move was {best}: with it {who} would have been {state}.;La mejor jugada era {best}: con ella {who} estarían {state}.
+ans.reply_after_n;After it, {who} would be {state}.;Después de ella, {who} estarían {state}.
+ans.best_vs_n;"With {best} {who} would be {a}; with {san}, {who} is {b}.";"Con {best} {who} estarían {a}; con {san}, están {b}."
+ans.rank_2_n;The move played was the engine’s 2nd choice.;La jugada realizada fue la 2.ª elección del motor.
+ans.rank_3_n;The move played was the engine’s 3rd choice.;La jugada realizada fue la 3.ª elección del motor.
+ans.rank_out_n;The move played was not among the engine’s top 3.;La jugada realizada no estaba entre las 3 mejores del motor.
+ans.why_not_mate_n;"Because it let go of a forced mate in {n} (with {best}); afterwards {who} is {state}.";"Porque dejó escapar un mate forzado en {n} (con {best}); después de ella {who} están {state}."
+ans.why_not_mate_nobest_n;"Because it let go of a forced mate in {n}; afterwards {who} is {state}.";"Porque dejó escapar un mate forzado en {n}; después de ella {who} están {state}."
+ans.cost_mistake;"Yes, it was a mistake: before {san} you were {from}; afterwards you were {to}.";"Sí, fue un error: antes de {san} estabas {from}; después estabas {to}."
+ans.cost_to_mate;"Yes, it was a serious mistake: before {san} you were {from}; after it, the opponent has mate in {n}.";"Sí, fue un error grave: antes de {san} estabas {from}; después de ella, el rival tiene mate en {n}."
+ans.cost_missed_mate;Yes, it was a serious mistake: you had a forced mate in {n} and {san} let it go.;Sí, fue un error grave: tenías un mate forzado en {n} y {san} lo dejó escapar.
+ans.should;The best move was {best}: with it you would have been {state}.;La mejor jugada era {best}: con ella habrías estado {state}.
+ans.also_good_one;{list} was also good.;{list} también era buena.
+ans.also_good_other;{list} were also good.;{list} también eran buenas.
+ans.reply_after;After it, you would be {state}.;Después de ella, estarías {state}.
+ans.resign_ok;The engine still saw the move {best}. With it the position was {state}, not lost.;El motor aún veía la jugada {best}. Con ella estabas {state}: la partida no estaba perdida.
+ans.resign_lost;The engine saw the position as lost, even with the best move, {best}. Resigning was reasonable.;El motor veía la posición como perdida, incluso con la mejor jugada, {best}. Abandonar era razonable.
+ans.best_vs;"With {best} you would be {a}; with {san} you are {b}.";"Con {best} estarías {a}; con {san} estás {b}."
+ans.rank_2;Your move was the engine’s 2nd choice.;Tu jugada fue la 2.ª elección del motor.
+ans.rank_3;Your move was the engine’s 3rd choice.;Tu jugada fue la 3.ª elección del motor.
+ans.rank_out;Your move was not among the engine’s top 3.;Tu jugada no estaba entre las 3 mejores del motor.
+ans.why_not_mate;"Because it let go of a forced mate in {n} (with {best}); afterwards you are {state}.";"Porque dejó escapar un mate forzado en {n} (con {best}); después de ella estás {state}."
+ans.why_not_mate_nobest;"Because it let go of a forced mate in {n}; afterwards you are {state}.";"Porque dejó escapar un mate forzado en {n}; después de ella estás {state}."
+ans.because;Because {reason}.;Porque {reason}.
+ans.reply;The opponent’s best reply is {san}.;La mejor respuesta del rival es {san}.
+ans.threat_blocked;{san} itself took away one of its retreats.;{san} mismo le quitó una de sus retiradas.
+ans.reply_check;It gives check.;Da jaque.
+ans.reply_checkmate;That is checkmate.;Eso es jaque mate.
+ans.reply_mate;After it, the opponent has mate in {n}.;Después de ella, el rival tiene mate en {n}.
+ans.best_check;{best} gives check.;{best} da jaque.
+ans.idea_fork;{best} is a fork on {list}.;{best} es una horquilla sobre {list}.
+ans.idea_pin;{best} is a pin against {list}.;{best} es una clavada contra {list}.
+ans.idea_skewer;{best} is a skewer against {list}.;{best} es un ataque en línea contra {list}.
+ans.idea_discovered;{best} opens a discovered attack on {list}.;{best} abre un ataque descubierto sobre {list}.
+ans.idea_threatens;{best} starts to threaten {list}.;{best} empieza a amenazar {list}.
+ans.idea_rescues;{best} takes {list} out of danger.;{best} pone {list} a salvo.
+ans.idea_saves;{best} defends {list}, which your opponent could win.;{best} defiende {list}, que tu rival podía ganar.
+ans.idea_protects;{best} now protects {list}, which had no defender.;{best} ahora protege {list}, antes sin defensor.
+ui.library.updating;Updating your library (one time only)… {done} of {total} games;Actualizando tu biblioteca (solo una vez)… {done} de {total} partidas
+ui.settings.simultaneous;Games analyzed at the same time (0 = automatic);Partidas analizadas al mismo tiempo (0 = automático)
+ui.settings.simultaneous.hint;Several games at once use the processor better than one game at a time. Automatic is about a third of your processor’s threads. More is faster but heats the computer: on a laptop, keep an eye on the temperature.;Varias partidas a la vez aprovechan mejor el procesador que una sola. Automático es aproximadamente un tercio de los hilos de tu procesador. Más es más rápido, pero calienta el ordenador: en un portátil, vigila la temperatura.
+ui.analysis.progress_parallel;Analyzing {k} games at the same time · {done} of {all} done{eta};Analizando {k} partidas al mismo tiempo · {done} de {all} hechas{eta}
+ui.import.short_one;{count} short game ignored;{count} partida corta ignorada
+ui.import.short_other;{count} short games ignored;{count} partidas cortas ignoradas
+ui.import.progress;Importing… {done} of {total} games;Importando… {done} de {total} partidas
+ui.settings.recent;Analyze the most recent games;Analizar las partidas más recientes
+ui.settings.recent.hint;Analyzes the games that are not analyzed yet, up to the number below, newest first. It takes about a minute per game and runs in the background. You can cancel at any time, and what is already done stays saved. Start with a few hundred.;Analiza las partidas que aún no están analizadas, hasta el número de abajo, las más nuevas primero. Tarda cerca de un minuto por partida y se ejecuta en segundo plano. Puedes cancelar en cualquier momento, y lo ya hecho queda guardado. Empieza con unos cientos.
+ui.settings.recent.how_many;How many games;Cuántas partidas
+ui.settings.recent.losses_only;Only my losses;Solo mis derrotas
+ui.settings.recent.start;Analyze…;Analizar…
+ui.settings.recent.no_eval;Skip games that already have an evaluation from the PGN;Saltar las partidas que ya tienen una evaluación del PGN
+ui.settings.recent.no_eval.hint;Games that came with an evaluation already work in the charts. Skipping them spends the time on games that have nothing yet, which grows your sample faster.;Las partidas que vinieron con evaluación ya funcionan en los gráficos. Saltarlas gasta el tiempo en partidas que aún no tienen nada, lo que hace crecer tu muestra más rápido.
+ui.settings.recent.none;Nothing to analyze: every matching game is already analyzed, or none matches. If your charts still miss games, check “Your player names” above.;Nada que analizar: todas las partidas que coinciden ya están analizadas, o ninguna coincide. Si tus gráficos siguen sin partidas, revisa «Tus nombres de jugador» arriba.
+ui.analysis.recent_explain;Your most recent games that have not been analyzed yet: {games}.;Tus partidas más recientes que aún no se han analizado: {games}.
+ui.analysis.losses_only_warning;Note: with only losses analyzed, some numbers (such as the conversion rate and the comparison between the two sides) will look worse than they really are. For honest numbers, analyze games of every result.;Atención: con solo las derrotas analizadas, algunos números (como la tasa de conversión y la comparación entre los dos lados) se verán peor de lo que realmente son. Para números honestos, analiza partidas de todos los resultados.
+ui.settings.extras;Extra data;Datos extra
+ui.settings.extras.hint;Some information doesn’t come in the games you already imported. Add it here whenever you like: it is kept in its own place and never changes your games, analyses or notes. Clock times: on Lichess, export your games with “clocks” ticked and pick that file here. Only the games you already have are updated.;Cierta información no viene en las partidas que ya importaste. Añádela aquí cuando quieras: se guarda en su propio lugar y nunca cambia tus partidas, análisis ni notas. Tiempos de reloj: en Lichess, exporta tus partidas con «relojes» marcado y elige ese archivo aquí. Solo se actualizan las partidas que ya tienes.
+ui.settings.extras.clocks;Add clock times from a Lichess file…;Añadir tiempos de reloj desde un archivo de Lichess…
+ui.settings.extras.title;Choose the Lichess PGN file;Elige el archivo PGN de Lichess
+ui.settings.extras.filter;PGN;PGN
+ui.extras.clocks_new_one;Clock times added to {count} game.;Tiempos de reloj añadidos a {count} partida.
+ui.extras.clocks_new_other;Clock times added to {count} games.;Tiempos de reloj añadidos a {count} partidas.
+ui.extras.clocks_none;No new clock times were added.;No se añadió ningún tiempo de reloj nuevo.
+ui.extras.clocks_already;{n} already had them.;{n} ya los tenían.
+ui.extras.clocks_missing;{n} in the file are not in your library.;{n} del archivo no están en tu biblioteca.
+ui.extras.clocks_noclock;{n} had no usable clocks.;{n} no tenían relojes utilizables.
+ui.settings.move;Move to another computer;Pasar a otro ordenador
+ui.settings.move.hint;Save everything you have here (games, notes, labels, analyses and settings) in a single file and restore it on another computer, Windows or Linux. Engines don’t travel: on the new computer, just choose its engines folder in Engines. Restoring deletes nothing: it adds to what is already there, and what you already wrote on the new computer takes priority.;Guarda todo lo que tienes aquí (partidas, notas, etiquetas, análisis y ajustes) en un solo archivo y restáuralo en otro ordenador, Windows o Linux. Los motores no viajan: en el ordenador nuevo, solo elige su carpeta de motores en Motores. Restaurar no borra nada: añade a lo que ya hay, y lo que ya escribiste en el ordenador nuevo tiene prioridad.
+ui.settings.move.save;Save a backup file…;Guardar un archivo de copia…
+ui.settings.move.restore;Restore from a backup file…;Restaurar desde un archivo de copia…
+ui.settings.move.save_title;Save backup;Guardar copia
+ui.settings.move.restore_title;Restore backup;Restaurar copia
+ui.settings.move.filter;BlunderFind backup;Copia de BlunderFind
+ui.move.saved;Backup saved: {games} games, {notes} with notes or labels, {analyses} analyses.;Copia guardada: {games} partidas, {notes} con notas o etiquetas, {analyses} análisis.
+ui.move.restored;Restored: {new} new games ({dup} already here), notes on {notes} games, {analyses} analyses, {labels} new labels. Settings applied. Now choose your engines folder in Engines.;Restaurado: {new} partidas nuevas ({dup} ya estaban), notas en {notes} partidas, {analyses} análisis, {labels} etiquetas nuevas. Ajustes aplicados. Ahora elige tu carpeta de motores en Motores.
+ui.move.invalid;This file isn’t a BlunderFind backup, or it is damaged. Nothing was changed.;Este archivo no es una copia de BlunderFind, o está dañado. No se cambió nada.
+ui.charts.no_name;No name;Sin nombre
+ui.charts.all_sources;All ({n});Todos ({n})
+ui.charts.count_of;{n} of {total} analyzed games;{n} de {total} partidas analizadas
+ui.charts.base_badge;THE BASE OF YOUR GAME;LA BASE DE TU JUEGO
+ui.charts.base_empty;No weak spot stands out in the filtered games.;Ningún punto débil destaca en las partidas filtradas.
+ui.charts.base_little;Still only a few games ({n}). With {min} or more, the program points to your main weak spot.;Todavía solo hay unas pocas partidas ({n}). Con {min} o más, el programa señala tu principal punto débil.
+ui.charts.what_happened;What happened in those {n} errors:;Qué pasó en esos {n} errores:
+ui.charts.what_to_do;What to do: ;Qué hacer: 
+ui.charts.see_games;See the {n} games;Ver las {n} partidas
+ui.games.back_to_list;‹ Back to the list;‹ Volver a la lista
+ui.games.back_to_list.tip;Back to the list of games in Charts (Alt + ← or the mouse back button also work);Vuelve a la lista de partidas de Gráficos (también funcionan Alt + ← o el botón atrás del ratón)
+ui.charts.see_these;See the games: {what};Ver las partidas: {what}
+ui.charts.games_phase;Decisive mistake in moves {phase};Error decisivo en las jugadas {phase}
+ui.charts.resigned_at;Resigned at move {move};Abandonó en la jugada {move}
+ui.charts.games_of_finding;{title}: {n} games;{title}: {n} partidas
+ui.charts.deepen_these;Deepen these {n} games with my engine (optional);Profundizar estas {n} partidas con mi motor (opcional)
+ui.charts.col.date;Date;Fecha
+ui.charts.col.opponent;Opponent;Rival
+ui.charts.col.result;Result;Resultado
+ui.charts.col.opening;Opening;Apertura
+ui.charts.col.moment;The moment;El momento
+ui.charts.col.color;Color;Color
+ui.charts.col.wdl;W · D · L;V · T · D
+ui.charts.result.win;win;victoria
+ui.charts.result.loss;loss;derrota
+ui.charts.result.draw;draw;tablas
+ui.charts.reached;reached {value} at move {n};llegó a {value} en la jugada {n}
+ui.charts.open;Open;Abrir
+ui.charts.rating.title;Your rating in your games;Tu rating en tus partidas
+ui.charts.rating.note;This is the number the site recorded at the start of each of your games. Each site and each time control has its own scale, so one does not compare with another.;Es el número que el sitio registró al comienzo de cada una de tus partidas. Cada sitio y cada control de tiempo tiene su propia escala, así que no se comparan entre sí.
+ui.charts.rating.label;{rhythm} · {site};{rhythm} · {site}
+ui.charts.rating.bullet;Bullet;Bullet
+ui.charts.rating.blitz;Blitz;Blitz
+ui.charts.rating.rapid;Rapid;Rápidas
+ui.charts.rating.classical;Classical;Clásicas
+ui.charts.rating.change;{sign}{n} in the last {games} games;{sign}{n} en las últimas {games} partidas
+ui.charts.rating.same;no change in the last {games} games;sin cambios en las últimas {games} partidas
+ui.charts.rating.games;{games} games, up to {date};{games} partidas, hasta el {date}
+ui.report.button;Report;Informe
+ui.report.button.tip;A printable report of your game, with the moments that could have gone differently;Un informe imprimible de tu juego, con los momentos que podían haber salido de otra manera
+ui.report.title;Your game report;El informe de tu juego
+ui.report.generated;Generated by BlunderFind on {date};Generado por BlunderFind el {date}
+ui.report.scope;Based on {n} of your games.;Basado en {n} de tus partidas.
+ui.report.rating;Your rating;Tu rating
+ui.report.findings;What your games show;Lo que muestran tus partidas
+ui.report.different;Where it could have been different;Dónde podía haber sido distinto
+ui.report.different_intro;The heaviest moment of each kind of mistake. Green arrow: the move the engine preferred. Yellow arrow: the move you played.;El momento más pesado de cada tipo de error. Flecha verde: la jugada que prefería el motor. Flecha amarilla: la jugada que hiciste.
+ui.report.cause_count;{cause} ({n} games);{cause} ({n} partidas)
+ui.report.game_line;{date} · against {opponent};{date} · contra {opponent}
+ui.report.move;Move {move};Jugada {move}
+ui.report.no_examples;There are no analysed games with a decisive mistake to show here.;No hay partidas analizadas con un error decisivo que mostrar aquí.
+ui.report.print;Print;Imprimir
+ui.report.save_pdf;Save as PDF;Guardar como PDF
+ui.report.close;Close;Cerrar
+ui.report.loading;Preparing the report…;Preparando el informe…
+ui.report.pdf_title;Save the report as PDF;Guardar el informe como PDF
+ui.report.pdf_saved;PDF saved ({kb} KB).;PDF guardado ({kb} KB).
+ui.report.pdf_failed;Could not save the PDF.;No se pudo guardar el PDF.
+ui.report.footer;The numbers come from your own games, analysed on your computer.;Los números salen de tus propias partidas, analizadas en tu ordenador.
+ui.charts.kpi.games;games;partidas
+ui.charts.kpi.wdl;wins · draws · losses;victorias · tablas · derrotas
+ui.charts.kpi.score;score (win = 1, draw = ½);puntuación (victoria = 1, tablas = ½)
+ui.charts.kpi.avg_loss;average loss per move;pérdida media por jugada
+ui.charts.kpi.accuracy;estimated accuracy;precisión estimada
+ui.charts.phase_row;Moves {phase};Jugadas {phase}
+ui.charts.phase_hint;Average loss per move: how much each of your moves worsens the position, in hundredths of a pawn. Lower is better.;Pérdida media por jugada: cuánto empeora cada una de tus jugadas la posición, en centésimas de peón. Menos es mejor.
+ui.charts.conv_none;No game where you reached +3 or more.;Ninguna partida en la que llegaras a +3 o más.
+ui.charts.conv_text;"In {games} games you reached +3 or more; {won} became wins. {lost} got away.";"En {games} partidas llegaste a +3 o más; {won} se convirtieron en victorias. Se escaparon {lost}."
+ui.charts.conv_mates;Mates missed: {total}, in {games} games.;Mates perdidos: {total}, en {games} partidas.
+ui.charts.evolution_needs;It takes at least 2 months with 3 or more games to show progress.;Hacen falta al menos 2 meses con 3 o más partidas para mostrar el progreso.
+ui.charts.evolution_point;{month}: {games} games, score {score}%, average loss {loss} cp;{month}: {games} partidas, puntuación {score}%, pérdida media {loss} cp
+ui.charts.evolution_hint;Score per month (win = 1, draw = ½). Hover over a point to see the games and the month’s average loss.;Puntuación por mes (victoria = 1, tablas = ½). Pasa el ratón sobre un punto para ver las partidas y la pérdida media del mes.
+ui.charts.openings_none;No openings with 3 or more games yet.;Todavía no hay aperturas con 3 o más partidas.
+ui.charts.empty_no_games;You have no games of your own yet. Import games (or the ChessLog backup in Settings) and write your name in Settings, so the program knows which moves are yours.;Aún no tienes partidas propias. Importa partidas (o la copia de ChessLog en Ajustes) y escribe tu nombre en Ajustes, para que el programa sepa qué jugadas son tuyas.
+ui.charts.empty_hint;Charts show the pattern of MANY of your games, so they stay empty in a profile made for studying single games. To study one game, open it in Games.;Los Gráficos muestran el patrón de MUCHAS de tus partidas, por eso quedan vacíos en un perfil hecho para estudiar partidas sueltas. Para estudiar una partida, ábrela en Partidas.
+ui.charts.empty_filter;No games match these filters.;Ninguna partida coincide con estos filtros.

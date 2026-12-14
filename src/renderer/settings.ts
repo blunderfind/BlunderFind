@@ -2,7 +2,7 @@ import type { Config } from '../shared/api';
 import type { LanguagePreference } from '../core/i18n';
 import { SCREEN_PREF_KEYS, type ScreenPrefs } from '../core/screenPrefs';
 import { $ } from './ui';
-import { setLanguage, message, t, translateText } from './language';
+import { setLanguage, setNotation, message, t, translateText } from './language';
 import { tagName } from './tags';
 import { analyzeRecent } from './games';
 
@@ -39,6 +39,7 @@ function fill(c: Config): void {
   $<HTMLInputElement>('ajDestinos').checked = c.showDestinations;
   $<HTMLInputElement>('ajMinLances').value = String(c.minMovesImport);
   $<HTMLSelectElement>('ajIdioma').value = c.language;
+  $<HTMLSelectElement>('ajNotacao').value = c.notation;
 }
 
 /** Reloads the engines list in the selector (call it whenever the page is opened). */
@@ -101,6 +102,7 @@ function bindComputerChange(aoMudar: (c: Config) => void, aoImportar: () => Prom
       aoRestaurarPrefs();
       current = await window.api.config.get();
       setLanguage(current.language);
+      setNotation(current.notation);
       aoMudar(current);
       fill(current);
       await aoImportar();
@@ -206,9 +208,15 @@ export async function initSettings(aoMudar: (c: Config) => void, aoImportar: () 
   });
   current = await window.api.config.get();
   setLanguage(current.language);
+  setNotation(current.notation);
   aoMudar(current);
   fill(current);
 
+  $('ajNotacao').addEventListener('change', () => {
+    const escolha = $<HTMLSelectElement>('ajNotacao').value as LanguagePreference;
+    setNotation(escolha);
+    void save({ notation: escolha });
+  });
   $('ajIdioma').addEventListener('change', () => {
     const escolha = $<HTMLSelectElement>('ajIdioma').value as LanguagePreference;
     setLanguage(escolha);
