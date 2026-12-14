@@ -34,6 +34,8 @@ export interface Config {
   game: GamePreferences;
   /** interface language; "auto" follows the system language */
   language: LanguagePreference;
+  /** the letters of the pieces in the moves shown on screen; "auto" follows the interface language */
+  notation: LanguagePreference;
   /** when importing, ignore games with fewer moves than this per player (0 = import everything) */
   minMovesImport: number;
   /** how many games to analyze at the same time (0 = automatic, according to the machine's processors) */
@@ -42,6 +44,7 @@ export interface Config {
 
 export const DEFAULT_CONFIG: Config = {
   language: 'auto',
+  notation: 'auto',
   minMovesImport: 15,
   parallelAnalyses: 0,
   myNames: [],
@@ -91,6 +94,7 @@ export function normalize(entrada: ConfigEntry | undefined, base: Config = DEFAU
     showDestinations: e.showDestinations === undefined ? base.showDestinations : Boolean(e.showDestinations),
     game: normalizeGame(e.game, base.game),
     language: LANGUAGES.find((i) => i === (e.language ?? base.language)) ?? 'auto',
+    notation: LANGUAGES.find((i) => i === (e.notation ?? base.notation)) ?? 'auto',
     minMovesImport: integer(e.minMovesImport ?? base.minMovesImport, 0, 60, base.minMovesImport),
     parallelAnalyses: integer(e.parallelAnalyses ?? base.parallelAnalyses, 0, 8, base.parallelAnalyses),
   };

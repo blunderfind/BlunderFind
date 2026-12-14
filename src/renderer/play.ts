@@ -9,7 +9,7 @@ import type { EngineFamily, EngineConfig } from '../shared/api';
 import { materialFromFen } from '../core/material';
 import type { TextKey } from '../core/i18n';
 import { refreshGames } from './games';
-import { onLanguageChange, message, t } from './language';
+import { onLanguageChange, message, showMoves, t } from './language';
 import { $, makeElement, showMaterial, type PositionRequest } from './ui';
 
 type Cor = 'white' | 'black';
@@ -269,7 +269,7 @@ function drawMoves(j: Jogo): void {
     const num = primeiro + Math.floor((i + (brancasComecam ? 0 : 1)) / 2);
     if (brancas) box.append(makeElement('span', 'num', `${num}.`));
     else if (i === 0) box.append(makeElement('span', 'num', `${num}.`), makeElement('span'));
-    box.append(makeElement('button', i === j.moves.length - 1 ? 'atual' : undefined, l.san));
+    box.append(makeElement('button', i === j.moves.length - 1 ? 'atual' : undefined, showMoves(l.san)));
   });
   box.scrollTop = box.scrollHeight;
 }

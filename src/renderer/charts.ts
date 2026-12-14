@@ -11,7 +11,7 @@ import { positionState } from '../core/questions';
 import { ratingsByPace, type PaceRating } from '../core/rating';
 import { openReport } from './report';
 import { $, decimal, makeElement, formatDate, mascot } from './ui';
-import { onLanguageChange, say, t } from './language';
+import { onLanguageChange, say, showMoves, t } from './language';
 import { NO_NAME } from '../core/profile';
 import type { SeeableError } from '../core/seeable';
 
@@ -564,7 +564,7 @@ function showList(chave: string, titulo: string, ids: string[], modo: 'advantage
         : modo === 'advantage' && p.peak !== null && p.peakMoveNumber !== null
         ? t('ui.charts.reached', { value: p.peak >= 1000 ? t('eval.mate_word') : `+${decimal(p.peak / 100, 1)}`, n: p.peakMoveNumber })
         : p.decisive
-          ? `${p.decisive.number}${p.decisive.san} (−${decimal(p.decisive.loss / 100, 1)})`
+          ? `${p.decisive.number}${showMoves(p.decisive.san)} (−${decimal(p.decisive.loss / 100, 1)})`
           : '–';
     for (const text of [formatDate(p.date), p.opponent, { win: t('ui.charts.result.win'), loss: t('ui.charts.result.loss'), draw: t('ui.charts.result.draw'), unknown: '?' }[p.result], openingName(p.opening), momento]) {
       tr.insertCell().textContent = text;
@@ -899,7 +899,7 @@ function drawSeeable(): void {
     const tr = body.insertRow();
     const game = byId.get(e.id);
     // the best move stays hidden here: the game opens in "annotate first", to think before seeing it
-    for (const text of [formatDate(game?.date ?? ''), game?.opponent ?? '', `${e.number}${e.side === 'white' ? '.' : '...'}${e.san}`, t(`ui.seeable.kind.${e.kind ?? 'positional'}`)]) tr.insertCell().textContent = text;
+    for (const text of [formatDate(game?.date ?? ''), game?.opponent ?? '', `${e.number}${e.side === 'white' ? '.' : '...'}${showMoves(e.san)}`, t(`ui.seeable.kind.${e.kind ?? 'positional'}`)]) tr.insertCell().textContent = text;
     const best = tr.insertCell();
     const reveal = makeElement('button', undefined, t('ui.seeable.reveal'));
     reveal.type = 'button';
@@ -1150,7 +1150,7 @@ function drawLetGo(games: ProfileGame[]): void {
   const body = table.createTBody();
   for (const { p, w } of all.slice(0, limit)) {
     const tr = body.insertRow();
-    for (const text of [formatDate(p.date), p.opponent, w.given, `${w.number} ${w.san}`.trim()]) tr.insertCell().textContent = text;
+    for (const text of [formatDate(p.date), p.opponent, w.given, `${w.number} ${showMoves(w.san)}`.trim()]) tr.insertCell().textContent = text;
     const best = tr.insertCell();
     if (w.best) {
       const reveal = makeElement('button', undefined, t('ui.seeable.reveal'));

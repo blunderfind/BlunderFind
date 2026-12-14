@@ -40,7 +40,7 @@ Importe as suas partidas em PGN, deixe o engine que você escolher analisá-las 
 - **Traga as suas partidas de vários lugares:** arquivos PGN, pastas, texto colado, backups do Lucas Chess e do ChessLog e os relógios do Lichess. Vêm 20 partidas de exemplo.
 - **Leve tudo para outro computador** com um arquivo de backup (Windows e Linux). O perfil fica em cache, então abre rápido.
 - **Fácil de ler:** coordenadas fora do tabuleiro, barras de rolagem sempre visíveis, zoom, três cores de tabuleiro e temas claro e escuro. Uma barra amarela entre o tabuleiro e o painel lateral muda só o tamanho do tabuleiro (o texto continua igual).
-- Português e inglês. Gratuito e de código aberto.
+- Português, inglês e espanhol (o espanhol é um primeiro rascunho: correções são bem-vindas). A notação dos lances pode seguir a interface ou ser escolhida. Gratuito e de código aberto.
 
 ## O que é e o que não é
 

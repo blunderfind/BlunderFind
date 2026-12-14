@@ -38,7 +38,7 @@ Import your games as PGN, let the engine of your choice analyze them, and see wh
 - **Bring your games from many places:** PGN files, folders, pasted text, Lucas Chess and ChessLog backups, and Lichess clocks. 20 example games come with the program.
 - **Take everything to another computer** with one backup file (Windows and Linux). Your profile is cached, so it opens fast.
 - **Easy to read:** coordinates outside the board, scroll bars that are always visible, zoom, three board colors, light and dark themes. A yellow bar between the board and the side panel resizes only the board (the text stays the same).
-- English and Portuguese. Free and open source.
+- English, Portuguese and Spanish (the Spanish is a first draft: corrections are welcome). Move notation can follow the interface or be chosen. Free and open source.
 
 ## What it is, and what it is not
 
