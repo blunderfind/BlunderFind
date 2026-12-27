@@ -1,10 +1,12 @@
+import { openGamePage } from './report';
 import { refreshProfiles } from './profiles';
 import { Chessground } from '@lichess-org/chessground';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
 import type {
-  Annotation, Evaluation, Config, GameDetail, Tag, QueueState, MoveDetail, ImportResult, GameSummary,
+  Annotation, Evaluation, Config, GameDetail, Tag, QueueState, MoveDetail, ImportResult, GameSummary, Variation, VariationMove,
 } from '../shared/api';
+import { openingAt } from '../core/openings';
 import { moverEvaluation, summarizeGame, type CriticalMove, type FullSummary, type SideSummary } from '../core/report';
 import { materialFromFen } from '../core/material';
 import type { TextKey, Param, Msg } from '../core/i18n';
@@ -25,9 +27,8 @@ import { cleanPastedPgn } from '../core/pasteClean';
 import { withoutYou } from '../core/neutral';
 import { hintFor } from '../core/hint';
 import { judgeTry, solved } from '../core/tryMove';
-import type { Continuation } from '../core/analysis';
+import type { Continuation, ForcingLine } from '../core/analysis';
 import type { SeeableError } from '../core/seeable';
-import { readOpponent, type SideReading } from '../core/opponent';
 
 type Tabuleiro = ReturnType<typeof Chessground>;
 
@@ -42,10 +43,19 @@ const originName = (k: string): string => ORIGINS[k] ?? (k === 'other' ? t('ui.s
 
 const NAG_SYMBOL: Record<number, string> = { 1: '!', 2: '?', 3: '!!', 4: '??', 5: '!?', 6: '?!' };
 
+/** My games (the ones the statistics and the analysis are about). The studies live apart, in allStudies. */
 let allGames: GameSummary[] = [];
+let allStudies: GameSummary[] = [];
+/** The Games screen shows my games or, in the Studies mode, the author-annotated games to read. */
+let studyMode = false;
+const findGame = (pred: (p: GameSummary) => boolean): GameSummary | undefined => allGames.find(pred) ?? allStudies.find(pred);
+const listed = (): GameSummary[] => (studyMode ? allStudies : allGames);
 let selected: string | undefined;
 let detail: GameDetail | undefined;
 let ply = 0;
+/** When the board shows a position inside a variation (an author's "what if"): the line, where we are, and how to go back. */
+let varState: { line: VariationMove[]; index: number; back: () => void } | undefined;
+const varButtons = new WeakMap<VariationMove, HTMLButtonElement>();
 let board: Tabuleiro | undefined;
 let orientation: 'white' | 'black' = 'white';
 let config: Config | undefined;
@@ -104,7 +114,7 @@ function duration(posicoes: number, simultaneas = plannedParallel()): string | u
   return min >= 120 ? t('ui.eta.hours', { n: min / 60 }) : t('ui.eta.min', { n: Math.round(min) });
 }
 
-const positionsOf = (id: string): number => (allGames.find((p) => p.id === id)?.plies ?? 0) + 1;
+const positionsOf = (id: string): number => (findGame((p) => p.id === id)?.plies ?? 0) + 1;
 
 /** Whoever receives the "play from this position" request (the Play screen). */
 let onPlayFromHere: (p: PositionRequest) => void = () => undefined;
@@ -127,7 +137,7 @@ const isMe = (nome: string): boolean => {
  * nothing is treated as the opponent's and the texts stay as they are.
  */
 function isRivalMove(l: MoveDetail): boolean {
-  const r = allGames.find((p) => p.id === selected);
+  const r = findGame((p) => p.id === selected);
   if (!r) return false;
   const euBrancas = isMe(r.white);
   if (euBrancas === isMe(r.black)) return false;
@@ -146,7 +156,7 @@ function rivalComment(l: MoveDetail): string | undefined {
 
 /** Is nobody in this game me? Then there is no "you": the texts name the side instead ("White", "Black"). */
 function nobodyIsMe(): boolean {
-  const r = allGames.find((p) => p.id === selected);
+  const r = findGame((p) => p.id === selected);
   return Boolean(r) && !isMe(r!.white) && !isMe(r!.black);
 }
 
@@ -229,6 +239,10 @@ function filtered(): GameSummary[] {
   const termo = $<HTMLInputElement>('busca').value.trim().toLowerCase();
   const origem = $<HTMLSelectElement>('filtroOrigem').value;
   const meu = $<HTMLSelectElement>('filtroMeu').value;
+  if (studyMode) {
+    // the studies are searched by their title and players; the filters of "my games" do not apply
+    return allStudies.filter((p) => !termo || `${p.title ?? ''} ${p.white} ${p.black}`.toLowerCase().includes(termo));
+  }
   return allGames.filter((p) => {
     if (origem !== 'todas' && p.origin !== origem) return false;
     if (termo && !`${p.white} ${p.black}`.toLowerCase().includes(termo)) return false;
@@ -382,9 +396,28 @@ function drawOriginFilter(): void {
 
 const shortName = (nome: string): string => (nome.length > 22 ? `${nome.slice(0, 21)}…` : nome);
 
+/** Switches the Games screen between my games and the studies (author-annotated games to read). */
+export function setStudyMode(on: boolean): void {
+  if (studyMode === on) return;
+  studyMode = on;
+  if (selected) closeGame();
+  $('viewPartidas').classList.toggle('modo-estudo', on);
+  const titulo = $('viewPartidas').querySelector<HTMLElement>('h2 [data-i18n]');
+  if (titulo) {
+    titulo.dataset['i18n'] = on ? 'ui.studies.title' : 'ui.games.title';
+    titulo.textContent = t(on ? 'ui.studies.title' : 'ui.games.title');
+  }
+  const vazia = $('vazia').querySelector<HTMLElement>('p[data-i18n]');
+  if (vazia) {
+    vazia.dataset['i18n'] = on ? 'ui.studies.empty' : 'ui.games.empty';
+    vazia.textContent = t(on ? 'ui.studies.empty' : 'ui.games.empty');
+  }
+  drawList();
+}
+
 function drawList(): void {
-  $('total').textContent = String(allGames.length);
-  $('vazia').hidden = allGames.length > 0 || !loadedList;
+  $('total').textContent = String(listed().length);
+  $('vazia').hidden = listed().length > 0 || !loadedList;
   refreshSides();
   const lista = $('listaPartidas');
   lista.replaceChildren(
@@ -393,16 +426,20 @@ function drawList(): void {
       const li = makeElement('li', `item${p.id === selected ? ' ativo' : ''}${minha ? ` r-${minha}` : ''}`);
       li.dataset['id'] = p.id;
       const l1 = makeElement('div', 'l1');
-      l1.append(makeElement('span', 'nomes', `${p.white} – ${p.black}`), makeElement('span', 'res', p.result));
-      const l2 = makeElement('div', 'l2', `${formatDate(p.date)} · ${t('ui.games.moves_count', { count: Math.ceil(p.plies / 2) })} · ${originName(p.origin)}`);
-      if (p.analyzed) l2.append(makeElement('span', 'etq', t('ui.games.badge.analyzed')));
+      l1.append(makeElement('span', 'nomes', studyMode && p.title ? p.title : `${p.white} – ${p.black}`), makeElement('span', 'res', p.result));
+      const l2 = makeElement('div', 'l2', studyMode
+        ? `${p.title ? `${p.white} – ${p.black} · ` : ''}${/^\d{4}\.\?\?/.test(p.date) ? p.date.slice(0, 4) : formatDate(p.date)} · ${t('ui.games.moves_count', { count: Math.ceil(p.plies / 2) })}`
+        : `${formatDate(p.date)} · ${t('ui.games.moves_count', { count: Math.ceil(p.plies / 2) })} · ${originName(p.origin)}`);
+      if (studyMode) {
+        // nothing about analysis here: a study is read, not analyzed
+      } else if (p.analyzed) l2.append(makeElement('span', 'etq', t('ui.games.badge.analyzed')));
       else if (p.evals > 0) l2.append(makeElement('span', 'etq', t('ui.games.badge.pgn_eval')));
       if (p.example) {
         const e = makeElement('span', 'etq variante', t('ui.games.badge.example'));
         e.title = t('ui.games.badge.example.tip');
         l2.append(e);
       }
-      if (p.fromFen) {
+      if (p.fromFen && !studyMode) {
         const v = makeElement('span', 'etq variante', t('ui.games.badge.variation'));
         v.title = t('ui.games.badge.variation.tip');
         l2.append(v);
@@ -426,7 +463,9 @@ function drawList(): void {
 let loadedList = false;
 
 export async function refreshGames(): Promise<void> {
-  allGames = await window.api.list();
+  const todas = await window.api.list();
+  allGames = todas.filter((p) => !p.study);
+  allStudies = todas.filter((p) => p.study);
   loadedList = true;
   refreshProfiles();
   drawOriginFilter();
@@ -459,7 +498,7 @@ async function saveAnnotation(parcial: Partial<Annotation>): Promise<void> {
   try {
     const nova = await window.api.annotations.save(selected, parcial);
     detail.annotation = nova;
-    const resumo = allGames.find((p) => p.id === selected);
+    const resumo = findGame((p) => p.id === selected);
     if (resumo) {
       resumo.tags = nova.tags;
       resumo.hasNotes = Boolean(nova.notes.trim() || nova.ttt);
@@ -575,7 +614,7 @@ export function analyzeRecent(quantas: number, soDerrotas: boolean, semAvaliacao
 
 /** From the BASE list: deepens only the games of that finding that still have only the PGN's evaluation. */
 export function deepenFinding(ids: string[]): number {
-  const alvo = ids.filter((id) => allGames.find((p) => p.id === id)?.analyzed === false || allGames.find((p) => p.id === id)?.analyzed === undefined);
+  const alvo = ids.filter((id) => findGame((p) => p.id === id)?.analyzed === false || findGame((p) => p.id === id)?.analyzed === undefined);
   askAnalysis(alvo, t('ui.analysis.deepen_explain'));
   return alvo.length;
 }
@@ -610,7 +649,7 @@ function updateAnalysisButtons(): void {
     if (ativas.length > 1) {
       $('textoAnalise').textContent = t('ui.analysis.progress_parallel', { k: ativas.length, done: feitas, all: todasDaRodada, eta: restante });
     } else {
-      const nome = allGames.find((p) => p.id === queue!.current!.id);
+      const nome = findGame((p) => p.id === queue!.current!.id);
       $('textoAnalise').textContent = t('ui.analysis.progress', {
         n: feitas + 1,
         all: todasDaRodada,
@@ -622,7 +661,7 @@ function updateAnalysisButtons(): void {
 
   const btn = $<HTMLButtonElement>('btnAnalisar');
   const emAnalise = Boolean(queue?.activeOnes.some((a) => a.id === selected));
-  const feita = allGames.find((p) => p.id === selected)?.analyzed;
+  const feita = findGame((p) => p.id === selected)?.analyzed;
   btn.disabled = emAnalise;
   btn.textContent = emAnalise ? t('ui.analysis.analyzing') : feita ? t('ui.games.reanalyze') : t('ui.games.analyze_this');
 }
@@ -652,9 +691,9 @@ async function importWithPreview(origem: 'arquivos' | 'pasta'): Promise<void> {
   const resposta = await window.api.prepareImport(origem);
   if (!resposta) return; // the user canceled the picker
   if ('result' in resposta) return afterImport(resposta.result);
-  const filter = await pickInPreview(resposta.preview, duration);
+  const filter = await pickInPreview(resposta.preview, duration, 'importar', studyMode);
   if (!filter) return void (await window.api.cancelarImportacao());
-  await afterImport(await window.api.confirmarImportacao(filter));
+  await afterImport(await window.api.confirmarImportacao(filter, $<HTMLInputElement>('previaEstudo').checked));
 }
 
 async function afterImport(r: ImportResult | null): Promise<void> {
@@ -665,23 +704,20 @@ async function afterImport(r: ImportResult | null): Promise<void> {
 
 /* ---------- summary (general comment) ---------- */
 
-type Aba = 'lances' | 'resumo' | 'criticos' | 'adversario' | 'notas' | 'ficha';
+type Aba = 'lances' | 'resumo' | 'criticos' | 'notas' | 'ficha';
 /** the tab the user chose by hand; until they choose, analyzed games open on the Summary */
 let chosenTab: Aba | undefined;
 
 function showTab(aba: Aba): void {
-  if (blind && (aba === 'resumo' || aba === 'criticos' || aba === 'adversario')) aba = 'lances'; // those tabs are the engine's reading
-  if (aba === 'adversario' && $('abaAdversario').hidden) aba = 'lances';
+  if (blind && (aba === 'resumo' || aba === 'criticos')) aba = 'lances'; // those tabs are the engine's reading
   $('lances').hidden = aba !== 'lances';
   $('resumoPartida').hidden = aba !== 'resumo';
   $('criticosPartida').hidden = aba !== 'criticos';
-  $('adversarioPartida').hidden = aba !== 'adversario';
   $('notasPartida').hidden = aba !== 'notas';
   $('fichaPartida').hidden = aba !== 'ficha';
   $('abaLances').classList.toggle('ativa', aba === 'lances');
   $('abaResumo').classList.toggle('ativa', aba === 'resumo');
   $('abaCriticos').classList.toggle('ativa', aba === 'criticos');
-  $('abaAdversario').classList.toggle('ativa', aba === 'adversario');
   $('abaNotas').classList.toggle('ativa', aba === 'notas');
   $('abaFicha').classList.toggle('ativa', aba === 'ficha');
 }
@@ -847,57 +883,6 @@ function drawSummary(r: FullSummary | null): void {
   syncTopTabs();
 }
 
-/* ---------- opponent: what the analysis can say about the other player (signs, never proof) ---------- */
-
-function drawOpponent(d: GameDetail, r?: GameSummary): void {
-  const box = $('adversarioPartida');
-  box.replaceChildren();
-  // only when I am one of the two players
-  const iAmWhite = r ? isMe(r.white) : false;
-  const iAmBlack = r ? isMe(r.black) : false;
-  $('abaAdversario').hidden = !r || iAmWhite === iAmBlack;
-  if ($('abaAdversario').hidden) return;
-  const reading = readOpponent(d, iAmWhite ? 'white' : 'black');
-  const o = reading.opponent;
-  const worst = [...o.serious].sort((x, y) => y.loss - x.loss)[0];
-  const verdictText = {
-    no_analysis: t('ui.opp.v.no_analysis'),
-    too_short: t('ui.opp.v.too_short'),
-    nothing: t('ui.opp.v.nothing'),
-    human_signs: worst ? t('ui.opp.v.human', { n: o.serious.length, san: worst.san, number: worst.number.replace(/\.+$/, ''), pawns: decimal(worst.loss / 100, 1) }) : '',
-  }[reading.verdict];
-  box.append(makeElement('p', 'melhora-veredito', verdictText));
-  if (reading.verdict === 'human_signs' && o.serious.some((m) => m.late)) box.append(makeElement('p', undefined, t('ui.opp.v.late')));
-  if (reading.evenTime) box.append(makeElement('p', undefined, t('ui.opp.even')));
-  if (reading.verdict !== 'no_analysis' && reading.verdict !== 'too_short') {
-    const pct = (n: number | null) => (n === null ? '–' : `${n}%`);
-    const secs = (ms: number | null) => (ms === null ? '–' : `${decimal(ms / 1000, 1)} s`);
-    const row = (label: string, f: (s: SideReading) => string): string[] => [label, f(reading.me), f(o)];
-    box.append(
-      summaryTable(
-        [t('ui.opp.col.metric'), t('ui.opp.col.you'), t('ui.opp.col.opp')],
-        [
-          row(t('ui.opp.row.loss'), (s) => (s.avgLoss === null ? '–' : `${s.avgLoss} cp`)),
-          row(t('ui.opp.row.top1'), (s) => pct(s.top1)),
-          row(t('ui.opp.row.top3'), (s) => pct(s.top3)),
-          row(t('ui.opp.row.serious'), (s) => String(s.serious.length)),
-          row(t('ui.opp.row.time'), (s) => secs(s.medianMs)),
-          row(t('ui.opp.row.spread'), (s) => (s.spread === null ? '–' : decimal(s.spread, 2))),
-        ],
-      ),
-    );
-    if (o.serious.length) {
-      box.append(makeElement('h4', undefined, t('ui.opp.mistakes')));
-      const name = (iAmWhite ? r?.black : r?.white) ?? t('ui.opp.opponent');
-      for (const m of o.serious) {
-        const c: CriticalMove = { ply: m.ply, number: m.number, san: m.san, loss: m.loss };
-        box.append(eventButton(c, m.loss >= 300 ? 'grave' : '', t('ui.summary.lost_pawns', { who: name, amount: howMuchWorse(m.loss) }), ''));
-      }
-    }
-  }
-  box.append(makeElement('p', 'hint melhora-nota', t('ui.opp.note')));
-}
-
 /* ---------- partida aberta ---------- */
 
 /** Opens a library game on the Games screen (used after playing). */
@@ -922,7 +907,7 @@ async function open(id: string, lance = 0): Promise<void> {
     void refreshToday();
     return;
   }
-  const resumo = allGames.find((p) => p.id === id);
+  const resumo = findGame((p) => p.id === id);
   $('areaPartida').hidden = false;
   refreshZen();
   $('painelVazio').hidden = true;
@@ -938,7 +923,6 @@ async function open(id: string, lance = 0): Promise<void> {
   const resumoDaPartida = summarizeGame(detail, { white: resumo?.white ?? t('ui.play.white'), black: resumo?.black ?? t('ui.play.black') }, config?.myNames ?? []);
   drawSummary(resumoDaPartida);
   drawNotes(detail, resumoDaPartida);
-  drawOpponent(detail, resumo);
   // every game with some evaluation (the app's or the PGN's) opens on the Summary, until the user chooses another tab
   const wanted = chosenTab === 'criticos' && ($('abaCriticos').hidden || zen) ? undefined : chosenTab;
   showTab(wanted ?? (resumoDaPartida ? 'resumo' : 'lances'));
@@ -1074,6 +1058,123 @@ async function exportSelected(): Promise<void> {
   }
 }
 
+/** Sends the open game to the Studies, or brings it back; either way it leaves the list on screen. */
+async function moveSelected(): Promise<void> {
+  if (!selected) return;
+  const toStudies = !allStudies.some((p) => p.id === selected);
+  await saveThought();
+  try {
+    await window.api.setStudy(selected, toStudies);
+  } catch (e) {
+    notice(e instanceof Error ? message(e) : t('ui.error.unknown'), true);
+    return;
+  }
+  closeGame();
+  void refreshToday();
+  await refreshGames();
+  notice(t(toStudies ? 'ui.study.sent' : 'ui.study.returned'));
+}
+
+/** The program's words about one move: the PGN's own comment, or what the analysis says (as the comment box shows it). */
+const moveWords = (l: MoveDetail): string | undefined =>
+  l.comment ?? (isRivalMove(l) ? rivalComment(l) : l.appComment?.map((m) => say(speak(m, l.side))).join(' '));
+
+/**
+ * The open game on pages to save as PDF: the position with its arrows and, after it, everything the screen has in its tabs
+ * (questions already answered, critical moments, the words on each move, summary, notes, moves and details).
+ */
+function gamePdf(): void {
+  if (!selected || !detail || !board || blind) return;
+  const d = detail;
+  // a copy of what is on screen, without ids (they stay with the originals) and without the "?" helps
+  const copy = (id: string): HTMLElement | undefined => {
+    const original = $(id);
+    if (!original.textContent?.trim() && !original.querySelector('svg')) return undefined;
+    const clone = original.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('id');
+    clone.hidden = false;
+    for (const e of clone.querySelectorAll('[id]')) e.removeAttribute('id');
+    for (const e of clone.querySelectorAll('.gloss')) e.remove();
+    return clone;
+  };
+  const section = (title: string, ...content: (HTMLElement | undefined)[]): HTMLElement | undefined => {
+    const inside = content.filter((x): x is HTMLElement => Boolean(x));
+    if (inside.length === 0) return undefined;
+    const sec = makeElement('section', 'rel-secao');
+    sec.append(makeElement('h2', undefined, title), ...inside);
+    return sec;
+  };
+  // on screen the list of critical moments says "click to see on the board": there is nothing to click on paper
+  const withoutHeading = (block: HTMLElement | undefined): HTMLElement | undefined => {
+    block?.querySelector('h3, h4')?.remove();
+    return block;
+  };
+  const moveName = (l: MoveDetail): string => `${l.number}${l.side === 'white' ? '.' : '...'} ${showMoves(l.san)}`;
+  const player = (id: string): string => ['.nome', '.elo'].map((c) => $(id).querySelector(c)?.textContent ?? '').join(' ').trim();
+  const move = d.moves[ply - 1];
+  const value = $('valorAval').textContent ?? '';
+  const boardBox = makeElement('div', 'rel-tab rel-tab-grande');
+  const state = board.state;
+  const fen = board.getFen();
+
+  const side = move?.side ?? 'white';
+  const questions = ply > 0 ? questionsForMove(d, ply).filter((q) => q.id === 'resign' || !(move && isRivalMove(move))) : [];
+  const answered = questions.map((q) => {
+    const item = makeElement('div', 'rel-achado');
+    item.append(makeElement('h3', undefined, say(speak(q.question, side))), makeElement('p', undefined, q.answer.map((m) => say(speak(m, side))).join(' ')));
+    if (q.id === 'resign' && move) for (const text of resignLineText(move.fen)) item.append(makeElement('p', undefined, text));
+    return item;
+  });
+
+  const words = d.moves.flatMap((l) => {
+    const text = moveWords(l);
+    const mine = d.annotation?.comments?.[String(l.ply)];
+    if (!text && !mine) return [];
+    const p = makeElement('p', 'rel-fala');
+    p.append(makeElement('b', undefined, `${moveName(l)} `), document.createTextNode([text, mine ? `${t('ui.moves.your_comment')} ${mine}` : ''].filter(Boolean).join(' ')));
+    return [p];
+  });
+
+  const written = (label: string, id: string): HTMLElement | undefined => {
+    const text = $<HTMLTextAreaElement>(id).value.trim();
+    if (!text) return undefined;
+    const box = makeElement('div');
+    box.append(makeElement('h3', undefined, label), makeElement('p', 'rel-escrito', text));
+    return box;
+  };
+  const labels = d.annotation?.tags?.length ? makeElement('p', undefined, `${t('ui.games.labels')}: ${[...$('chipsEtiquetas').querySelectorAll('.ativa')].map((e) => e.textContent).join(', ')}`) : undefined;
+
+  const parts = [
+    makeElement('h1', undefined, `${player('jogadorBase')} – ${player('jogadorTopo')}`),
+    makeElement('p', 'rel-meta', [move ? moveName(move) : '', value].filter(Boolean).join(' · ')),
+    boardBox,
+    copy('legendaSetas'),
+    copy('comentarioLance'),
+    copy('graficoAval'),
+    copy('fonteAval'),
+    section(t('ask.title'), ...answered),
+    section(t('ui.games.tab.summary'), copy('resumoPartida')),
+    section(t('ui.games.tab.critical'), withoutHeading(copy('criticosPartida'))),
+    section(t('ui.games.tab.notes'), labels, written(t('ui.games.my_notes'), 'txtNotas'), written('Take Take Take', 'tttTexto')),
+    section(t('ui.games.pdf.words'), ...words),
+    section(t('ui.games.tab.moves'), copy('lances')),
+    section(t('ui.games.tab.info'), copy('infoPartida')),
+    makeElement('p', 'rel-rodape', t('ui.report.footer')),
+  ].filter((x): x is HTMLElement => Boolean(x));
+  openGamePage(parts, () => {
+    Chessground(boardBox, {
+      fen,
+      orientation: state.orientation,
+      viewOnly: true,
+      coordinates: true,
+      animation: { enabled: false },
+      highlight: { lastMove: true, check: false },
+      lastMove: state.lastMove,
+      drawable: { autoShapes: [...state.drawable.autoShapes, ...state.drawable.shapes] },
+    });
+  });
+}
+
 async function deleteSelected(): Promise<void> {
   if (!selected || !window.confirm(t('ui.delete.confirm'))) return;
   try {
@@ -1095,11 +1196,18 @@ async function deleteSelected(): Promise<void> {
 
 function fillInfo(d: GameDetail, r?: GameSummary): void {
   showEdit(false);
+  const study = allStudies.some((p) => p.id === selected);
+  $('btnEstudo').dataset['i18n'] = study ? 'ui.study.back' : 'ui.study.send';
+  $('btnEstudo').textContent = t(study ? 'ui.study.back' : 'ui.study.send');
+  // what the game file says; files without it (Chess.com, typed games) get the name read from the moves
+  const read = openingAt(d.moves, d.moves.length);
+  const opening = [tag(d, 'ECO'), tag(d, 'Opening')].filter(Boolean).join(' · ');
+  const openingText = tag(d, 'Opening') || !read ? opening : `${read.eco} · ${read.name}`;
   const campos: [string, string | undefined][] = [
     [t('ui.info.event'), knownValue('Event', tag(d, 'Event'))],
     [t('ui.info.date'), r ? formatDate(r.date) : tag(d, 'Date')],
     [t('ui.info.result'), tag(d, 'Result')],
-    [t('ui.info.opening'), [tag(d, 'ECO'), tag(d, 'Opening')].filter(Boolean).join(' · ') || undefined],
+    [t('ui.info.opening'), openingText || undefined],
     [t('ui.info.termination'), knownValue('Termination', tag(d, 'Termination'))],
     [t('ui.info.source'), r ? originName(r.origin) : undefined],
     [t('ui.info.annotator'), tag(d, 'Annotator')],
@@ -1138,6 +1246,15 @@ function drawMoves(d: GameDetail): void {
   if (d.moves.some((l) => l.evaluation)) {
     box.append(makeElement('p', 'legenda-lances', t(orientation === 'white' ? 'ui.moves.words_white' : 'ui.moves.words_black')));
   }
+  // a variation hangs on the move it replaces; its block goes after the row is complete (after Black's move), so the grid
+  // of White | Black is not broken in the middle
+  let pendentes: MoveDetail[] = [];
+  const flushVariations = () => {
+    for (const m of pendentes) box.append(variationBlock(m));
+    pendentes = [];
+  };
+  // in a study the author's words are what there is to read: the list shows where they are
+  const study = allStudies.some((p) => p.id === selected);
   d.moves.forEach((l, i) => {
     // each row: move number | White | its words | Black | its words. If the starting position is Black's, White's cells stay empty
     if (l.side === 'white') box.append(makeElement('span', 'num', `${l.number}.`));
@@ -1148,6 +1265,7 @@ function drawMoves(d: GameDetail): void {
     const nag = l.nags.find((n) => NAG_SYMBOL[n]);
     if (nag) b.append(makeElement('span', `q q-${nag}`, NAG_SYMBOL[nag]));
     if (l.comment?.includes('★')) b.append(makeElement('span', 'estrela', '★'));
+    if (study && l.comment) b.append(makeElement('span', 'fala', '💬'));
     // marking color coming from ChessLog/Take Take Take: a stripe on the side of the move
     const marca = d.annotation?.marks?.[String(l.ply)];
     if (marca && /^#[0-9a-f]{3,8}$/i.test(marca)) b.style.boxShadow = `inset 4px 0 0 ${marca}`;
@@ -1156,7 +1274,92 @@ function drawMoves(d: GameDetail): void {
     const word = stateWord(l.evaluation);
     word.title = word.textContent ?? ''; // in a narrow panel the word may be cut: the whole of it is in the tooltip
     box.append(b, word);
+    if (l.variations?.length) pendentes.push(l);
+    if (l.side === 'black' || i === d.moves.length - 1) flushVariations();
   });
+}
+
+/** The lines the author wrote as alternatives to a move, each one clickable move by move. */
+function variationBlock(m: MoveDetail): HTMLElement {
+  const bloco = makeElement('div', 'variantes');
+  const voltar = () => goTo(m.ply - 1);
+  for (const v of m.variations ?? []) bloco.append(variationLine(v, voltar));
+  return bloco;
+}
+
+function variationLine(v: Variation, back: () => void): HTMLElement {
+  const linha = makeElement('div', 'variante');
+  v.moves.forEach((vm, i) => {
+    if (vm.side === 'white') linha.append(makeElement('span', 'vnum', `${vm.number}.`));
+    else if (i === 0) linha.append(makeElement('span', 'vnum', `${vm.number}…`));
+    const b = makeElement('button', 'vlance', showMoves(vm.san));
+    b.type = 'button';
+    const nag = vm.nags.find((n) => NAG_SYMBOL[n]);
+    if (nag) b.append(makeElement('span', `q q-${nag}`, NAG_SYMBOL[nag]));
+    if (vm.comment) b.title = vm.comment;
+    varButtons.set(vm, b);
+    b.addEventListener('click', () => openLine(v.moves, i, back));
+    linha.append(b);
+    // an alternative to this very move: in parentheses, after it
+    for (const filha of vm.variations ?? []) {
+      const aqui = () => (i > 0 ? openLine(v.moves, i - 1, back) : back());
+      const sub = variationLine(filha, aqui);
+      sub.classList.add('aninhada');
+      linha.append(sub);
+    }
+  });
+  return linha;
+}
+
+/** Shows on the board the position after a move of a variation (it never touches the game's main line). */
+function openLine(line: VariationMove[], index: number, back: () => void): void {
+  const m = line[index];
+  if (!detail || !m) return;
+  if (!board) goTo(ply); // the board is created by goTo
+  if (!board) return;
+  if (mine) {
+    void keepMine();
+    endMine();
+  }
+  varState = { line, index, back };
+  lockBoard();
+  board.set({
+    fen: m.fen,
+    orientation,
+    turnColor: m.fen.split(' ')[1] === 'b' ? 'black' : 'white',
+    check: /[+#]/.test(m.san),
+    lastMove: [m.uci.slice(0, 2) as Key, m.uci.slice(2, 4) as Key],
+    drawable: { autoShapes: [] },
+  });
+  $('barraBrancas').style.height = '50%';
+  $('valorAval').textContent = '';
+  $('legendaSetas').textContent = '';
+  const material = materialFromFen(m.fen);
+  const baseBrancas = orientation === 'white';
+  showMaterial($('jogadorBase'), material, baseBrancas ? 'white' : 'black');
+  showMaterial($('jogadorTopo'), material, baseBrancas ? 'black' : 'white');
+  for (const b of $('lances').querySelectorAll<HTMLButtonElement>('button')) b.classList.remove('atual');
+  const botao = varButtons.get(m);
+  botao?.classList.add('atual');
+  botao?.scrollIntoView({ block: 'nearest' });
+  updatePositionActions(m.fen, undefined);
+  $('perguntasLance').hidden = true;
+  const com = $('comentarioLance');
+  const rotulo = makeElement('div', 'meu');
+  rotulo.append(makeElement('b', undefined, t('ui.moves.variation_label')));
+  com.replaceChildren(...(m.comment ? [makeElement('div', undefined, m.comment)] : []), rotulo);
+  com.classList.remove('vazio', 'critico');
+  syncTopTabs();
+}
+
+/** Arrow keys inside a variation: step along the line; before its first move, back to the game. */
+function stepLine(delta: number): void {
+  if (!varState) return;
+  const { line, index, back } = varState;
+  if (delta < 0) {
+    if (index > 0) openLine(line, index - 1, back);
+    else back();
+  } else if (index < line.length - 1) openLine(line, index + 1, back);
 }
 
 function drawChart(d: GameDetail): void {
@@ -1213,8 +1416,18 @@ function drawChart(d: GameDetail): void {
   box.replaceChildren(svg);
 }
 
+/** Beside the board: the name of the opening as far as the move on the board, read from the moves themselves. */
+function showOpening(): void {
+  const found = detail && openingAt(detail.moves, ply);
+  const text = found ? `${found.eco} · ${found.name}` : '';
+  $('nomeAbertura').textContent = text;
+  $('nomeAbertura').title = text ? `${t('ui.info.opening')}: ${text}` : '';
+}
+
 function goTo(novo: number): void {
   if (!detail) return;
+  varState = undefined;
+  if (mine) void keepMine();
   ply = Math.max(0, Math.min(detail.moves.length, novo));
   const lance = ply > 0 ? detail.moves[ply - 1] : undefined;
   const fen = lance?.fen ?? detail.initialFen;
@@ -1241,6 +1454,8 @@ function goTo(novo: number): void {
     lastMove: ultimo,
   });
 
+  showOpening();
+
   const aval = lance?.evaluation;
   $('barraBrancas').style.height = `${(whiteSide(aval) * 100).toFixed(1)}%`;
   $('valorAval').textContent = evaluationText(aval);
@@ -1263,6 +1478,7 @@ function goTo(novo: number): void {
   }
 
   updatePositionActions(fen, lance);
+  endMine();
   updateArrows();
 
   const com = $('comentarioLance');
@@ -1297,6 +1513,42 @@ function goTo(novo: number): void {
  */
 let openQuestion: { ply: number; id: string } | undefined;
 
+/** What follows the move the engine saw instead of resigning, by position: asked once, as soon as the question shows, so the game PDF has it too. */
+const resignLines = new Map<string, ForcingLine | 'asking'>();
+
+function resignLineText(fen: string): string[] {
+  const line = resignLines.get(fen);
+  if (!line || line === 'asking' || line.moves.length === 0) return [];
+  let number = Number(fen.split(' ')[5]);
+  let white = fen.split(' ')[1] === 'w';
+  const moves = line.moves.map((san, i) => {
+    const text = `${white ? `${number}.` : i === 0 ? `${number}...` : ''}${showMoves(san)}`;
+    if (!white) number++;
+    white = !white;
+    return text;
+  });
+  const placement = line.fen.split(' ')[0]!;
+  const count = (piece: string): number => placement.split(piece).length - 1;
+  const pieces = (set: string, symbols: string): string => [...set].map((p, i) => symbols[i]!.repeat(count(p))).join('');
+  return [
+    t('ans.resign_line', { line: moves.join(' ') }),
+    t('ans.resign_material', { white: pieces('QRBN', '♕♖♗♘') || '–', wp: count('P'), black: pieces('qrbn', '♛♜♝♞') || '–', bp: count('p') }),
+  ];
+}
+
+function askResignLine(fen: string, uci: string): void {
+  if (resignLines.has(fen)) return;
+  resignLines.set(fen, 'asking');
+  window.api.engineLine(fen, uci).then(
+    (line) => {
+      resignLines.set(fen, line);
+      drawQuestions();
+    },
+    // no engine to ask: the answer stays as it was, and it may be asked again
+    () => resignLines.delete(fen),
+  );
+}
+
 function drawQuestions(): void {
   const box = $('perguntasLance');
   // the questions are in the first person ("what should I have played?"): only on my own moves (and on my resignation)
@@ -1318,7 +1570,14 @@ function drawQuestions(): void {
       drawQuestions();
     });
     itens.push(botao);
-    if (p.id === aberta) itens.push(makeElement('div', 'resposta-pergunta', p.answer.map((m) => say(speak(m, lanceAtual?.side ?? 'white'))).join(' ')));
+    if (p.id === 'resign' && lanceAtual?.refutationUci) askResignLine(lanceAtual.fen, lanceAtual.refutationUci);
+    if (p.id === aberta) {
+      const answer = makeElement('div', 'resposta-pergunta', p.answer.map((m) => say(speak(m, lanceAtual?.side ?? 'white'))).join(' '));
+      if (p.id === 'resign' && lanceAtual) {
+        for (const text of resignLineText(lanceAtual.fen)) answer.append(makeElement('p', undefined, text));
+      }
+      itens.push(answer);
+    }
   }
   box.replaceChildren(...itens);
   syncTopTabs();
@@ -1439,15 +1698,17 @@ function updatePositionActions(fen: string, lance: MoveDetail | undefined): void
 }
 
 function gameName(): string {
-  const r = allGames.find((p) => p.id === selected);
+  const r = findGame((p) => p.id === selected);
   return r ? `${r.white} – ${r.black}` : t('ui.analysis.game_fallback');
 }
 
 function askContinue(): void {
   if (!detail) return;
+  const emVariante = varState?.line[varState.index];
   const lance = ply > 0 ? detail.moves[ply - 1] : undefined;
-  const fen = lance?.fen ?? detail.initialFen;
-  const onde = lance ? t('ui.from.after', { move: `${lance.number}${lance.side === 'white' ? '.' : '...'}${lance.san}` }) : t('ui.from.start');
+  const fen = mine ? playLine(mine.ply, mine.moves).fen : (emVariante?.fen ?? lance?.fen ?? detail.initialFen);
+  const dele = emVariante ?? lance;
+  const onde = dele ? t('ui.from.after', { move: `${dele.number}${dele.side === 'white' ? '.' : '...'}${dele.san}` }) : t('ui.from.start');
   onPlayFromHere({ fen, initialMoves: [], description: t('ui.from.desc', { game: gameName(), where: onde }), color: turnColor(fen) });
 }
 
@@ -1506,6 +1767,146 @@ function showHint(): void {
 }
 
 /* ---------- "what would I play now?": back to before the move, play it on the board, one sentence of answer ---------- */
+
+/* ---------- "try a variation": both sides on the board, with my own explanation, saved with the game ---------- */
+
+/** The variation being played: its place in the saved list (-1 until the first move) and what it holds. */
+let mine: { index: number; ply: number; moves: string[]; at: number; text: string; game: string } | undefined;
+let mineTimer: number | undefined;
+
+/** The positions of a variation and its moves written the usual way, as far as they are legal. */
+function playLine(ply: number, moves: string[]): { fen: string; written: string[] } {
+  const start = ply > 0 ? detail!.moves[ply - 1]!.fen : detail!.initialFen;
+  const chess = new Chess(start);
+  const written: string[] = [];
+  for (const uci of moves) {
+    const number = Number(chess.fen().split(' ')[5]);
+    const white = chess.turn() === 'w';
+    try {
+      const m = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      written.push(`${white ? `${number}.` : written.length === 0 ? `${number}...` : ''}${showMoves(m.san)}`);
+    } catch {
+      break;
+    }
+  }
+  return { fen: chess.fen(), written };
+}
+
+function drawMine(): void {
+  if (!mine || !board) return;
+  const { written } = playLine(mine.ply, mine.moves);
+  const shown = mine.moves.slice(0, mine.at); // the arrows walk the line without erasing it
+  const { fen } = playLine(mine.ply, shown);
+  // each move is a button: the one on the board is marked, and a click goes to it
+  $('varLances').replaceChildren(
+    ...written.map((move, i) => {
+      const button = makeElement('button', i === mine!.at - 1 ? 'lance-var atual' : 'lance-var', move);
+      button.type = 'button';
+      button.addEventListener('click', () => stepMine(i + 1 - mine!.at));
+      return button;
+    }),
+  );
+  $<HTMLButtonElement>('varDesfazer').disabled = mine.moves.length === 0;
+  showToPlay(fen, shown.at(-1), (from, to) => {
+    if (!mine) return;
+    const played = movedUci(from, to, []);
+    // the same move as before only walks forward; a different one rewrites the line from here
+    if (mine.moves[mine.at] !== played) mine.moves.splice(mine.at, mine.moves.length, played);
+    mine.at++;
+    drawMine();
+    void keepMine();
+  });
+}
+
+/** Saves the current variation: replaces its own entry, adds it at the first move, removes it when left empty. */
+async function keepMine(): Promise<void> {
+  window.clearTimeout(mineTimer);
+  if (!mine || !detail || mine.game !== selected) return;
+  const list = [...(detail.annotation?.variations ?? [])];
+  const entry = { ply: mine.ply, moves: [...mine.moves], text: mine.text };
+  if (mine.moves.length === 0 && !mine.text.trim()) {
+    if (mine.index < 0) return;
+    list.splice(mine.index, 1);
+    mine.index = -1;
+  } else if (mine.index < 0) {
+    mine.index = list.push(entry) - 1;
+  } else {
+    list[mine.index] = entry;
+  }
+  // kept in memory at once, so the next move builds on this list and not on the one still being written
+  detail.annotation = { ...(detail.annotation ?? { tags: [], notes: '' }), variations: list };
+  await saveAnnotation({ variations: list });
+}
+
+function stepMine(by: number): void {
+  if (!mine) return;
+  mine.at = Math.max(0, Math.min(mine.moves.length, mine.at + by));
+  drawMine();
+}
+
+function startMine(index = -1): void {
+  if (!detail || !selected) return;
+  const saved = detail.annotation?.variations?.[index];
+  if (saved && saved.ply !== ply) goTo(saved.ply);
+  else goTo(ply);
+  mine = saved
+    ? { index, ply: saved.ply, moves: [...saved.moves], at: saved.moves.length, text: saved.text, game: selected }
+    : { index: -1, ply, moves: [], at: 0, text: '', game: selected };
+  $<HTMLTextAreaElement>('varTexto').value = mine.text;
+  $('painelVariante').hidden = false;
+  $('minhasVariantes').hidden = true;
+  $<HTMLButtonElement>('btnVariante').hidden = true;
+  drawMine();
+}
+
+/** Leaves the mode (what was played stays saved) and lists the variations that start at the position on the board. */
+function endMine(): void {
+  if (mineTimer !== undefined && mine) void keepMine();
+  mine = undefined;
+  $('painelVariante').hidden = true;
+  $<HTMLButtonElement>('btnVariante').hidden = false;
+  const box = $('minhasVariantes');
+  const here = (detail?.annotation?.variations ?? []).map((v, index) => ({ v, index })).filter(({ v }) => v.ply === ply);
+  box.replaceChildren(
+    ...here.map(({ v, index }) => {
+      const button = makeElement('button', 'variante-guardada');
+      button.type = 'button';
+      button.append(makeElement('span', 'lances-guardados', playLine(v.ply, v.moves).written.join(' ')), v.text ? ` — ${v.text}` : '');
+      button.addEventListener('click', () => startMine(index));
+      return button;
+    }),
+  );
+  box.hidden = here.length === 0;
+}
+
+function bindMine(): void {
+  $('btnVariante').addEventListener('click', () => startMine());
+  $('varPronto').addEventListener('click', () => {
+    void keepMine();
+    goTo(ply);
+  });
+  $('varDesfazer').addEventListener('click', () => {
+    if (!mine || mine.moves.length === 0) return;
+    mine.moves.pop();
+    mine.at = Math.min(mine.at, mine.moves.length);
+    drawMine();
+    void keepMine();
+  });
+  $('varApagar').addEventListener('click', () => {
+    if (!mine || !window.confirm(t('ui.var.delete_ask'))) return;
+    mine.moves = [];
+    mine.at = 0;
+    mine.text = '';
+    void keepMine();
+    goTo(ply);
+  });
+  $<HTMLTextAreaElement>('varTexto').addEventListener('input', () => {
+    if (!mine) return;
+    mine.text = $<HTMLTextAreaElement>('varTexto').value;
+    window.clearTimeout(mineTimer);
+    mineTimer = window.setTimeout(() => void keepMine(), 600);
+  });
+}
 
 function lockBoard(): void {
   board?.set({ movable: { free: false, color: undefined, dests: new Map() }, draggable: { enabled: false }, selectable: { enabled: false } });
@@ -1780,7 +2181,7 @@ function toggleZen(): void {
 function flip(): void {
   orientation = orientation === 'white' ? 'black' : 'white';
   if (!detail) return;
-  const resumo = allGames.find((p) => p.id === selected);
+  const resumo = findGame((p) => p.id === selected);
   fillPlayers(detail, resumo);
   drawMoves(detail); // the words follow the side at the bottom of the board
   goTo(ply);
@@ -1866,6 +2267,7 @@ export function initGames(): void {
   const txt = $<HTMLTextAreaElement>('txtPgn');
   $('btnColar').addEventListener('click', () => {
     txt.value = '';
+    $<HTMLInputElement>('colarEstudo').checked = studyMode;
     dlg.showModal();
     txt.focus();
   });
@@ -1879,19 +2281,21 @@ export function initGames(): void {
       return;
     }
     // a single pasted game opens at its last position: that is the position you want to see (and answer)
-    if (text.trim()) void window.api.importText(text).then(async (r) => {
+    const asStudy = $<HTMLInputElement>('colarEstudo').checked;
+    if (text.trim()) void window.api.importText(text, asStudy).then(async (r) => {
       await afterImport(r);
-      if (r && r.read === 1 && r.openId) await open(r.openId, Number.MAX_SAFE_INTEGER);
+      // a study pasted from the Games screen is not listed there: it stays in the Studies, to be opened from there
+      if (r && r.read === 1 && r.openId && (!asStudy || studyMode)) await open(r.openId, asStudy ? 0 : Number.MAX_SAFE_INTEGER);
     });
   });
 
   $('busca').addEventListener('input', drawList);
   $('filtroOrigem').addEventListener('change', drawList);
 
-  $('btnInicio').addEventListener('click', () => goTo(0));
-  $('btnAnterior').addEventListener('click', () => goTo(ply - 1));
-  $('btnProximo').addEventListener('click', () => goTo(ply + 1));
-  $('btnFim').addEventListener('click', () => goTo(Number.MAX_SAFE_INTEGER));
+  $('btnInicio').addEventListener('click', () => (mine ? stepMine(-mine.moves.length) : goTo(0)));
+  $('btnAnterior').addEventListener('click', () => (mine ? stepMine(-1) : goTo(ply - 1)));
+  $('btnProximo').addEventListener('click', () => (mine ? stepMine(1) : goTo(ply + 1)));
+  $('btnFim').addEventListener('click', () => (mine ? stepMine(mine.moves.length) : goTo(Number.MAX_SAFE_INTEGER)));
   $('btnVirar').addEventListener('click', flip);
   $('btnZen').addEventListener('click', toggleZen);
   $('btnCego').addEventListener('click', () => void setBlind(!blind));
@@ -1912,6 +2316,8 @@ export function initGames(): void {
   $('btnSalvarEdicao').addEventListener('click', () => void saveEdit());
   $('btnExcluirPartida').addEventListener('click', () => void deleteSelected());
   $('btnExportarPartida').addEventListener('click', () => void exportSelected());
+  $('btnEstudo').addEventListener('click', () => void moveSelected());
+  $('btnPdfPartida').addEventListener('click', gamePdf);
   $('btnAprofundarCriticos').addEventListener('click', () => void deepenNow());
   window.api.analysis.onDeepProgress(({ done, total }) => {
     notice(t('ui.deep.progress', { done, total }));
@@ -1935,6 +2341,7 @@ export function initGames(): void {
     updateArrows();
   });
   $('btnContinuar').addEventListener('click', askContinue);
+  bindMine();
   $('btnJogarMelhor').addEventListener('click', askPlayBest);
   $('abaLances').addEventListener('click', () => {
     chosenTab = 'lances';
@@ -1947,10 +2354,6 @@ export function initGames(): void {
   $('abaCriticos').addEventListener('click', () => {
     chosenTab = 'criticos';
     showTab('criticos');
-  });
-  $('abaAdversario').addEventListener('click', () => {
-    chosenTab = 'adversario';
-    showTab('adversario');
   });
   $('abaNotas').addEventListener('click', () => {
     chosenTab = 'notas';
@@ -2009,8 +2412,12 @@ export function initGames(): void {
     if ($('viewPartidas').hidden || !detail) return;
     const alvo = e.target as HTMLElement;
     if (alvo.closest('input, textarea, select') || $<HTMLDialogElement>('dlgColar').open) return;
-    if (e.key === 'ArrowLeft') goTo(ply - 1);
-    else if (e.key === 'ArrowRight') goTo(ply + 1);
+    if (mine) {
+      if (e.key === 'ArrowLeft') stepMine(-1);
+      else if (e.key === 'ArrowRight') stepMine(1);
+      else return;
+    } else if (e.key === 'ArrowLeft') varState ? stepLine(-1) : goTo(ply - 1);
+    else if (e.key === 'ArrowRight') varState ? stepLine(1) : goTo(ply + 1);
     else if (e.key === 'Home') goTo(0);
     else if (e.key === 'End') goTo(Number.MAX_SAFE_INTEGER);
     else if (e.key === 'f' || e.key === 'F') flip();

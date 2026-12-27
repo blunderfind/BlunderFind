@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess } from './chess';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -173,6 +173,52 @@ export async function continueLine(cfg: EngineConfig, fen: string, move: string,
       return san ? [{ uci: x.uci, san, cp: x.cp, mate: x.mate }] : [];
     });
     return { reply, fen: after, alternatives };
+  } finally {
+    await engine.finish().catch(() => undefined);
+  }
+}
+
+/** The moves that follow a position by force, and where they leave the board. */
+export interface ForcingLine {
+  moves: string[];
+  fen: string;
+}
+
+const MAX_LINE = 8;
+
+/**
+ * The part of the engine's line worth showing: the first move and everything until the captures and checks stop (at least
+ * the reply too). After that the line is one possibility among many, and would only confuse.
+ */
+export function forcingPart(fen: string, pv: string[]): ForcingLine {
+  const chess = new Chess(fen);
+  const moves: string[] = [];
+  for (const uci of pv.slice(0, MAX_LINE)) {
+    let move;
+    try {
+      move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+    } catch {
+      break;
+    }
+    const forcing = Boolean(move.captured) || move.san.includes('+') || move.san.includes('#');
+    if (moves.length >= 2 && !forcing) {
+      chess.undo();
+      break;
+    }
+    moves.push(move.san);
+  }
+  return { moves, fen: chess.fen() };
+}
+
+/** A move and what the engine expects after it, as far as it is forced. */
+export async function engineLine(cfg: EngineConfig, fen: string, move: string, op: AnalysisOptions): Promise<ForcingLine> {
+  const chess = new Chess(fen);
+  chess.move({ from: move.slice(0, 2), to: move.slice(2, 4), promotion: move[4] }); // throws if it is not legal there
+  if (chess.isGameOver()) return forcingPart(fen, [move]);
+  const { engine } = await openConfigured(cfg, op.options);
+  try {
+    const r = await engine.analyze({ fen: chess.fen() }, op.limit);
+    return forcingPart(fen, [move, ...(r.lines[0]?.pv ?? [])]);
   } finally {
     await engine.finish().catch(() => undefined);
   }

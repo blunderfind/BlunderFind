@@ -100,6 +100,28 @@ describe('mudar de computador: levar tudo num arquivo só', () => {
     expect(novo.config.get().analysisEngineId).toBe('motor-do-linux'); // o engine escolhido aqui continua
   });
 
+  it('num programa que já tem partidas, os ajustes e o idioma de quem recebe ficam', async () => {
+    const o = origem();
+    const p = createBundle(o.biblioteca, o.annotations, o.analyses, { ...o.config.get(), language: 'pt' }, { tema: 'escuro' });
+    const novo = computador();
+    novo.biblioteca.importText(PGN_A);
+    novo.config.save({ myNames: ['Outro'], depth: 12, language: 'en' });
+    const r = await applyBundle(readBundle(serialize(p)), novo.biblioteca, novo.annotations, novo.analyses, novo.config);
+    expect(novo.config.get()).toMatchObject({ depth: 12, language: 'en', myNames: ['Outro', 'Manoale62'] });
+    expect(r.screenPrefs).toEqual({});
+  });
+
+  it('noutro perfil, só os nomes vão, e para o perfil: os ajustes não mudam', async () => {
+    const o = origem();
+    const bytes = serialize(createBundle(o.biblioteca, o.annotations, o.analyses, o.config.get(), { tema: 'escuro' }));
+    const novo = computador();
+    novo.config.save({ myNames: ['Principal'], depth: 12 });
+    let doPerfil: string[] = [];
+    await applyBundle(readBundle(bytes), novo.biblioteca, novo.annotations, novo.analyses, novo.config, undefined, undefined, { profileNames: (n) => (doPerfil = n) });
+    expect(doPerfil).toEqual(['Manoale62']);
+    expect(novo.config.get()).toMatchObject({ depth: 12, myNames: ['Principal'] });
+  });
+
   it('anotação e análise de partida que não está no pacote são ignoradas', async () => {
     const o = origem();
     const p = createBundle(o.biblioteca, o.annotations, o.analyses, o.config.get(), {});

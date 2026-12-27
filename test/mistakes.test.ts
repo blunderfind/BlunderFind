@@ -16,18 +16,26 @@ describe('classificarErro: o que o jogador não viu', () => {
   it('peça sem defesa: a resposta captura e não dá para recapturar', () => {
     const t = classifyMistake({ fenBefore: APOS_2NF3, played: 'd8h4', answer: 'f3h4', number: 2 });
     expect(t).toMatchObject({ key: 'loose_piece', tag: 'Peças soltas' });
-    expect(emIngles(t)).toBe('the queen on h4 was left undefended and was captured');
-    expect(emPortugues(t)).toBe('a dama em h4 ficou sem defesa e foi capturada');
+    expect(emIngles(t)).toBe('the queen on h4 was left undefended and could be captured');
+    expect(emPortugues(t)).toBe('a dama em h4 ficou sem defesa e podia ser capturada');
   });
 
   it('em português a frase concorda com o gênero da peça (a torre, o bispo)', () => {
-    // the white rook on a1 is left undefended after any move and is captured by the black queen
-    const torre = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/R3K3 w - - 0 1', played: 'e1d1', answer: 'a2a1', number: 20 });
-    expect(emPortugues(torre)).toBe('a torre em a1 ficou sem defesa e foi capturada');
-    expect(emIngles(torre)).toBe('the rook on a1 was left undefended and was captured');
-    const bispo = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/B3K3 w - - 0 1', played: 'e1d1', answer: 'a2a1', number: 20 });
-    expect(emPortugues(bispo)).toBe('o bispo em a1 ficou sem defesa e foi capturado');
-    expect(emIngles(bispo)).toBe('the bishop on a1 was left undefended and was captured');
+    // the white piece moves to the second rank, where the black queen takes it
+    const torre = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/4K2R w - - 0 1', played: 'h1h2', answer: 'a2h2', number: 20 });
+    expect(emPortugues(torre)).toBe('a torre em h2 ficou sem defesa e podia ser capturada');
+    expect(emIngles(torre)).toBe('the rook on h2 was left undefended and could be captured');
+    const bispo = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/4K1B1 w - - 0 1', played: 'g1h2', answer: 'a2h2', number: 20 });
+    expect(emPortugues(bispo)).toBe('o bispo em h2 ficou sem defesa e podia ser capturado');
+    expect(emIngles(bispo)).toBe('the bishop on h2 was left undefended and could be captured');
+  });
+
+  it('a peça que já estava atacada antes do lance é dita como ameaça ignorada', () => {
+    const torre = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/R3K3 w - - 0 1', played: 'e1f1', answer: 'a2a1', number: 20 });
+    expect(emPortugues(torre)).toBe('a torre em a1 já estava atacada antes do lance, e continuou podendo ser capturada');
+    expect(emIngles(torre)).toBe('the rook on a1 was already under attack before the move, and could still be captured');
+    const bispo = classifyMistake({ fenBefore: '4k3/8/8/8/8/8/q7/B3K3 w - - 0 1', played: 'e1f1', answer: 'a2a1', number: 20 });
+    expect(emPortugues(bispo)).toBe('o bispo em a1 já estava atacado antes do lance, e continuou podendo ser capturado');
   });
 
   it('captura que dá para recapturar é tática permitida (troca ruim), não peça solta', () => {
@@ -68,5 +76,23 @@ describe('classificarErro: o que o jogador não viu', () => {
   it('entrada inválida não quebra', () => {
     expect(classifyMistake({ fenBefore: APOS_2NF3, played: 'e2e4', number: 2 })).toBeUndefined(); // illegal move in this position
     expect(classifyMistake({ fenBefore: APOS_2NF3, played: 'a7a6', answer: 'zz99', number: 2 })?.key).toBe('positional');
+  });
+});
+
+describe('ignored threat', () => {
+  const reason = (fenBefore: string, played: string, answer: string) => classifyMistake({ fenBefore, played, answer, number: 20 })?.reason.id;
+
+  it('says so when the piece was already attacked before the move', () => {
+    // the queen on a2 attacks the undefended rook on a1; the king moves away and leaves it there
+    expect(reason('4k3/8/8/8/8/8/q7/R3K3 w - - 0 1', 'e1f1', 'a2a1')).toBe('error.ignored_threat');
+  });
+
+  it('does not say so when the move itself put the piece there', () => {
+    expect(reason('4k3/8/8/8/8/8/q7/4K2R w - - 0 1', 'h1h2', 'a2h2')).toBe('error.loose_piece');
+  });
+
+  it('does not say so when the move took something worth as much', () => {
+    // the rook on a1 stays attacked, but the other rook took a queen
+    expect(reason('7q/4k3/8/8/8/8/q7/R5KR w - - 0 1', 'h1h8', 'a2a1')).not.toBe('error.ignored_threat');
   });
 });

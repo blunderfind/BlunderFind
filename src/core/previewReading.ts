@@ -7,7 +7,7 @@ export function readPreview(texto: string, conhece: (cab: Record<string, string>
 }
 
 export function partRecord(parte: string, conhece: (cab: Record<string, string>) => boolean = () => false): PreviewRecord {
-  const { header: cab } = splitHeaders(parte);
+  const { header: cab, moves: lances } = splitHeaders(parte);
   const controle = (cab['TimeControl'] ?? '').trim();
   return {
     timeControl: controle && controle !== '?' ? controle : NO_PACE,
@@ -15,5 +15,6 @@ export function partRecord(parte: string, conhece: (cab: Record<string, string>)
     month: monthOfDate(cab['UTCDate'] ?? cab['Date'] ?? ''),
     exists: conhece(cab),
     clock: parte.includes('[%clk'),
+    study: Boolean(cab['FEN']) || /\(/.test(lances.replace(/\{[^}]*\}/g, '')),
   };
 }

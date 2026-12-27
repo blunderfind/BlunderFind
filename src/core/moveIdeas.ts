@@ -1,4 +1,4 @@
-import { Chess, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type PieceSymbol, type Square } from './chess';
 import { loses } from './threat';
 import { motifOf, type MotifFound } from './motif';
 

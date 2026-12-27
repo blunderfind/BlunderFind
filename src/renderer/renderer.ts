@@ -4,7 +4,7 @@ import { $ } from './ui';
 import type { TextKey } from '../core/i18n';
 import { onLanguageChange, setLanguage, t, translateText } from './language';
 import { initEngines } from './engines';
-import { openGame, setBlind, tryAnother, onShowGames, deepenFinding, setOnPlayFromHere, setConfig, initGames, reloadAll } from './games';
+import { openGame, setBlind, tryAnother, onShowGames, setStudyMode, deepenFinding, setOnPlayFromHere, setConfig, initGames, reloadAll } from './games';
 import { refreshSettings, initSettings } from './settings';
 import { refreshPlay, initPlay, preparePosition } from './play';
 import { refreshCharts, forgetReturn, initCharts, prepareReturn, hasReturn } from './charts';
@@ -163,23 +163,28 @@ function initWheelZoom(): void {
   );
 }
 
-const PAGES = ['partidas', 'jogar', 'graficos', 'motores', 'ajustes'] as const;
+const PAGES = ['partidas', 'estudos', 'jogar', 'graficos', 'motores', 'ajustes'] as const;
 type Pagina = (typeof PAGES)[number];
 
 function show(destino: Pagina): void {
-  if (destino !== 'partidas') forgetReturn();
+  // the Studies item shares the Games screen: the same list, board and moves, with the author's annotated games
+  const naTelaDePartidas = destino === 'partidas' || destino === 'estudos';
+  if (!naTelaDePartidas) forgetReturn();
   for (const b of document.querySelectorAll<HTMLButtonElement>('#barra button[data-view]')) {
     b.classList.toggle('ativo', b.dataset['view'] === destino);
   }
-  $('viewPartidas').hidden = destino !== 'partidas';
+  $('viewPartidas').hidden = !naTelaDePartidas;
   $('viewJogar').hidden = destino !== 'jogar';
   $('viewGraficos').hidden = destino !== 'graficos';
   $('viewMotores').hidden = destino !== 'motores';
   $('viewAjustes').hidden = destino !== 'ajustes';
   if (destino === 'graficos') void refreshCharts();
-  $('btnVoltarLista').hidden = destino !== 'partidas' || !hasReturn();
+  $('btnVoltarLista').hidden = !naTelaDePartidas || !hasReturn();
   $('btnVoltarJogo').hidden = $('btnVoltarLista').hidden;
-  if (destino === 'partidas') onShowGames();
+  if (naTelaDePartidas) {
+    setStudyMode(destino === 'estudos');
+    onShowGames();
+  }
   if (destino === 'ajustes') void refreshSettings();
   if (destino === 'jogar') void refreshPlay();
 }

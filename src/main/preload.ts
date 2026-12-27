@@ -5,14 +5,17 @@ const api: BlunderFindApi = {
   list: () => ipcRenderer.invoke('listar'),
   detail: (id) => ipcRenderer.invoke('detalhe', id),
   continueLine: (fen, uci) => ipcRenderer.invoke('sequencia:continuar', fen, uci),
+  engineLine: (fen, uci) => ipcRenderer.invoke('sequencia:linha', fen, uci),
   importarArquivos: () => ipcRenderer.invoke('importar-arquivos'),
   importarPasta: () => ipcRenderer.invoke('importar-pasta'),
-  importText: (texto) => ipcRenderer.invoke('importar-texto', texto),
+  importText: (texto, asStudy) => ipcRenderer.invoke('importar-texto', texto, asStudy),
+  setStudy: (id, on) => ipcRenderer.invoke('partida:estudo', id, on),
   deleteGame: (id) => ipcRenderer.invoke('partida:excluir', id),
   exportGame: (id) => ipcRenderer.invoke('partida:exportar', id),
+  exportAllPgn: () => ipcRenderer.invoke('partidas:exportar-pgn'),
   editGame: (id, edits) => ipcRenderer.invoke('partida:editar', id, edits),
   prepareImport: (origem) => ipcRenderer.invoke('importar:preparar', origem),
-  confirmarImportacao: (filtro) => ipcRenderer.invoke('importar:confirmar', filtro),
+  confirmarImportacao: (filtro, asStudy) => ipcRenderer.invoke('importar:confirmar', filtro, asStudy),
   cancelarImportacao: () => ipcRenderer.invoke('importar:cancelar'),
   examples: {
     carregar: () => ipcRenderer.invoke('exemplos:carregar'),
@@ -37,6 +40,7 @@ const api: BlunderFindApi = {
   },
   profile: {
     games: () => ipcRenderer.invoke('perfil:partidas'),
+    compare: (id) => ipcRenderer.invoke('perfil:comparar', id),
     onProgress: (listener) => void ipcRenderer.on('perfil:progresso', (_e, p) => listener(p)),
   },
   seeable: {

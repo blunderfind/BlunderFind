@@ -7,7 +7,8 @@ import { $, makeElement } from './ui';
  * reloads the screen, so everything (list, charts, notes) is read again from the new profile.
  */
 
-const displayName = (id: string, name: string): string => (id === 'main' ? t('ui.profiles.main') : name);
+// the main profile is shown in the language of the screen until its owner gives it a name ('Main' is the stored default)
+const displayName = (id: string, name: string): string => (id === 'main' && name === 'Main' ? t('ui.profiles.main') : name);
 
 function showMessage(texto: string, erro = true): void {
   const el = $('msgPerfis');
@@ -43,14 +44,14 @@ function fillList(v: ProfilesView): void {
     ...v.profiles.map((p) => {
       const li = makeElement('li', p.id === v.current ? 'atual' : undefined);
       li.append(makeElement('span', 'nome-perfil', displayName(p.id, p.name)), makeElement('span', 'contagem', t('ui.profiles.games', { count: p.games })));
-      if (p.id !== 'main') {
+      {
         const renomear = makeElement('button', undefined, t('ui.profiles.rename'));
         renomear.type = 'button';
         renomear.addEventListener('click', () => {
           const campo = makeElement('input');
           campo.type = 'text';
           campo.maxLength = 40;
-          campo.value = p.name;
+          campo.value = displayName(p.id, p.name);
           campo.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter') void run(() => window.api.profiles.rename(p.id, campo.value), false);
             if (ev.key === 'Escape') fillList(v);
@@ -69,7 +70,8 @@ function fillList(v: ProfilesView): void {
           }
           void run(() => window.api.profiles.remove(p.id), p.id === v.current);
         });
-        li.append(renomear, apagar);
+        li.append(renomear);
+        if (p.id !== 'main') li.append(apagar);
       }
       return li;
     }),

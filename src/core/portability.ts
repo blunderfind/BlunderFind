@@ -138,6 +138,13 @@ export function readBundle(bytes: Uint8Array): Bundle {
   };
 }
 
+export interface RestoreOptions {
+  /** false for the example games: nothing of the settings or names is touched */
+  settings?: boolean;
+  /** restoring into a profile other than the main one: its names are added there and the settings stay */
+  profileNames?: (names: string[]) => void;
+}
+
 /**
  * Merges the package into what already exists here, without deleting or overwriting what the user already has. Games
  * come in batches.
@@ -150,8 +157,10 @@ export async function applyBundle(
   config: ConfigFile,
   complementos?: ExtrasStore,
   aoProgresso?: (feitas: number, total: number) => void,
-  opcoes: { settings?: boolean } = {},
+  opcoes: RestoreOptions = {},
 ): Promise<RestoreResult> {
+  // settings only take the package's on a program that has no game of its own yet (the change of computer)
+  const fresh = biblioteca.list().every((g) => g.example);
   // the games are re-read from the PGN: the ids come from the same computation as always and nothing comes ready-made
   // from outside
   const importacao = await biblioteca.importTextAsync(p.pgns.join('\n\n'), {}, aoProgresso);
@@ -174,14 +183,20 @@ export async function applyBundle(
   for (const [id, c] of Object.entries(p.extras)) if (biblioteca.get(id)) doPacoteComplementos.set(id, c);
   const complementosNovos = complementos ? complementos.merge(doPacoteComplementos) : 0;
 
-  // settings: player names add up; the rest comes from the package; the engine choice does not travel. The example
-  // games come without settings: loading them never touches yours.
+  // settings: player names add up. The rest comes from the package only when this program is new; the language and the
+  // engine choice never travel. In another profile only the names of that profile change. The example games come without
+  // settings: loading them never touches yours.
+  const takesSettings = opcoes.settings !== false && !opcoes.profileNames && fresh;
+  const names = Array.isArray(p.config.myNames) ? p.config.myNames : [];
   if (opcoes.settings !== false) {
+    if (opcoes.profileNames) opcoes.profileNames(names);
+    else if (!fresh) config.save({ myNames: [...config.get().myNames, ...names] });
+  }
+  if (takesSettings) {
     const current = config.get();
     const { analysisEngineId: _m, game: jogo, ...resto } = p.config;
     const { engineId: _mj, ...jogoSemMotor } = jogo ?? {};
-    const nomesDoPacote = Array.isArray(resto.myNames) ? resto.myNames : [];
-    config.save({ ...resto, game: jogoSemMotor, myNames: [...current.myNames, ...nomesDoPacote] });
+    config.save({ ...resto, language: current.language, game: jogoSemMotor, myNames: [...current.myNames, ...names] });
   }
 
   return {
@@ -192,6 +207,6 @@ export async function applyBundle(
     analyses: analisesNovas,
     extras: complementosNovos,
     newTags: etiquetasNovas,
-    screenPrefs: p.screenPrefs,
+    screenPrefs: takesSettings ? p.screenPrefs : {},
   };
 }

@@ -13,6 +13,11 @@ export interface PreviewRecord {
   exists: boolean;
   /** the PGN carries each move's clock */
   clock: boolean;
+  /**
+   * a study, not a played game: it starts from a position (FEN) or carries variations. Such a game is short on purpose
+   * (an author's example), so the minimum of moves does not apply to it.
+   */
+  study?: boolean;
 }
 
 export interface PreviewFilter {
@@ -48,7 +53,7 @@ export function timeControlBase(controle: string): number | undefined {
 export function reasonOut(r: PreviewRecord, f: PreviewFilter): 'existe' | 'curta' | 'filtro' | null {
   if (r.exists) return 'existe';
   const minMeios = Math.max(0, (f.minMoves ?? 0) * 2 - 1);
-  if (r.plyCount < minMeios) return 'curta';
+  if (r.plyCount < minMeios && !r.study) return 'curta';
   if (f.timeControls && !f.timeControls.includes(r.timeControl)) return 'filtro';
   if (f.from && (r.month === '' || r.month < f.from)) return 'filtro';
   if (f.until && (r.month === '' || r.month > f.until)) return 'filtro';

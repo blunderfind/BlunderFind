@@ -47,7 +47,7 @@ describe('cache do perfil em disco', () => {
     const r = summarizeGame(d, { white: 'Ana', black: 'Manoale62' }, ['Manoale62'])!;
     const reg = gameFromSummary('x', d, r, 'lichess', false)!;
     expect(Object.keys(reg).sort()).toEqual(CAMPOS);
-    expect(PROFILE_VERSION).toBe(16);
+    expect(PROFILE_VERSION).toBe(23);
   });
 });
 
@@ -80,4 +80,4 @@ function pastor(): ReturnType<typeof applyAnalysis> {
  * The fields of a record today. If this test fails, the record changed: check, raise VERSAO_PERFIL and update the
  * list.
  */
-const CAMPOS: string[] = ["accuracy","avgLoss","blunders","chances","color","date","decisive","fromFen","id","lossByOneMove","missedMates","moves","myElo","opening","opp","opponent","opponentElo","origin","pace","peak","peakMoveNumber","peakPly","phases","resignation","result","source","takenList","timeControl","unconvertedAdvantage","utcTime","wastedList"];
+const CAMPOS: string[] = ["accuracy","avgLoss","blunders","chances","color","date","decisive","extras","forked","fromFen","habits","id","knightLeft","lossByOneMove","mateList","missedMates","moves","myElo","opening","opponent","opponentElo","origin","pace","peak","peakMoveNumber","peakPly","phases","resignation","result","source","takenList","timeControl","unconvertedAdvantage","utcTime","wastedList"];

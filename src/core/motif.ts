@@ -1,4 +1,4 @@
-import { Chess, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type PieceSymbol, type Square } from './chess';
 
 /**
  * The name of a tactical move, when it has one of the four classic ones. Only rules of chess and piece values, and it

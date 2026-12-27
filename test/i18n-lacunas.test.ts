@@ -25,8 +25,8 @@ describe('every language keeps the same {gaps} as English', () => {
 describe('Spanish: sentences with gender and plural', () => {
   const t = createTranslator('es');
   it('agrees the piece', () => {
-    expect(t('error.loose_piece', { piece: 'r', square: 'e4' })).toBe('la torre en e4 quedó sin defensa y fue capturada');
-    expect(t('error.loose_piece', { piece: 'b', square: 'c4' })).toBe('el alfil en c4 quedó sin defensa y fue capturado');
+    expect(t('error.loose_piece', { piece: 'r', square: 'e4' })).toBe('la torre en e4 quedó sin defensa y podía ser capturada');
+    expect(t('error.loose_piece', { piece: 'b', square: 'c4' })).toBe('el alfil en c4 quedó sin defensa y podía ser capturado');
     expect(t('ans.pieces', { p1: 'n', s1: 'f3', p2: 'q', s2: 'd1' })).toBe('el caballo en f3 y la dama en d1');
   });
   it('talks to you or about the opponent', () => {

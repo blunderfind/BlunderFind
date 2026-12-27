@@ -18,12 +18,14 @@ import { applyBundle, createBundle, readBundle, InvalidBundle, serialize, type E
 import { clearScreenPrefs } from '../core/screenPrefs';
 import { createTranslator, translatableError, resolveLanguage, type Translator } from '../core/i18n';
 import { writeProfileCache, readProfileCache } from '../core/profileCache';
+import { profileRecord } from '../core/profileRecord';
+import { shareRecords, WORTH_SHARING } from './profilePool';
 import { gameFromSummary, type ProfileGame } from '../core/profile';
 import { summarizeGame } from '../core/report';
 import { closestMaia, type SeeableError } from '../core/seeable';
 import { searchSeeable, type SeeableGame } from '../core/seeableSearch';
 import { GameSession } from '../core/session';
-import { AnalysisStore, analyzeGame, applyAnalysis, deepenCritical, continueLine } from '../core/analysis';
+import { AnalysisStore, analyzeGame, applyAnalysis, deepenCritical, continueLine, engineLine } from '../core/analysis';
 import { ConfigFile, analysisLimit, type Config, type ConfigEntry } from '../core/config';
 import { AnalysisQueue } from '../core/queue';
 import { parallelAnalyses, threadsPerAnalysis } from '../core/parallel';
@@ -205,44 +207,94 @@ function registerIpc(): void {
   const arquivoCachePerfil = (): string | undefined => (smoke ? process.env['BLUNDERFIND_SMOKE_PROFILE_CACHE'] : join(registry.dir(), 'perfil-cache.json'));
   const cachePerfil = new Map<string, ProfileGame | null>();
   let cacheCarregado = false;
-  const computeProfile = async (): Promise<ProfileGame[]> => {
+  /** Where the games of one profile are read from: the current one, or another one for the side-by-side column. */
+  interface ProfileSource {
+    library: Library;
+    store: AnalysisStore;
+    extras: ExtrasStore;
+    nomes: string[];
+    arquivo: string | undefined;
+    cache: Map<string, ProfileGame | null>;
+    onProgress?: (done: number, total: number) => void;
+  }
+  const computeProfile = (): Promise<ProfileGame[]> => {
     if (!cacheCarregado) {
       for (const [chave, registro] of readProfileCache(arquivoCachePerfil())) cachePerfil.set(chave, registro);
       cacheCarregado = true;
     }
-    const nomes = currentNames();
+    return computeProfileFrom({
+      library,
+      store,
+      extras: extrasStore,
+      nomes: currentNames(),
+      arquivo: arquivoCachePerfil(),
+      cache: cachePerfil,
+      onProgress: (done, total) => savedWindow?.webContents.send('perfil:progresso', { done, total }),
+    });
+  };
+  const computeOtherProfile = (id: string): Promise<ProfileGame[]> => {
+    if (id === registry.state().current) return computeProfile();
+    if (!registry.state().profiles.some((p) => p.id === id)) return Promise.resolve([]);
+    const d = registry.dir(id);
+    const arquivo = smoke ? undefined : join(d, 'perfil-cache.json');
+    return computeProfileFrom({
+      library: new Library(join(d, 'biblioteca.json')),
+      store: new AnalysisStore(join(d, 'analises')),
+      extras: new ExtrasStore(join(d, 'complementos.json')),
+      nomes: id === MAIN_PROFILE ? config.get().myNames : registry.names(id),
+      arquivo,
+      cache: new Map(readProfileCache(arquivo)),
+    });
+  };
+  const computeProfileFrom = async (fonte: ProfileSource): Promise<ProfileGame[]> => {
+    const { library, store, extras: extrasStore, nomes, cache: cachePerfil } = fonte;
+    const arquivoCachePerfil = (): string | undefined => fonte.arquivo;
     const lista: ProfileGame[] = [];
     const usadas = new Map<string, ProfileGame | null>();
     let i = 0;
     let novas = 0;
-    const total = library.list().filter((p) => !p.example).length;
+    const games = library.list().filter((p) => !p.example && !p.study);
+    const total = games.length;
+    // the key includes what changes the result (the analysis stamp, clocks arrived): only the game that changed is
+    // recomputed
+    const keyOf = (id: string): string => {
+      const clocks = extrasStore.get(id)?.clocks;
+      return `${id}|${store.stamp(id) ?? 'p'}|${clocks ? clocks.filter(Boolean).length : '-'}|${nomes.join(',')}`;
+    };
+    // many games to compute: one helper per core does it first, and the loop below finds them ready
+    const pending = games.map((p) => ({ p, key: keyOf(p.id) })).filter((x) => cachePerfil.get(x.key) === undefined);
+    if (pending.length >= WORTH_SHARING) {
+      let ready = total - pending.length;
+      await shareRecords(
+        pending.map(({ p, key }) => () => {
+          const full = library.get(p.id);
+          if (!full) return undefined;
+          return { key, id: p.id, pgn: full.pgn, white: p.white, black: p.black, origin: p.origin, fromFen: Boolean(p.fromFen), clocks: extrasStore.get(p.id)?.clocks, analysis: store.get(p.id) };
+        }),
+        nomes,
+        (key, record) => {
+          cachePerfil.set(key, record);
+          novas++;
+          if (novas % 200 === 0) writeProfileCache(arquivoCachePerfil(), cachePerfil);
+          if (++ready % 10 === 0) fonte.onProgress?.(ready, total);
+        },
+      );
+    }
     for (const p of library.list()) {
-      if (p.example) continue; // the example games never enter the statistics
-      // the key includes what changes the result (the analysis stamp, clocks arrived): only the game that changed is
-      // recomputed
-      const relogios = extrasStore.get(p.id)?.clocks;
-      const chave = `${p.id}|${store.stamp(p.id) ?? 'p'}|${relogios ? relogios.filter(Boolean).length : '-'}|${nomes.join(',')}`;
+      if (p.example || p.study) continue; // the example games and the studies never enter the statistics
+      const chave = keyOf(p.id);
       let registro = cachePerfil.get(chave);
       if (registro === undefined) {
         novas++;
-        registro = null;
-        try {
-          const completa = library.get(p.id);
-          if (completa) {
-            const detail = detailGame(completa.pgn, extrasStore.get(p.id));
-            const analise = store.get(p.id);
-            const d = analise ? applyAnalysis(detail, analise) : detail;
-            const r = summarizeGame(d, { white: p.white, black: p.black }, nomes);
-            registro = r ? gameFromSummary(p.id, d, r, p.origin, Boolean(p.fromFen)) : null;
-          }
-        } catch {
-          registro = null; // a PGN that does not open does not bring the profile down
-        }
+        const full = library.get(p.id);
+        registro = full
+          ? profileRecord({ key: chave, id: p.id, pgn: full.pgn, white: p.white, black: p.black, origin: p.origin, fromFen: Boolean(p.fromFen), clocks: extrasStore.get(p.id)?.clocks, analysis: store.get(p.id) }, nomes)
+          : null;
         cachePerfil.set(chave, registro);
         // on a long first run, save little by little: if the program closes in the middle, what was already computed
         // is not lost
         if (novas % 200 === 0) writeProfileCache(arquivoCachePerfil(), cachePerfil);
-        if (novas % 10 === 0) savedWindow?.webContents.send('perfil:progresso', { done: i, total });
+        if (novas % 10 === 0) fonte.onProgress?.(i, total);
       }
       usadas.set(chave, registro);
       if (registro) lista.push(registro);
@@ -258,6 +310,11 @@ function registerIpc(): void {
   };
   // one calculation at a time: a second request waits and then finds almost everything in the cache
   let profileQueue: Promise<unknown> = Promise.resolve();
+  ipcMain.handle('perfil:comparar', (_e, id: unknown) => {
+    const result = profileQueue.then(() => computeOtherProfile(String(id)));
+    profileQueue = result.catch(() => undefined);
+    return result;
+  });
   ipcMain.handle('perfil:partidas', () => {
     const result = profileQueue.then(computeProfile);
     profileQueue = result.catch(() => undefined);
@@ -379,6 +436,11 @@ function registerIpc(): void {
     const c = config.get();
     return continueLine(motor, String(fen), String(uci), { limit: analysisLimit(motor.family, c), multipv: Math.max(3, c.multipv) });
   });
+  ipcMain.handle('sequencia:linha', (_e, fen: string, uci: string) => {
+    const motor = analysisEngine();
+    const c = config.get();
+    return engineLine(motor, String(fen), String(uci), { limit: analysisLimit(motor.family, c), multipv: 1 });
+  });
   ipcMain.handle('anotacoes:salvar', (_e, id: string, parcial: Partial<Annotation>) => {
     if (!library.get(String(id))) throw translatableError('err.game_not_found');
     return annotationStore.save(String(id), parcial ?? {});
@@ -412,18 +474,19 @@ function registerIpc(): void {
       if (r.canceled || !r.filePath) return null;
       destino = r.filePath;
     }
-    const pacote = createBundle(library, annotationStore, store, config.get(), clearScreenPrefs(args?.screenPrefs), extrasStore);
+    // the names that go are those of the profile being saved, not the main one's
+    const pacote = createBundle(library, annotationStore, store, { ...config.get(), myNames: currentNames() }, clearScreenPrefs(args?.screenPrefs), extrasStore);
     const bytes = serialize(pacote);
     writeFileSync(destino, bytes);
     return { games: pacote.pgns.length, withAnnotations: Object.keys(pacote.annotations).length, analyses: Object.keys(pacote.analyses).length, bytes: bytes.length };
   });
-  longTask('files', 'relatorio:pdf', async (e, args: { title?: string; filter?: string }): Promise<{ bytes: number } | null> => {
+  longTask('files', 'relatorio:pdf', async (e, args: { title?: string; filter?: string; complete?: boolean }): Promise<{ bytes: number } | null> => {
     // in the automatic test the destination comes from a variable (the system picker cannot be clicked by script)
     let destino = smoke ? process.env['BLUNDERFIND_SMOKE_PDF_OUT'] : undefined;
     if (!destino) {
       const r = await dialog.showSaveDialog(savedWindow!, {
         title: String(args?.title ?? ''),
-        defaultPath: `blunderfind-relatorio-${new Date().toISOString().slice(0, 10)}.pdf`,
+        defaultPath: `blunderfind-relatorio-${args?.complete ? 'completo-' : ''}${new Date().toISOString().slice(0, 10)}.pdf`,
         filters: [{ name: String(args?.filter ?? 'PDF'), extensions: ['pdf'] }],
       });
       if (r.canceled || !r.filePath) return null;
@@ -453,7 +516,7 @@ function registerIpc(): void {
     }
     const resultado = await applyBundle(pacote, library, annotationStore, store, config, extrasStore, (done, de) => {
       savedWindow?.webContents.send('importar:progresso', { file: 1, files: 1, done: done, total: de });
-    });
+    }, registry.state().current === MAIN_PROFILE ? {} : { profileNames: (names) => void registry.setNames(registry.state().current, [...registry.names(registry.state().current), ...names]) });
     clearProfile();
     return resultado;
   });
@@ -473,6 +536,12 @@ function registerIpc(): void {
     // only the games the file touches are changed: nothing is re-analyzed and the profile recomputes only what
     // changed
     return importClocks(readFileSync(file, 'utf8'), library, extrasStore);
+  });
+
+  ipcMain.handle('partida:estudo', (_e, id: string, on: boolean) => {
+    const ok = library.setStudy(String(id), on === true);
+    if (ok) clearProfile();
+    return ok;
   });
 
   ipcMain.handle('partida:excluir', (_e, id: string) => {
@@ -513,6 +582,16 @@ function registerIpc(): void {
     if (r.canceled || !r.filePath) return null;
     writeFileSync(r.filePath, addNotes(partida.pgn, notas), 'utf8');
     return r.filePath;
+  });
+
+  /** Every game of mine in one PGN, for other chess programs. Studies and private notes stay out. */
+  longTask('files', 'partidas:exportar-pgn', async (): Promise<{ games: number; file: string } | null> => {
+    const games = library.allGames().filter((g) => !g.study);
+    const suggested = `blunderfind-${new Date().toISOString().slice(0, 10)}.pgn`;
+    const r = await dialog.showSaveDialog(savedWindow!, { title: tm('dlg.export_all'), defaultPath: suggested, filters: [{ name: tm('dlg.pgn'), extensions: ['pgn'] }] });
+    if (r.canceled || !r.filePath) return null;
+    writeFileSync(r.filePath, games.map((g) => g.pgn.trim()).join('\n\n') + '\n', 'utf8');
+    return { games: games.length, file: r.filePath };
   });
 
   ipcMain.handle('detalhe', (_e, id: string) => {
@@ -637,7 +716,7 @@ function registerIpc(): void {
   });
   ipcMain.handle('analise:estado', () => queue.state());
 
-  longTask('files', 'importar-texto', async (_e, texto: string) => {
+  longTask('files', 'importar-texto', async (_e, texto: string, asStudy: unknown) => {
     // a text copied from an e-mail or a page is rarely a clean PGN: when it does not read as is, it is cleaned first
     let text = String(texto);
     let warnings: string[] = [];
@@ -648,7 +727,7 @@ function registerIpc(): void {
         warnings = limpos.flatMap((c) => c.warnings);
       }
     }
-    const r = await library.importTextAsync(text, { minMoves: warnings.length || text !== String(texto) ? 0 : config.get().minMovesImport }, (done, de) => {
+    const r = await library.importTextAsync(text, { asStudy: asStudy === true, minMoves: warnings.length || text !== String(texto) ? 0 : config.get().minMovesImport }, (done, de) => {
       savedWindow?.webContents.send('importar:progresso', { file: 1, files: 1, done: done, total: de });
     });
     return warnings.length ? { ...r, warnings } : r;
@@ -678,11 +757,11 @@ function registerIpc(): void {
     return r.canceled ? null : prepareImport(r.filePaths);
   });
 
-  longTask('files', 'importar:confirmar', async (_e, filtro: unknown): Promise<ImportResult> => {
+  longTask('files', 'importar:confirmar', async (_e, filtro: unknown, asStudy: unknown): Promise<ImportResult> => {
     const text = pendingImport;
     pendingImport = null;
     if (text === null) return { read: 0, added: 0, duplicates: 0, failures: [] };
-    return library.importTextAsync(text, { filter: validFilter(filtro) }, (done, de) => {
+    return library.importTextAsync(text, { filter: validFilter(filtro), asStudy: asStudy === true }, (done, de) => {
       savedWindow?.webContents.send('importar:progresso', { file: 1, files: 1, done: done, total: de });
     });
   });

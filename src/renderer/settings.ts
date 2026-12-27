@@ -84,6 +84,19 @@ function bindComputerChange(aoMudar: (c: Config) => void, aoImportar: () => Prom
       show(message(e), true);
     }
   });
+  $('ajExportarPgn').addEventListener('click', async () => {
+    const result = $('ajPgnResultado');
+    try {
+      const r = await window.api.exportAllPgn();
+      if (!r) return;
+      result.classList.remove('erro');
+      result.textContent = t('ui.settings.pgn.done', { games: r.games, file: r.file });
+    } catch (e) {
+      result.classList.add('erro');
+      result.textContent = message(e);
+    }
+    result.hidden = false;
+  });
   $('ajRestaurar').addEventListener('click', async () => {
     try {
       const r = await window.api.portability.restaurar({ title: t('ui.settings.move.restore_title'), filter: t('ui.settings.move.filter') });

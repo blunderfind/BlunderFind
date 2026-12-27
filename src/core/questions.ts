@@ -1,9 +1,9 @@
-import { Chess } from 'chess.js';
+import { Chess } from './chess';
 import { evaluationForSide } from './evaluation';
 import type { Evaluation, GameDetail, MoveDetail } from './gameDetail';
 import { resignationOf, UNLIKELY_RESIGN_LIMIT, LOST_LIMIT } from './resignation';
 import { classifyMistake } from './mistakes';
-import { quietThreat } from './threat';
+import { captureTraps, quietThreat } from './threat';
 import { moveIdeas, type PieceAt } from './moveIdeas';
 import { msg, type Msg } from './i18n';
 
@@ -205,6 +205,9 @@ export function questionsForMove(d: GameDetail, ply: number): Question[] {
     if (ef) {
       const resposta: Msg[] = [msg('ans.reply', { san: ef.san })];
       if (ef.capture) resposta.push(msg('ans.reply_captures', ef.capture));
+      // the capture may be the small part: the piece it goes on to attack and that cannot be saved
+      const presa = captureTraps(fenAntes, lance.uci, lance.refutationUci);
+      if (presa) resposta.push(msg('ans.reply_traps', presa));
       resposta.push(...fraseAmeaca);
       if (ef.san.includes('#')) resposta.push(msg('ans.reply_checkmate'));
       else {

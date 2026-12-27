@@ -177,10 +177,6 @@
 <p>Aparece abaixo dos momentos críticos. Conta como chance o erro dele de 1 peão ou mais, numa posição que não estava perdida para você. Ela é “não aproveitada” quando o seu lance seguinte também é um erro desse tamanho, ou deixa um mate escapar.</p>
 <figure><img src="manual-img/criticos.jpg"><figcaption>Momentos críticos e chances não aproveitadas.</figcaption></figure>
 
-<h2 id="adversario">Aba Adversário</h2>
-<p>Aparece quando o programa sabe qual dos dois jogadores é você (use o botão <b>Sou eu</b> no seu nome) e a partida foi analisada pelo próprio programa. Compara você e o adversário, do lance 11 em diante, sem a abertura: perda média por lance, quantos lances foram a 1ª escolha do engine ou ficaram entre as 3 melhores, erros graves, tempo mediano por lance e a variação desse tempo.</p>
-<p>O veredito é simples. Um <b>erro grave dele numa posição que não estava perdida</b> (perdeu 2 peões ou mais) é sinal de humano, ainda mais se veio tarde, a partir do lance 25. Não ter erro nenhum <b>não diz nada</b>: muita gente joga limpo. Com poucos lances depois da abertura, a aba só avisa que não dá para dizer.</p>
-<div class="cuidado">São <b>sinais, não prova</b>. Só o site, com muito mais dados, pode dizer se alguém usou engine. Não acuse ninguém com base nesta aba.</div>
 <h2 id="lances">Aba Lances e perguntas sobre o lance</h2>
 <p>A lista de lances traz ao lado uma <b>palavra</b> sobre a posição depois de cada lance (“um pouco melhor”, “perdendo”…), do ponto de vista de quem está embaixo no tabuleiro. Num erro, o comentário aparece no alto, junto com as <b>perguntas</b>:</p>
 <ul>
@@ -275,7 +271,7 @@
 <p>É o ponto fraco que <b>afetou mais partidas</b>, escolhido entre: perder por um erro só; não converter vantagens; deixar mates escaparem; errar mais quando joga rápido; uma abertura que custa partidas. Abaixo vêm os outros achados, inclusive a fase mais fraca e as desistências em posições não perdidas. O diagnóstico aparece a partir de 10 partidas e fica mais firme com 50 ou mais.</p>
 <figure><img src="manual-img/graficos1.jpg"><figcaption>O lado vermelho, o lado verde e o que fazer agora.</figcaption></figure>
 <h2>O lado vermelho e o lado verde</h2>
-<p>No alto da <b>Visão geral</b> há dois cartões grandes, um ao lado do outro. O <b>vermelho</b> é o BASE: onde você mais perde. O <b>verde</b>, <b>O lado forte do seu jogo</b>, mostra o que você já faz bem: chances aproveitadas, grandes vantagens que viraram vitória, partidas sem erro grave e partidas seguradas contra muito mais fortes. O <b>›</b> abre as partidas de cada linha.</p>
+<p>No alto da <b>Visão geral</b> há dois cartões grandes, um ao lado do outro. O <b>vermelho</b> é o BASE: onde você mais perde. O <b>verde</b>, <b>O lado forte do seu jogo</b>, mostra o que você já faz bem: chances aproveitadas, quanto você fecha o jogo ganho, partidas sem erro grave e partidas seguradas contra muito mais fortes. O <b>›</b> abre as partidas de cada linha.</p>
 <p>Embaixo de cada cartão grande fica o <b>Faça isto agora</b> do mesmo lado, igual ao da tela Partidas. Ele usa todas as suas partidas, mesmo quando há filtros escolhidos no alto.</p>
 <p>O botão amarelo <b>Ver em detalhes</b>, no meio, abre duas colunas. Na vermelha, os outros pontos fracos. Na verde, um cartão para o que <b>faltou</b> em cada hábito, dividido por tipo de erro (peça solta, tática permitida, perigo de mate, a posição piorou), do mais comum para o menos comum. É a ordem em que vale a pena estudar.</p>
 <div class="dica">Nas chances não aproveitadas, o tipo é o do <b>seu lance</b> que as desperdiçou. Nos outros cartões, é o do <b>erro mais pesado da partida</b>, que nem sempre é o lance que decidiu: abra algumas partidas para conferir.</div>
@@ -319,11 +315,10 @@
 <p>Na sub-aba <b>Chances perdidas</b>, <b>Chances que você deixou passar</b> lista os erros claros do adversário que o seu lance seguinte não aproveitou, com <b>Mostrar</b> para ver o melhor lance e <b>Abrir</b> para ir à partida. A caixinha <b>Presente</b> filtra a lista por tipo.</p>
 <div class="dica"><b>Para quem quiser mudar:</b> as datas escolhem o período. Em <b>Comparar com</b>, deixe <b>Automático</b>; um número maior compara você com jogadores mais fortes. É preciso ter o Maia entre as engines e partidas já analisadas. A lista é uma estimativa.</div>
 <h2>Evolução, aberturas e relatório</h2>
-<p>A aba <b>Evolução</b> tem seis abas pequenas, em amarelo:</p>
+<p>A aba <b>Evolução</b> tem cinco abas pequenas, em amarelo:</p>
 <ul>
 <li><b>Estou melhorando?</b>: mês a mês, quanto você perde por lance e quantos erros graves faz por partida. Diz em uma frase se os últimos 3 meses foram melhores, parecidos ou piores que os 3 anteriores. Menor é melhor. Precisa de pelo menos dois meses com 10 partidas analisadas cada. A tabela traz também o <b>seu rating</b> e o <b>rating dos adversários</b>, e, abaixo, a <b>perda por força do adversário</b>: partidas, parte do total, perda média e erros graves contra adversários muito mais fracos, mais fracos, parecidos, mais fortes e muito mais fortes. Se a perda é parecida em todas as faixas, o seu jogo não desmorona contra quem é mais forte.</li>
 <li><b>Por fase</b>, <b>Ritmo</b>, <b>Resultado por mês</b> e <b>Aberturas</b>: os quadros de antes, cada um na sua aba.</li>
-<li><b>Adversários</b>: lê o adversário em todas as partidas analisadas e tira da lista as que mostram sinal de humano (erro grave numa posição que não estava perdida). O que sobra é uma lista curta para olhar, com as mais próximas do engine primeiro. Não ter erro grave <b>não é prova</b> de engine.</li>
 </ul>
 <p>A evolução mostra o aproveitamento mês a mês. A tabela de aberturas mostra partidas, vitórias, empates e derrotas por abertura e cor. O botão <b>Relatório</b> monta uma página com o essencial e os momentos mais pesados desenhados no tabuleiro, para imprimir ou salvar em PDF.</p>
 <figure><img src="manual-img/graficos3.jpg"><figcaption>Evolução e aberturas.</figcaption></figure>
@@ -409,6 +404,23 @@
 </section>
 
 <section class="parte" id="aviso">
+<h2 id="novidades12">Novidades da versão 1.2</h2>
+<h3>Muito mais rápido</h3>
+<p>A importação e o cálculo do perfil ficaram várias vezes mais rápidos. Nos nossos testes, num notebook simples de 2 núcleos, 3.234 partidas foram importadas em poucos segundos e o cálculo dos gráficos levou menos de 20 segundos. A análise com a engine continua levando o tempo da engine.</p>
+<h3>Relatório completo</h3>
+<p>Em <b>Gráficos</b>, o botão <b>Relatório</b> traz as descobertas, o que você já faz bem e até 6 tabuleiros por assunto. O <b>Relatório completo</b> traz os quadros da tela (Visão geral, Mapa de conceitos, Erros para estudar, Suas manias e os seus lances) e até 3 tabuleiros por assunto. Nos dois, clicar numa linha leva ao primeiro tabuleiro daquele assunto.</p>
+<h3>Outras novidades</h3>
+<ul>
+<li><b>Estudos:</b> partidas para ler no seu ritmo, separadas das suas e fora das estatísticas. Use <b>Importar como estudo</b> ou, numa partida aberta, <b>Enviar para Estudos</b>.</li>
+<li><b>Suas manias</b> (Gráficos): formações que você repete nos primeiros lances, com o que aconteceu junto e uma tarefa para hoje.</li>
+<li><b>Mapa de conceitos</b> e <b>Erros para estudar</b> (Gráficos).</li>
+<li><b>Comparar com…</b>: põe os números de outro perfil ao lado dos seus.</li>
+<li><b>Testar variante:</b> experimente a sua ideia numa posição e guarde-a na partida.</li>
+<li><b>PDF da partida</b> e <b>Exportar todas as partidas</b> em PGN.</li>
+<li>O nome da abertura é reconhecido pelos lances.</li>
+<li>O backup de um perfil leva os nomes daquele perfil e não muda os ajustes de quem já tem partidas.</li>
+<li>A aba <b>Adversário</b> foi retirada.</li>
+</ul>
 <h1>12. Aviso de uso, privacidade e licença</h1>
 <h2>É uma ferramenta de apoio</h2>
 <p>O BlunderFind mostra <b>onde</b> e <b>quantas vezes</b> um padrão aparece, não <b>por quê</b>. As avaliações vêm de um engine, com um limite de profundidade: uma leitura mais funda pode mudar o julgamento de um lance. Poucas partidas dão um diagnóstico frágil. O programa não promete melhora de rating e não substitui um treinador.</p>

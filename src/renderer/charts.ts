@@ -5,11 +5,13 @@ import { MOTIFS, type Motif } from '../core/motif';
 import { gaps, strengths, type GapKind, type StrengthId } from '../core/strengths';
 import { conceptMap, MASTERED_FROM, MIN_CHANCES, SUFFERED_WORK_SHARE, WORK_BELOW, type Concept, type ConceptState } from '../core/conceptMap';
 import { WON_LIMIT } from '../core/resignation';
+import { habitSquares } from '../core/habits';
 import type { TextKey } from '../core/i18n';
 import { aggregate, diagnose, filterGames, type Finding, type Aggregate, type ProfileFilter, type ProfileGame } from '../core/profile';
 import { positionState } from '../core/questions';
 import { ratingsByPace, type PaceRating } from '../core/rating';
 import { openReport } from './report';
+import { drawFullReport } from './fullReport';
 import { $, decimal, makeElement, formatDate, mascot } from './ui';
 import { onLanguageChange, say, showMoves, t } from './language';
 import { NO_NAME } from '../core/profile';
@@ -56,6 +58,67 @@ function fillOrigins(): void {
 
 const SEVERITY_ORDER: Record<Finding['severity'], string> = { alta: 'sev-alta', media: 'sev-media', baixa: 'sev-baixa' };
 
+/* ---------- another profile beside the current one ---------- */
+
+const COMPARE_KEY = 'charts.compare';
+let others: { id: string; name: string }[] = [];
+let ownName = '';
+let compareId = '';
+/** games of the chosen profile; null while they are being read */
+let compareGames: ProfileGame[] | null = null;
+
+async function loadCompare(id: string): Promise<void> {
+  compareId = id;
+  localStorage.setItem(COMPARE_KEY, id);
+  compareGames = null;
+  if (!id) return;
+  const games = await window.api.profile.compare(id);
+  if (compareId === id) compareGames = games;
+}
+
+async function loadProfileList(): Promise<void> {
+  const state = await window.api.profiles.state();
+  const name = (p: { id: string; name: string }): string => (p.id === 'main' && p.name === 'Main' ? t('ui.profiles.main') : p.name);
+  others = state.profiles.filter((p) => p.id !== state.current).map((p) => ({ id: p.id, name: name(p) }));
+  const current = state.profiles.find((p) => p.id === state.current);
+  ownName = current ? name(current) : '';
+  const saved = localStorage.getItem(COMPARE_KEY) ?? '';
+  compareId = others.some((p) => p.id === saved) ? saved : '';
+  compareGames = null;
+}
+
+/** The chosen profile under the same color, period and variants (origin and opponent belong to this profile only). */
+function compareFiltered(): ProfileGame[] | null {
+  if (!compareId || !compareGames) return null;
+  return filterGames(compareGames, { ...filter(), origin: undefined, opponent: undefined });
+}
+
+/** Header of the two columns of percentages: the current profile's name and the box that picks the other one. */
+function compareHeader(): HTMLElement {
+  const line = makeElement('div', 'comp-linha dupla cab');
+  const own = makeElement('span', 'pc', ownName);
+  own.title = ownName;
+  const pick = document.createElement('select');
+  pick.setAttribute('aria-label', t('ui.compare.pick'));
+  pick.title = t('ui.compare.pick');
+  pick.append(new Option(t('ui.compare.pick'), ''), ...others.map((p) => new Option(p.name, p.id)));
+  pick.value = compareId;
+  pick.disabled = Boolean(compareId) && !compareGames;
+  pick.addEventListener('change', () => {
+    const loading = loadCompare(pick.value);
+    draw();
+    void loading.then(draw);
+  });
+  line.append(makeElement('span'), makeElement('span'), own, pick);
+  return line;
+}
+
+/** The cell of the other profile in one line: a dash when it has too few games for that number. */
+function compareCell(value: number | undefined): HTMLElement {
+  const text = !compareId ? '' : !compareGames ? '…' : value === undefined ? '—' : `${value}%`;
+  return makeElement('span', 'pc outro', text);
+}
+
 /* ---------- o BASE ---------- */
 
 function drawBase(achado: Finding | null, suficiente: boolean, n: number, amostra: number): void {
@@ -88,7 +151,17 @@ function drawBase(achado: Finding | null, suficiente: boolean, n: number, amostr
     // what this weak spot is made of (e.g. of the single mistakes, how many were an undefended piece)
     const comp = makeElement('div', 'composicao');
     comp.append(makeElement('div', 'comp-titulo', t('ui.charts.what_happened', { n: achado.games })));
-    for (const c of achado.composition) {
+    const theirs = compareFiltered();
+    let theirFinding: Finding | undefined;
+    if (theirs) {
+      const d = diagnose(theirs, aggregate(theirs));
+      theirFinding = [d.base, ...d.others].find((f) => f?.id === achado.id) ?? undefined;
+    }
+    if (others.length > 0) comp.append(compareHeader());
+    // a line that only the other profile has comes in too: here it counts zero and there is no list to open
+    const mine = achado.composition;
+    const onlyTheirs = (theirFinding?.composition ?? []).filter((x) => !mine.some((c) => c.label.id === x.label.id));
+    for (const c of [...mine, ...onlyTheirs.map((x) => ({ ...x, percent: 0, ids: [] as string[] }))]) {
       const linha = makeElement('div', 'comp-linha');
       const trilha = makeElement('div', 'trilha');
       const enche = makeElement('div', 'enche');
@@ -100,6 +173,12 @@ function drawBase(achado: Finding | null, suficiente: boolean, n: number, amostr
         makeElement('span', 'pc', `${c.percent}%`),
         arrowButton(say(c.label), () => showList(`causa:${c.label.id}`, say(c.label), c.ids, achado.id === 'notLost' ? 'final' : 'decisive')),
       );
+      if (others.length > 0) {
+        linha.classList.add('dupla');
+        // lines with no case are left out of a finding: missing there means zero, a missing finding means no number
+        linha.lastElementChild!.before(compareCell(theirFinding ? (theirFinding.composition?.find((x) => x.label.id === c.label.id)?.percent ?? 0) : undefined));
+        if (c.ids.length === 0) linha.lastElementChild!.replaceWith(makeElement('span'));
+      }
       comp.append(linha);
     }
     dir.append(comp);
@@ -114,6 +193,28 @@ function drawBase(achado: Finding | null, suficiente: boolean, n: number, amostr
   hero.append(esq, dir);
 }
 
+/** The card announced on the band that opens the details: one per opening of the program, never the same as last time. */
+let hookId: string | undefined;
+let hookText: string | undefined;
+const LAST_HOOK_KEY = 'charts.lastHook';
+
+function chooseHook(): void {
+  const cards = [...$('grOutros').children, ...$('grFaltas').children] as HTMLElement[];
+  let chosen = cards.find((c) => c.dataset.hookId === hookId);
+  if (!chosen && cards.length > 0) {
+    const last = localStorage.getItem(LAST_HOOK_KEY);
+    const fresh = cards.filter((c) => c.dataset.hookId !== last);
+    const pool = fresh.length > 0 ? fresh : cards;
+    chosen = pool[Math.floor(Math.random() * pool.length)]!;
+    hookId = chosen.dataset.hookId!;
+    localStorage.setItem(LAST_HOOK_KEY, hookId);
+  }
+  // the announced card comes first in its column
+  chosen?.parentElement?.prepend(chosen);
+  hookText = chosen?.dataset.hook;
+  syncDetails();
+}
+
 function drawOthers(outros: Finding[]): void {
   $('grOutros').replaceChildren(
     ...outros.map((a) => {
@@ -124,6 +225,8 @@ function drawOthers(outros: Finding[]): void {
       ver.type = 'button';
       ver.addEventListener('click', () => showFindingGames(a));
       c.append(topo, makeElement('p', undefined, say(a.sentence)), ver);
+      c.dataset.hookId = a.id;
+      c.dataset.hook = a.id === 'notLost' ? t('ui.side.hook_notlost', { n: a.games }) : t('ui.side.hook_card', { what: say(a.title) });
       return c;
     }),
   );
@@ -155,16 +258,26 @@ function drawStrengths(games: ProfileGame[]): void {
   rest.append(makeElement('h2', undefined, t('ui.strong.heading')), makeElement('p', 'frase', t(text[best.id].sentence, { n: best.count, of: best.of, pct: pct(best) })));
   const list = makeElement('div', 'composicao');
   list.append(makeElement('div', 'comp-titulo', t('ui.strong.list')));
-  for (const s of found) {
+  const theirGames = compareFiltered();
+  const theirStrengths = theirGames ? strengths(theirGames) : [];
+  if (others.length > 0) list.append(compareHeader());
+  const onlyTheirs = others.length > 0 ? theirStrengths.filter((x) => !found.some((f) => f.id === x.id)) : [];
+  // here there are too few games for these: a dash instead of a number, and no list
+  for (const s of [...found, ...onlyTheirs.map((x) => ({ ...x, count: 0, of: 0, ids: [] as string[] }))]) {
     const line = makeElement('div', 'comp-linha');
     const track = makeElement('div', 'trilha');
     const fill = makeElement('div', 'enche');
-    fill.style.width = `${pct(s)}%`;
+    fill.style.width = s.of ? `${pct(s)}%` : '0';
     track.append(fill);
     const label = t(text[s.id].title);
     const line_label = makeElement('span', undefined, label);
-    line_label.title = t(text[s.id].sentence, { n: s.count, of: s.of, pct: pct(s) });
-    line.append(line_label, track, makeElement('span', 'pc', `${pct(s)}%`), arrowButton(label, () => open(s)));
+    if (s.of) line_label.title = t(text[s.id].sentence, { n: s.count, of: s.of, pct: pct(s) });
+    line.append(line_label, track, makeElement('span', 'pc', s.of ? `${pct(s)}%` : '—'), s.of ? arrowButton(label, () => open(s)) : makeElement('span'));
+    if (others.length > 0) {
+      const their = theirStrengths.find((x) => x.id === s.id);
+      line.classList.add('dupla');
+      line.lastElementChild!.before(compareCell(their ? pct(their) : undefined));
+    }
     list.append(line);
   }
   const keep = makeElement('p', 'treino', t('ui.strong.keep'));
@@ -250,10 +363,14 @@ function drawConceptMap(games: ProfileGame[]): void {
   box.append(makeElement('p', 'hint melhora-nota', t('ui.map.legend', { mastered: Math.round(MASTERED_FROM * 100), work: Math.round(WORK_BELOW * 100), share: Math.round(SUFFERED_WORK_SHARE * 100), min: MIN_CHANCES })), makeElement('p', 'hint melhora-nota', t('ui.map.note')));
 }
 
-/** The yellow button between the two sides says what it will do next. */
+/** The red-to-green band between the two sides: a reason to open it, and what the click will do next. */
 function syncDetails(): void {
   const open = !$('grDetalhes').hidden;
-  $('btnDetalhes').textContent = t(open ? 'ui.side.less' : 'ui.side.more');
+  const hook = hookText ?? t('ui.side.hook');
+  $('btnDetalhes').replaceChildren(
+    ...(open ? [] : [makeElement('span', 'gancho', hook)]),
+    makeElement('span', 'acao', t(open ? 'ui.side.less' : 'ui.side.more')),
+  );
   $('btnDetalhes').setAttribute('aria-expanded', String(open));
 }
 
@@ -289,6 +406,8 @@ function drawGaps(games: ProfileGame[]): void {
         );
         card.append(line);
       }
+      card.dataset.hookId = `gap-${g.id}`;
+      card.dataset.hook = t('ui.side.hook_card', { what: `${g.total} ${name}` });
       return card;
     }),
   );
@@ -538,9 +657,11 @@ function showList(chave: string, titulo: string, ids: string[], modo: 'advantage
     });
     box.append(aprofundar);
   }
+  // the list of the knight habit says when the knight left, instead of the worst moment of the game
+  const knightList = chave.startsWith('habit:') && chave.endsWith(':knight');
   const tabela = document.createElement('table');
   const cab = tabela.createTHead().insertRow();
-  for (const c of [t('ui.charts.col.date'), t('ui.charts.col.opponent'), t('ui.charts.col.result'), t('ui.charts.col.opening'), modo === 'good' ? t('ui.remain.col.rating') : t('ui.charts.col.moment'), '']) cab.append(Object.assign(document.createElement('th'), { textContent: c }));
+  for (const c of [t('ui.charts.col.date'), t('ui.charts.col.opponent'), t('ui.charts.col.result'), t('ui.charts.col.opening'), knightList ? t('ui.habits.col.knight') : modo === 'good' ? t('ui.remain.col.rating') : t('ui.charts.col.moment'), '']) cab.append(Object.assign(document.createElement('th'), { textContent: c }));
   const corpo = tabela.createTBody();
   const todasDaLista = ids.map((id) => porId.get(id)).filter((p): p is ProfileGame => Boolean(p)).sort((x, y) => y.date.localeCompare(x.date));
   // the filters of the list: by result, by the kind of the main mistake and (resignations) by the final position
@@ -555,9 +676,11 @@ function showList(chave: string, titulo: string, ids: string[], modo: 'advantage
   showing.textContent = t('ui.seeable.showing', { n: Math.min(limit, filtered.length), total: filtered.length });
   for (const p of filtered.slice(0, limit)) {
     const tr = corpo.insertRow();
-    const ply = moments?.has(p.id) ? moments.get(p.id)! : modo === 'good' ? 0 : modo === 'advantage' ? (p.peakPly ?? 0) : modo === 'final' ? (p.resignation?.ply ?? 0) : (p.decisive?.ply ?? 0);
+    const ply = knightList && p.knightLeft ? p.knightLeft : moments?.has(p.id) ? moments.get(p.id)! : modo === 'good' ? 0 : modo === 'advantage' ? (p.peakPly ?? 0) : modo === 'final' ? (p.resignation?.ply ?? 0) : (p.decisive?.ply ?? 0);
     const momento =
-      modo === 'good'
+      knightList
+        ? p.knightLeft ? t('ui.habits.knight_left', { n: Math.ceil(p.knightLeft / 2) }) : t('ui.habits.knight_never')
+        : modo === 'good'
         ? p.opponentElo === undefined ? '–' : String(p.opponentElo)
         : modo === 'final' && p.resignation
         ? `${t(p.resignation.evalCp !== null && p.resignation.evalCp >= WON_LIMIT && !p.resignation.declared ? 'ui.charts.ended_at' : 'ui.charts.resigned_at', { move: Math.ceil(p.resignation.ply / 2) })}${p.resignation.evalCp === null ? '' : ` · ${say(positionState({ cp: p.resignation.evalCp }))}`}`
@@ -1058,43 +1181,6 @@ function drawByStrength(box: HTMLElement, games: ProfileGame[]): void {
   box.append(table, makeElement('p', 'hint melhora-nota', t('ui.strength.note')));
 }
 
-/**
- * "Opponents to look at": the games where the opponent made NO serious mistake from move 11 on (after taking out the ones
- * that showed signs of a human). What is left is only a list to look at: playing clean also happens to strong humans.
- */
-function drawRemaining(games: ProfileGame[]): void {
-  const box = $('grRestam');
-  box.replaceChildren();
-  const read = games.filter((p) => p.opp && p.opp.verdict !== 'no_analysis');
-  const human = read.filter((p) => p.opp!.verdict === 'human_signs');
-  const short = read.filter((p) => p.opp!.verdict === 'too_short');
-  const clean = read.filter((p) => p.opp!.verdict === 'nothing' && p.opp!.moves >= 20);
-  box.append(makeElement('p', 'hint', t('ui.remain.explain')));
-  if (read.length === 0) {
-    box.append(makeElement('p', undefined, t('ui.remain.none')));
-    return;
-  }
-  box.append(makeElement('p', undefined, t('ui.remain.counts', { total: read.length, human: human.length, short: short.length, clean: clean.length })));
-  const list = [...clean].sort((x, y) => (y.opp!.top1 ?? 0) - (x.opp!.top1 ?? 0) || x.opp!.avgLoss! - y.opp!.avgLoss!).slice(0, 25);
-  if (list.length === 0) return;
-  const table = document.createElement('table');
-  const head = table.createTHead().insertRow();
-  for (const c of [t('ui.charts.col.date'), t('ui.charts.col.opponent'), t('ui.remain.col.rating'), t('ui.remain.col.top1'), t('ui.remain.col.loss'), '']) head.append(Object.assign(document.createElement('th'), { textContent: c }));
-  const body = table.createTBody();
-  for (const p of list) {
-    const tr = body.insertRow();
-    for (const text of [formatDate(p.date), p.opponent, p.opponentElo === undefined ? '–' : String(p.opponentElo), p.opp!.top1 === null ? '–' : `${p.opp!.top1}%`, `${p.opp!.avgLoss ?? '–'} cp`]) tr.insertCell().textContent = text;
-    const open = makeElement('button', 'amarelo', t('ui.charts.open'));
-    open.type = 'button';
-    open.addEventListener('click', () => {
-      returnTab = 'evolucao';
-      onOpen(p.id, 1);
-    });
-    tr.insertCell().append(open);
-  }
-  box.append(makeElement('p', 'hint', t('ui.remain.showing', { n: list.length, total: clean.length })), table, makeElement('p', 'hint melhora-nota', t('ui.remain.note')));
-}
-
 /** "Chances you let go": the opponent made a clear mistake and my next move did not take advantage of it. */
 let letGoShown = '10';
 let letGoGift: Gift | Motif | '' = '';
@@ -1258,6 +1344,54 @@ function drawOpenings(a: Aggregate): void {
   box.append(tabela);
 }
 
+function drawHabits(a: Aggregate): void {
+  $('grManias').hidden = a.habits.length === 0;
+  const box = $('grManiasTabela');
+  box.replaceChildren();
+  if (a.habits.length === 0) return;
+  const table = document.createElement('table');
+  table.className = 'tabela-graf';
+  const head = table.createTHead().insertRow();
+  for (const c of [t('ui.charts.col.color'), t('ui.habits.col.habit'), t('ui.habits.col.often'), t('ui.habits.col.with'), t('ui.habits.col.without'), '', '']) head.append(Object.assign(document.createElement('th'), { textContent: c }));
+  const body = table.createTBody();
+  for (const row of a.habits) {
+    const [first = '', second = ''] = habitSquares(row.habit, row.color);
+    const name =
+      row.habit === 'knight' ? t('ui.habits.knight', { square: first })
+      : row.habit === 'fianchetto' ? t('ui.habits.fianchetto', { square: second })
+      : t('ui.habits.pawns', { a: first, b: second });
+    const tr = body.insertRow();
+    tr.insertCell().textContent = row.color === 'white' ? t('ui.play.white') : t('ui.play.black');
+    tr.insertCell().textContent = name;
+    tr.insertCell().textContent = t('ui.habits.often', { pct: Math.round((row.games / row.total) * 100), games: row.games, total: row.total });
+    tr.insertCell().textContent = `${row.scoreWith}%`;
+    tr.insertCell().textContent = `${row.scoreWithout}%`;
+    tr.insertCell().textContent = t(!row.clear ? 'ui.habits.chance' : row.scoreWith > row.scoreWithout ? 'ui.habits.better' : 'ui.habits.worse');
+    const title = `${name} (${row.color === 'white' ? t('ui.play.white') : t('ui.play.black')})`;
+    const ids = currentGames.filter((p) => p.color === row.color && p.habits?.includes(row.habit)).map((p) => p.id);
+    tr.insertCell().append(
+      arrowButton(title, () => {
+        showList(`habit:${row.color}:${row.habit}`, title, ids, 'decisive');
+        if (!$('grPartidasDoAchado').hidden) $('grPartidasDoAchado').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }),
+    );
+    const more = body.insertRow().insertCell();
+    more.colSpan = head.cells.length;
+    const pairs: [TextKey, [number, number] | null][] = [['ui.habits.opening', row.changes.opening], ['ui.habits.middle', row.changes.middle], ['ui.habits.early', row.changes.early]];
+    const parts = pairs.flatMap(([key, p]) => (p ? [t(key, { a: p[0], b: p[1] })] : []));
+    more.append(makeElement('p', 'hint', `${t('ui.habits.changes')} ${parts.join(' · ')}`));
+    if (row.forked !== undefined) {
+      // fewer than 1 game in 10: too rare to keep a piece waiting for it
+      const rare = row.forked * 10 < row.games;
+      more.append(makeElement('p', 'hint', t(rare ? 'ui.habits.fork_rare' : 'ui.habits.fork_often', { n: row.forked, total: row.games })));
+    }
+    if (row.tryWithout) {
+      more.append(makeElement('p', undefined, t(row.habit === 'knight' ? 'ui.habits.try_knight' : 'ui.habits.try', { square: first })));
+    }
+  }
+  box.append(table, makeElement('p', 'hint', t('ui.habits.note')));
+}
+
 /* ---------- page cycle ---------- */
 
 function draw(): void {
@@ -1266,6 +1400,7 @@ function draw(): void {
   const a = aggregate(filtered);
   const diag = diagnose(filtered, a);
   $('grRelatorio').hidden = a.n === 0;
+  $('grRelatorioCompleto').hidden = a.n === 0;
   // the games on screen against the analyzed ones the charts can use (variants and unknown results stay out)
   $('grContagem').textContent = a.n === allGames.length ? String(a.n) : t('ui.charts.count_of', { n: a.n, total: allGames.length });
   const empty = $('grVazio');
@@ -1290,6 +1425,7 @@ function draw(): void {
   drawWhatIf(currentGames);
   drawNextStep();
   drawGaps(currentGames);
+  chooseHook();
   syncDetails();
   placeWhatIf();
   drawRating();
@@ -1304,11 +1440,27 @@ function draw(): void {
   drawConversion(a);
   drawSeeable();
   drawLetGo(currentGames);
-  drawRemaining(currentGames);
   drawPace(a);
   drawImprovement(currentGames);
   drawEvolution(a);
   drawOpenings(a);
+  drawHabits(a);
+  drawFullReport($('grRelatorioAba'), currentGames, {
+    openingName,
+    list: (key, title, ids) => {
+      showList(key, title, ids, 'decisive');
+      if (!$('grPartidasDoAchado').hidden) $('grPartidasDoAchado').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    },
+    open: (id, ply) => {
+      returnTab = 'relatorio';
+      onOpen(id, ply);
+    },
+    closeList: () => {
+      $('grPartidasDoAchado').hidden = true;
+      openFinding = undefined;
+      openList = undefined;
+    },
+  });
   showStudy();
 }
 
@@ -1333,6 +1485,9 @@ export async function refreshCharts(): Promise<void> {
   bar.hidden = false;
   try {
     allGames = await window.api.profile.games();
+    await loadProfileList();
+    // the screen does not wait for the other profile: its column fills in when it is ready
+    if (compareId) void loadCompare(compareId).then(draw);
     fillOrigins();
     maiaLevels = undefined;
     draw();
@@ -1411,11 +1566,13 @@ export function initCharts(abrir: (id: string, ply: number, blind?: boolean) => 
   });
   for (const id of ['grOrigem', 'grCor', 'grPeriodo', 'grVariantes']) $(id).addEventListener('change', draw);
   $('grAdv').addEventListener('input', draw);
-  $('grRelatorio').addEventListener('click', () => {
+  const report = (complete: boolean) => () => {
     const a = aggregate(currentGames);
     const diag = diagnose(currentGames, a);
-    void openReport({ games: currentGames, base: diag.base, others: diag.others, ratings: ratingsByPace(allGames), sourceName: originName });
-  });
+    void openReport({ games: currentGames, base: diag.base, others: diag.others, ratings: ratingsByPace(allGames), sourceName: originName, complete });
+  };
+  $('grRelatorio').addEventListener('click', report(false));
+  $('grRelatorioCompleto').addEventListener('click', report(true));
   onLanguageChange(() => {
     if (allGames.length === 0) return;
     fillOrigins();

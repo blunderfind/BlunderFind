@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { splitPgn, readGame, withHeaders, readGames, splitHeaders, IDS_VERSION, type ImportFailure, type Origin, type Game } from './pgn';
+import { splitPgn, readGame, withHeaders, readGames, splitHeaders, IDS_VERSION, type ImportFailure, type Origin, type Game, STUDY_HEADER } from './pgn';
 import { reasonOut, type PreviewFilter, type PreviewRecord } from './preview';
 import { readPreview, partRecord } from './previewReading';
 import { fromLegacy } from './legacyKeys';
@@ -27,6 +27,8 @@ export interface ImportOptions {
   minMoves?: number;
   /** the filter chosen in the preview (paces, period and minimum moves); it takes the place of `minLances` */
   filter?: PreviewFilter;
+  /** the games go to the Studies (not the user's own games): every one gets in, whatever the filters */
+  asStudy?: boolean;
 }
 
 /** The header that marks the example games (the value does not matter). */
@@ -58,6 +60,10 @@ export interface GameSummary {
   timeControl?: string;
   /** example game that ships with the program: kept out of the statistics and the analysis queue */
   example?: boolean;
+  /** an author's annotated game (a study): read, not analyzed; kept out of the statistics and the analysis queue */
+  study?: boolean;
+  /** the study's own title (the PGN's Event), when it has one */
+  title?: string;
 }
 
 interface Arquivo {
@@ -122,14 +128,15 @@ export class Library {
     const partes = splitPgn(texto);
     const resultado: ImportResult = { read: partes.length, added: 0, duplicates: 0, failures: [], tooShort: 0, filteredOut: 0 };
     const filter: PreviewFilter = opcoes.filter ?? { minMoves: opcoes.minMoves };
-    const filtrando = Boolean(filter.minMoves || filter.timeControls || filter.from || filter.until);
+    const filtrando = !opcoes.asStudy && Boolean(filter.minMoves || filter.timeControls || filter.from || filter.until);
     const lichess = this.lichessCodes();
     let desdeAPausa = 0;
     let motivo: ReturnType<typeof reasonOut>;
     for (const [i, parte] of partes.entries()) {
       const codigo = lichessCode(splitHeaders(parte).header);
       // a game that brings someone's notes is always read: the notes are the reason it was sent
-      const { pgn: limpa, notes } = takeNotes(parte);
+      const { pgn: semNotas, notes } = takeNotes(parte);
+      const limpa = opcoes.asStudy ? withHeaders(semNotas, { [STUDY_HEADER]: '1' }) : semNotas;
       if (codigo && lichess.has(codigo) && notes.length === 0) {
         resultado.duplicates++;
       } else if (filtrando && notes.length === 0 && (motivo = reasonOut(partRecord(parte), filter))) {
@@ -231,15 +238,25 @@ export class Library {
   list(): GameSummary[] {
     const time = (id: string): string => this.games.get(id)?.headers['UTCTime'] ?? '';
     return [...this.games.values()]
-      .map(({ id, white: white, black: black, date: date, result: result, plies, evals, origin: origin, fromFen: deFen, headers: cabecalhos }) => ({
+      .map(({ id, white: white, black: black, date: date, result: result, plies, evals, origin: origin, fromFen: deFen, study, headers: cabecalhos }) => ({
         id, white: white, black: black, date: date, result: result, plies, evals, origin: origin, fromFen: deFen ?? false, timeControl: cabecalhos['TimeControl'],
         example: cabecalhos[EXAMPLE_HEADER] !== undefined,
+        ...(study ? { study: true, title: cabecalhos['Event'] && cabecalhos['Event'] !== '?' ? cabecalhos['Event'] : undefined } : {}),
       }))
       .sort((a, b) => b.date.localeCompare(a.date) || time(b.id).localeCompare(time(a.id)) || a.id.localeCompare(b.id));
   }
 
   get(id: string): Game | undefined {
     return this.games.get(id);
+  }
+
+  /** Moves a game to the Studies, or back to the user's games. The id does not change: analysis and notes stay. */
+  setStudy(id: string, on: boolean): boolean {
+    const atual = this.games.get(id);
+    if (!atual) return false;
+    this.games.set(id, { ...readGame(withHeaders(atual.pgn, { [STUDY_HEADER]: on ? '1' : '0' })), id });
+    this.save();
+    return true;
   }
 
   /** Deletes a game from the library. Its analysis and notes are cleaned up when the program next starts. */

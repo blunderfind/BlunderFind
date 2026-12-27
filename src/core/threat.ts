@@ -1,4 +1,4 @@
-import { Chess, type Square } from 'chess.js';
+import { Chess, type Square } from './chess';
 
 /**
  * A quiet reply (no capture) that attacks one of my pieces: "g4 hits the bishop and it has nowhere to go". Only rules
@@ -76,4 +76,52 @@ function safeAfter(fen: string, from: Square, to: Square): boolean {
   const x = new Chess(fen);
   x.move({ from, to, promotion: 'q' });
   return !loses(x, to);
+}
+
+/**
+ * Can the side to move still save the piece on `target`: by moving, defending, blocking, taking the attacker or taking
+ * something worth as much? A check counts only if it saves the piece against every way out of the check.
+ */
+function canSave(fen: string, target: Square, checks: number): boolean {
+  const x = new Chess(fen);
+  const value = VALUE[x.get(target)!.type]!;
+  return x.moves({ verbose: true }).some((m) => {
+    if (m.captured && VALUE[m.captured]! >= value) return true;
+    const after = new Chess(fen);
+    after.move({ from: m.from, to: m.to, promotion: m.promotion });
+    const square = m.from === target ? m.to : target;
+    if (!after.isCheck()) return !loses(after, square);
+    if (checks === 0) return !loses(after, square);
+    return after.moves({ verbose: true }).every((out) => {
+      const next = new Chess(after.fen());
+      next.move({ from: out.from, to: out.to, promotion: out.promotion });
+      return out.to !== square && canSave(next.fen(), square, checks - 1);
+    });
+  });
+}
+
+/**
+ * A reply that captures and, from the square it lands on, also attacks a piece that cannot be saved: "Bxg7 takes the
+ * pawn and the rook on h8 has nowhere to go". Without this, the answer would mention only the pawn.
+ */
+export function captureTraps(fenBefore: string, played: string, answer: string | undefined): { piece: string; square: string } | undefined {
+  if (!answer) return undefined;
+  try {
+    const x = new Chess(fenBefore);
+    const mine = uciMove(x, played);
+    const reply = uciMove(x, answer);
+    if (!reply.captured || reply.san.includes('#')) return undefined;
+    const fen = x.fen();
+    const target = x
+      .board()
+      .flat()
+      .filter((c) => c && c.color === mine.color && c.type !== 'p' && c.type !== 'k')
+      .filter((c) => x.attackers(c!.square, reply.color).includes(reply.to as Square) && loses(x, c!.square))
+      .sort((a, b) => VALUE[b!.type]! - VALUE[a!.type]!)[0];
+    // trapped: the piece itself has no move that keeps it, and nothing else saves it either
+    if (!target || canSave(fen, target.square, 1)) return undefined;
+    return { piece: target.type, square: target.square };
+  } catch {
+    return undefined;
+  }
 }

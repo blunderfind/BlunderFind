@@ -23,6 +23,7 @@ const NEUTRAL = new Set<string>([
   'ans.why_not_mate_nobest',
   'ans.threat_attacks',
   'ans.threat_trapped',
+  'ans.reply_traps',
 ]);
 
 /** The same phrase without "you", for a game where nobody is me. `side` is who made the move the phrase is about. */

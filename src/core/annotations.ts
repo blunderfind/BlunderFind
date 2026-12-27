@@ -16,6 +16,16 @@ export interface Annotation {
   marks?: Record<string, string>;
   /** notes other people wrote about this game, by half-move (0 = the whole game): "Ana: text", one per line */
   friendNotes?: Record<string, string>;
+  /** variations the user played on the board, with their own explanation */
+  variations?: UserVariation[];
+}
+
+export interface UserVariation {
+  /** half-move of the game after which the variation starts (0 = the initial position) */
+  ply: number;
+  /** moves in UCI form ("g1f3"), both sides */
+  moves: string[];
+  text: string;
 }
 
 export interface Tag {
@@ -45,6 +55,28 @@ function clearMap(v: unknown): Record<string, string> | undefined {
   return Object.keys(mapa).length ? mapa : undefined;
 }
 
+function clearVariations(v: unknown): UserVariation[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const list: UserVariation[] = [];
+  for (const item of v as unknown[]) {
+    const o = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+    const ply = o['ply'];
+    const moves = Array.isArray(o['moves']) ? (o['moves'] as unknown[]) : [];
+    if (typeof ply !== 'number' || !Number.isInteger(ply) || ply < 0 || (moves.length === 0 && !text(o['text']).trim())) continue;
+    if (!moves.every((m) => typeof m === 'string' && /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(m))) continue;
+    list.push({ ply, moves: moves as string[], text: text(o['text']) });
+  }
+  return list.length ? list : undefined;
+}
+
+/** The same start and the same moves: one variation, not two. */
+function joinVariations(mine: UserVariation[] = [], theirs: UserVariation[] = []): UserVariation[] {
+  // with no moves, the explanation is what tells two entries apart
+  const key = (v: UserVariation): string => `${v.ply} ${v.moves.join(' ') || v.text}`;
+  const seen = new Set(mine.map(key));
+  return [...mine, ...theirs.filter((v) => !seen.has(key(v)))];
+}
+
 /** Accepts anything (from disk, from the UI or from a backup) and returns a valid annotation. */
 export function normalizeAnnotation(a: unknown): Annotation {
   const o = (a && typeof a === 'object' ? a : {}) as Record<string, unknown>;
@@ -59,11 +91,12 @@ export function normalizeAnnotation(a: unknown): Annotation {
     ...(clearMap(o['comments']) ? { comments: clearMap(o['comments']) } : {}),
     ...(clearMap(o['marks']) ? { marks: clearMap(o['marks']) } : {}),
     ...(clearMap(o['friendNotes']) ? { friendNotes: clearMap(o['friendNotes']) } : {}),
+    ...(clearVariations(o['variations']) ? { variations: clearVariations(o['variations']) } : {}),
   };
 }
 
 export const hasContent = (a: Annotation): boolean =>
-  a.tags.length > 0 || a.notes.trim() !== '' || Boolean(a.ttt) || Boolean(a.comments) || Boolean(a.marks) || Boolean(a.friendNotes);
+  a.tags.length > 0 || a.notes.trim() !== '' || Boolean(a.ttt) || Boolean(a.comments) || Boolean(a.marks) || Boolean(a.friendNotes) || Boolean(a.variations);
 
 /**
  * Merges what came from outside (`novo`) with what already exists (`atual`) without losing anything the user wrote:
@@ -78,6 +111,7 @@ export function mergeAnnotation(atual: Annotation | undefined, novo: Annotation)
     comments: { ...novo.comments, ...atual.comments },
     marks: { ...novo.marks, ...atual.marks },
     friendNotes: { ...novo.friendNotes, ...atual.friendNotes },
+    variations: joinVariations(atual.variations, novo.variations),
   });
 }
 

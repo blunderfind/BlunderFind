@@ -79,7 +79,7 @@ export interface SideSummary {
   chancesGiven: number;
   wastedChances: WastedChance[];
   /** the chances this side did take (my move, the one right after the opponent's mistake) */
-  takenChances: { ply: number }[];
+  takenChances: { ply: number; number: string; san: string }[];
   /** best evaluation reached, from this side's point of view (from -1000 to +1000, mate = 1000) */
   peak: number | null;
   peakPly: number | null;
@@ -142,7 +142,7 @@ export interface FullSummary {
  * top-N or "the best was...", but it gives the average loss, the accuracy, the phases, the critical moments and the
  * missed mate.
  */
-function withPgnLosses(d: GameDetail): GameDetail {
+export function withPgnLosses(d: GameDetail): GameDetail {
   const lances = d.moves.map((l, i) => {
     const antes = i > 0 ? d.moves[i - 1]!.evaluation : undefined;
     const depois = l.evaluation;
@@ -186,7 +186,7 @@ function winChance(a: Evaluation | undefined, lado: Side): number {
   return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * sinal * (a.cp ?? 0))) - 1);
 }
 
-function moveAccuracy(l: MoveDetail, lado: Side): number {
+export function moveAccuracy(l: MoveDetail, lado: Side): number {
   if ((l.loss ?? 0) === 0) return 100; // played the engine's best move
   const queda = Math.max(0, winChance(l.evalBefore, lado) - winChance(l.evaluation, lado));
   return Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * queda) - 3.1669));
@@ -291,7 +291,7 @@ function summarizeSide(
   // mistake (or lets a mate go), so what they gave went back
   let oportunidades = 0;
   const desperdicadas: WastedChance[] = [];
-  const aproveitadas: { ply: number }[] = [];
+  const aproveitadas: { ply: number; number: string; san: string }[] = [];
   for (let i = 0; i + 1 < d.moves.length; i++) {
     const dele = d.moves[i]!;
     const meu = d.moves[i + 1]!;
@@ -299,7 +299,7 @@ function summarizeSide(
     if ((dele.loss ?? 0) < CRITICAL_LIMIT || sidePoints(dele.evaluation, lado) <= ALREADY_LOST || meu.loss === undefined) continue;
     oportunidades++;
     if (meu.loss < CRITICAL_LIMIT && meu.missedMate === undefined) {
-      aproveitadas.push({ ply: meu.ply });
+      aproveitadas.push({ ply: meu.ply, number: numeroDe(meu), san: meu.san });
       continue;
     }
     desperdicadas.push({

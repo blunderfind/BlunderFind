@@ -1,4 +1,4 @@
-import { Chess, type Square } from 'chess.js';
+import { Chess, type Square } from './chess';
 
 /**
  * Where the opponent's punishing reply hit: the piece I had just moved, something else I left behind, or my king. Only

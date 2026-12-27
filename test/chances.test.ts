@@ -43,14 +43,14 @@ describe('chances que o adversário deu', () => {
   it('aproveitada com o lance do engine: entra na lista das aproveitadas do perfil', () => {
     const d = analisado(-290, 'f1c4');
     const r = summarizeGame(d, { white: 'Manoale62', black: 'Ana' }, ['Manoale62'])!;
-    expect(r.white.takenChances).toEqual([{ ply: 5 }]);
-    expect(gameFromSummary('x', d, r, 'lichess', false)!.takenList).toEqual([{ ply: 5, gift: 'gift_quiet' }]);
+    expect(r.white.takenChances).toEqual([{ ply: 5, number: '3.', san: 'Bc4' }]);
+    expect(gameFromSummary('x', d, r, 'lichess', false)!.takenList).toEqual([{ ply: 5, gift: 'gift_quiet', number: '3.', san: 'Bc4' }]);
   });
 
   it('aproveitada com outro lance bom: entra na lista, e o conceito é o do melhor lance do engine', () => {
     const d = analisado(-290);
     const r = summarizeGame(d, { white: 'Manoale62', black: 'Ana' }, ['Manoale62'])!;
-    expect(r.white.takenChances).toEqual([{ ply: 5 }]);
-    expect(gameFromSummary('x', d, r, 'lichess', false)!.takenList).toEqual([{ ply: 5, gift: 'gift_quiet' }]);
+    expect(r.white.takenChances).toEqual([{ ply: 5, number: '3.', san: 'Bc4' }]);
+    expect(gameFromSummary('x', d, r, 'lichess', false)!.takenList).toEqual([{ ply: 5, gift: 'gift_quiet', number: '3.', san: 'Bc4' }]);
   });
 });

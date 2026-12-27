@@ -17,7 +17,7 @@ export function pickRecent(
   // an unknown date ("????.??.??") counts as the oldest, not as the newest
   const chave = (p: GameSummary): string => (/^\d/.test(p.date) ? p.date : '');
   return partidas
-    .filter((p) => !p.analyzed && !p.fromFen && !p.example && (!semAvaliacao || p.evals === 0) && (!soDerrotas || resultadoMeu(p) === 'loss'))
+    .filter((p) => !p.analyzed && !p.fromFen && !p.example && !p.study && (!semAvaliacao || p.evals === 0) && (!soDerrotas || resultadoMeu(p) === 'loss'))
     .sort((a, b) => chave(b).localeCompare(chave(a)) || a.id.localeCompare(b.id))
     .slice(0, Math.max(0, Math.floor(quantas)))
     .map((p) => p.id);

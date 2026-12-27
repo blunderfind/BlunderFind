@@ -1,5 +1,6 @@
-import { Chess } from 'chess.js';
+import { Chess, type Move } from './chess';
 import { msg, type Msg } from './i18n';
+import { loses } from './threat';
 
 /**
  * The kind of a serious mistake, discovered from the opponent's reply. It is the "real label": instead of the user
@@ -33,12 +34,28 @@ export interface ErrorEntry {
   mateAgainst?: number;
 }
 
+const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+
+/**
+ * Was the captured piece already hanging before the move, and left there? Only then is it an ignored threat. Not when
+ * the move took something worth at least as much: that is a trade, not something overlooked.
+ */
+function ignoredThreat(fenBefore: string, mine: Move, reply: Move): boolean {
+  const before = new Chess(fenBefore);
+  const piece = before.get(reply.to);
+  // the same piece stood there before (it was not the one just moved, nor a pawn taken en passant)
+  if (!piece || piece.color !== mine.color || piece.type !== reply.captured || mine.to === reply.to) return false;
+  if (mine.captured && VALUE[mine.captured]! >= VALUE[piece.type]!) return false;
+  return loses(before, reply.to);
+}
+
 const move = (x: Chess, uci: string) => x.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
 
 export function classifyMistake(e: ErrorEntry): MistakeType | undefined {
   const x = new Chess(e.fenBefore);
+  let mine: Move;
   try {
-    move(x, e.played);
+    mine = move(x, e.played);
   } catch {
     return undefined;
   }
@@ -54,9 +71,11 @@ export function classifyMistake(e: ErrorEntry): MistakeType | undefined {
         const alvo = { piece: r.captured, square: r.to };
         // after the capture it is my turn: if I can recapture on the same square, it was not a free piece
         const recapturo = x.moves({ verbose: true }).some((m) => m.to === r.to && Boolean(m.captured));
+        // same category either way; the sentence says so when the piece was already attacked before the move
+        const ignored = ignoredThreat(e.fenBefore, mine, r);
         return recapturo
-          ? { key: 'tactic', tag: 'Tática permitida', reason: msg('error.tactic_capture', alvo) }
-          : { key: 'loose_piece', tag: 'Peças soltas', reason: msg('error.loose_piece', alvo) };
+          ? { key: 'tactic', tag: 'Tática permitida', reason: msg(ignored ? 'error.ignored_threat' : 'error.tactic_capture', alvo) }
+          : { key: 'loose_piece', tag: 'Peças soltas', reason: msg(ignored ? 'error.ignored_threat' : 'error.loose_piece', alvo) };
       }
       if (r.san.includes('+')) {
         return { key: 'tactic', tag: 'Tática permitida', reason: msg('error.tactic_check', { san: r.san }) };

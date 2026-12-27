@@ -24,6 +24,7 @@ export function pickInPreview(
   previa: ImportPreview,
   estimar: (posicoes: number) => string | undefined,
   modo: 'importar' | 'aprofundar' = 'importar',
+  comoEstudo = false,
 ): Promise<PreviewFilter | null> {
   const dlg = $<HTMLDialogElement>('dlgPrevia');
   const aprofundar = modo === 'aprofundar';
@@ -73,6 +74,11 @@ export function pickInPreview(
   }
   $<HTMLInputElement>('previaMin').value = String(previa.minMoves);
 
+  const estudo = $<HTMLInputElement>('previaEstudo');
+  estudo.checked = !aprofundar && comoEstudo;
+  $('previaEstudoLinha').hidden = aprofundar;
+  estudo.onchange = atualizar;
+
   function atualizar(): void {
     const f = filtroAtual();
     for (const { timeControl: controle, games: partidas } of pacesOfFile(registros, f)) {
@@ -91,7 +97,11 @@ export function pickInPreview(
       $('previaTotal').textContent = c.enter === 0 ? t('ui.preview.total_none') : t('ui.preview.total', { count: c.enter });
       $('previaDetalhe').textContent = t('ui.preview.detail', { short: c.tooShort, out: c.filteredOut, clock: c.withClock }) + tempo;
     }
-    $<HTMLButtonElement>('btnPreviaImportar').disabled = c.enter === 0;
+    if (estudo.checked) {
+      $('previaTotal').textContent = t('ui.study.as_total');
+      $('previaDetalhe').textContent = '';
+    }
+    $<HTMLButtonElement>('btnPreviaImportar').disabled = c.enter === 0 && !estudo.checked;
   }
   for (const id of ['previaMin', 'previaDe', 'previaAte']) $(id).addEventListener('input', atualizar);
   atualizar();

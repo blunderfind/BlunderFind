@@ -1,7 +1,9 @@
+import { openingAt } from './openings';
+import { gameExtras, type GameExtras } from './fullReport';
+import { gameHabits, habitRows, knightForkPly, knightLeftPly, type Habit, type HabitRow } from './habits';
 import { kindOf } from './seeable';
 import { BLOW_GROUPS, whereBlow, whereGift, type Blow, type Gift } from './blow';
 import { motifOf, MOTIFS, type Motif } from './motif';
-import { readOpponent, type Verdict } from './opponent';
 import type { ErrorKey, MistakeType } from './mistakes';
 import { emptyBands, NUM_BANDS, sidePoints, type PaceBands, type Side, type SideResult, type FullSummary } from './report';
 import type { GameDetail } from './gameDetail';
@@ -18,7 +20,7 @@ import { msg, type TextKey, type Param, type Msg } from './i18n';
  * `partidaDoResumo` returns or the way it is computed changes (a new field, a new mistake rule...), otherwise the
  * program would show old records. The cachePerfil test reminds you of this when the fields change.
  */
-export const PROFILE_VERSION = 16;
+export const PROFILE_VERSION = 23;
 
 export interface ProfileGame {
   id: string;
@@ -41,11 +43,19 @@ export interface ProfileGame {
   accuracy: number | null;
   /** average loss and number of moves measured in each phase (1–10, 11–20, 21–30, 31+) */
   phases: { moves: number; avgLoss: number | null }[];
+  /** set-ups repeated in the first moves (absent when the game is too short to tell) */
+  habits?: Habit[];
+  /** an opponent's knight checked the king and attacked a rook in the first 20 moves */
+  forked?: boolean;
+  /** half-move on which the king's knight first left home; null when it never did */
+  knightLeft?: number | null;
   peak: number | null;
   peakPly: number | null;
   peakMoveNumber: number | null;
   unconvertedAdvantage: boolean;
   missedMates: number;
+  /** the moves that let a mate go (for the boards of the report) */
+  mateList?: { ply: number; number: string; san: string }[];
   /** clear mistakes the opponent made while I was not lost, and how many my next move wasted */
   chances?: { given: number; wasted: number };
   /** the chances my next move wasted, one by one (for the "chances you let go" list) */
@@ -53,9 +63,7 @@ export interface ProfileGame {
   /**
    * the chances I did take (the mirror of `wastedList`): where the engine's best move was and its name
    */
-  takenList?: { ply: number; gift?: Gift; motif?: Motif }[];
-  /** what the analysis says about the opponent (signs only, never proof) */
-  opp?: { verdict: Verdict; moves: number; serious: number; top1: number | null; top3: number | null; avgLoss: number | null };
+  takenList?: { ply: number; number?: string; san?: string; gift?: Gift; motif?: Motif }[];
   blunders: number;
   /** the heaviest move (loss >= 100 in a position not yet lost) */
   decisive?: { ply: number; number: string; san: string; loss: number; mistakeType?: MistakeType; /** where the reply hit */ blow?: Blow; /** the name of the reply, when it has one */ motif?: Motif };
@@ -71,11 +79,8 @@ export interface ProfileGame {
   pace?: { measured: number; fast: number; blunders: number; fastBlunders: number; bands?: PaceBands };
   source: 'analise' | 'pgn';
   fromFen: boolean;
-}
-
-function oppOf(d: GameDetail, me: 'white' | 'black'): ProfileGame['opp'] {
-  const r = readOpponent(d, me);
-  return { verdict: r.verdict, moves: r.opponent.moves, serious: r.opponent.serious.length, top1: r.opponent.top1, top3: r.opponent.top3, avgLoss: r.opponent.avgLoss };
+  /** per-move numbers for the Report tab */
+  extras?: GameExtras;
 }
 
 /** Where the reply to the heaviest move hit (only when that reply is a capture or a check). */
@@ -144,20 +149,26 @@ export function gameFromSummary(id: string, d: GameDetail, r: FullSummary, orige
     myElo: Number.isFinite(meu) ? meu : undefined,
     timeControl: d.headers['TimeControl'],
     utcTime: d.headers['UTCTime'],
-    opening: openingFamily(d.headers['Opening']),
+    opening: openingFamily(knownOpening(d) ?? openingAt(d.moves, d.moves.length)?.name),
     moves: eu.moves,
     avgLoss: eu.avgLoss,
     accuracy: eu.accuracy,
     phases: eu.phases.map((f) => ({ moves: f.moves, avgLoss: f.avgLoss })),
+    habits: gameHabits(d.moves.map((m) => m.fen), eu.side),
+    forked: knightForkPly(d.moves.map((m) => m.fen), eu.side) !== undefined,
+    knightLeft: knightLeftPly(d.moves.map((m) => m.fen), eu.side),
     peak: eu.peak,
     peakPly: eu.peakPly,
     peakMoveNumber: eu.peakMoveNumber,
     unconvertedAdvantage: eu.unconvertedAdvantage,
     missedMates: eu.missedMates.length,
+    mateList: eu.missedMates.map((m) => ({ ply: m.ply, number: m.number, san: m.san })),
     chances: { given: eu.chancesGiven, wasted: eu.wastedChances.length },
     wastedList: eu.wastedChances.map((w) => ({ ply: w.ply, number: w.number, san: w.san, given: w.given, best: w.best, kind: d.moves[w.ply - 1] ? kindOf(d, d.moves[w.ply - 1]!) : undefined, gift: giftOf(d, w.ply), motif: missedMotif(d, w.ply) })),
-    takenList: eu.takenChances.map((c) => takenOf(d, c.ply)).filter((c): c is NonNullable<typeof c> => c !== undefined),
-    opp: oppOf(d, r.me),
+    takenList: eu.takenChances.flatMap((c) => {
+      const taken = takenOf(d, c.ply);
+      return taken ? [{ ...taken, number: c.number, san: c.san }] : [];
+    }),
     blunders: eu.blunders,
     decisive: decisivo
       ? { ply: decisivo.ply, number: decisivo.number, san: decisivo.san, loss: decisivo.loss, mistakeType: decisivo.mistakeType, blow: blowOf(d, decisivo.ply, decisivo.mistakeType?.key), motif: replyMotif(d, decisivo.ply, decisivo.mistakeType?.key) }
@@ -171,11 +182,18 @@ export function gameFromSummary(id: string, d: GameDetail, r: FullSummary, orige
     pace: eu.pace,
     source: r.source,
     fromFen: deFen,
+    extras: gameExtras(d, r),
   };
 }
 
 /** Opening with no name in the PGN. It is the stored value (data); the UI shows ui.charts.no_name. */
 export const NO_NAME = 'Sem nome';
+
+/** The opening name the game file brings, if it brings one. */
+function knownOpening(d: GameDetail): string | undefined {
+  const name = d.headers['Opening'];
+  return name && name !== '?' ? name : undefined;
+}
 
 export function openingFamily(nome: string | undefined): string {
   const limpo = (nome ?? '').split(':')[0]?.trim();
@@ -252,6 +270,7 @@ export interface Aggregate {
   pace: { measured: number; fast: number; blunders: number; fastBlunders: number; gamesWithFastBlunder: number; bands: PaceBands };
   openings: OpeningLine[];
   porMes: { month: string; games: number; avgLoss: number | null; accuracy: number | null; scoreRate: number }[];
+  habits: HabitRow[];
 }
 
 export const MISTAKE_LABEL: Record<ErrorKey, TextKey> = {
@@ -371,6 +390,7 @@ export function aggregate(ps: ProfileGame[]): Aggregate {
       bands: sumBands(ps),
     },
     openings: [...abertura.values()].sort((a, b) => b.games - a.games),
+    habits: habitRows(ps),
     porMes: [...meses.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([month, jogos]) => {

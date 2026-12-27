@@ -8,7 +8,10 @@ BlunderFind is licensed under GPL-3.0-or-later (see `LICENSE`). It uses the foll
 |---|---|---|
 | [chessground](https://github.com/lichess-org/chessground) 10.x | the chess board | GPL-3.0-or-later |
 | "cburnett" piece set, by Colin M. L. Burnett | piece images, distributed with chessground | see the chessground repository |
+| [chessops](https://github.com/niklasf/chessops) 0.15, by Niklas Fiekas | chess rules in the profile calculations | GPL-3.0-or-later |
+| [@badrap/result](https://github.com/badrap/result) 0.3 | used by chessops | MIT |
 | [chess.js](https://github.com/jhlywa/chess.js) 1.x | chess rules and PGN reading | BSD-2-Clause |
+| [chess-openings](https://github.com/lichess-org/chess-openings), by Lichess | the table of opening names (`src/core/openingsData.ts`) | CC0 (public domain) |
 | [Electron](https://www.electronjs.org/) | the application shell | MIT |
 | Chromium and its dependencies (inside Electron) | web engine | see `LICENSES.chromium.html`, shipped with the portable package |
 

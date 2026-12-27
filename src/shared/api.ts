@@ -1,7 +1,7 @@
 import type { ImportResult, GameSummary } from '../core/library';
 import type { PreviewFilter, PreviewRecord } from '../core/preview';
 import type { EnginesState, EngineFamily, EngineConfig, SearchResult, TestResult } from '../core/engines';
-import type { Evaluation, GameDetail, MoveDetail } from '../core/gameDetail';
+import type { Evaluation, GameDetail, MoveDetail, Variation, VariationMove } from '../core/gameDetail';
 import type { Config, ConfigEntry, GamePreferences } from '../core/config';
 import type { Annotation, Tag } from '../core/annotations';
 import type { ProfileGame } from '../core/profile';
@@ -29,13 +29,19 @@ export interface BlunderFindApi {
   detail(id: string): Promise<GameDetail>;
   /** after a move chosen at a position: the engine's reply and my best moves there */
   continueLine(fen: string, uci: string): Promise<import('../core/analysis').Continuation>;
+  /** a move and what the engine expects after it, as far as it is forced */
+  engineLine(fen: string, uci: string): Promise<import('../core/analysis').ForcingLine>;
   importarArquivos(): Promise<ImportResult | null>;
   importarPasta(): Promise<ImportResult | null>;
-  importText(texto: string): Promise<ImportResult>;
+  importText(texto: string, asStudy?: boolean): Promise<ImportResult>;
   /** deletes a game from the library; false when it was not there */
+  /** to the Studies (true) or back to the user's games */
+  setStudy(id: string, on: boolean): Promise<boolean>;
   deleteGame(id: string): Promise<boolean>;
   /** saves one game as a PGN with my notes in it; returns the file, or null if canceled */
   exportGame(id: string): Promise<string | null>;
+  /** all my games (not the studies) in one PGN file; null if canceled */
+  exportAllPgn(): Promise<{ games: number; file: string } | null>;
   /** changes header values (White, Black, Event, Date, Result, Site, Round); returns the game's new id */
   editGame(id: string, edits: Record<string, string>): Promise<string>;
   /**
@@ -44,7 +50,7 @@ export interface BlunderFindApi {
    * imports. Null = canceled.
    */
   prepareImport(origem: 'arquivos' | 'pasta'): Promise<PreviewResponse | null>;
-  confirmarImportacao(filtro: PreviewFilter): Promise<ImportResult>;
+  confirmarImportacao(filtro: PreviewFilter, asStudy?: boolean): Promise<ImportResult>;
   cancelarImportacao(): Promise<void>;
   examples: {
     /**
@@ -93,6 +99,8 @@ export interface BlunderFindApi {
      * everything
      */
     games(): Promise<ProfileGame[]>;
+    /** the same records of another profile, to show its percentages beside the current ones */
+    compare(id: string): Promise<ProfileGame[]>;
     /** how many games were recomputed so far (only while something is being recomputed, not on a cache hit) */
     onProgress(listener: (p: { done: number; total: number }) => void): void;
   };
@@ -126,7 +134,8 @@ export interface BlunderFindApi {
   };
   report: {
     /** saves the page as a PDF (only the report appears, through the print style); null if canceled */
-    pdf(args: { title: string; filter: string }): Promise<{ bytes: number } | null>;
+    /** `complete` only changes the suggested file name, so one report does not cover the other */
+    pdf(args: { title: string; filter: string; complete?: boolean }): Promise<{ bytes: number } | null>;
   };
   window: {
     /** Ctrl + mouse wheel: +1 zooms the interface in, -1 zooms it out */
@@ -170,6 +179,6 @@ export interface BlunderFindApi {
 export type {
   ClocksResult, ExportResult, RestoreResult, ScreenPrefs,
   ProfileGame, Annotation, Tag, ChessLogResult,
-  Evaluation, Config, GameDetail, ConfigEntry, QueueState, EnginesState, EngineFamily, MoveDetail,
+  Evaluation, Config, GameDetail, ConfigEntry, QueueState, EnginesState, EngineFamily, MoveDetail, Variation, VariationMove,
   EngineConfig, GamePreferences, SearchResult, ImportResult, TestResult, GameSummary,
 };

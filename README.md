@@ -96,7 +96,7 @@ npm start
 - The idea came from using **[Lucas Chess](https://lucaschess.pythonanywhere.com)**, by Lucas Monge, who kindly lists BlunderFind in the "Related projects" section of his site. Thank you, Lucas! BlunderFind reads Lucas Chess PGN files and ChessLog backups, and the game summary follows the rules of the Lucas Chess report (average loss per move, critical moments). It is an independent project, written from scratch, and has no affiliation with Lucas Chess.
 - **Lichess**: the board ([chessground](https://github.com/lichess-org/chessground)) and the game exports many people use as a source.
 - **Stockfish, Lc0, Maia, Patricia**: the engines the program talks to over the UCI protocol.
-- **chess.js** (chess rules) and **Electron**.
+- **chess.js** and **chessops** (chess rules) and **Electron**.
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for licenses.
 

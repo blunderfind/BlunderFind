@@ -16,6 +16,16 @@ await build({
   external: ['electron'],
 });
 
+// the helpers that compute the profile on the other cores
+await build({
+  ...comum,
+  entryPoints: ['src/main/profileWorker.ts'],
+  outfile: 'out/profileWorker.js',
+  platform: 'node',
+  format: 'cjs',
+  target: 'node20',
+});
+
 await build({
   ...comum,
   entryPoints: ['src/main/preload.ts'],

@@ -1,5 +1,6 @@
 import { translatableError } from './i18n';
 import { Chess } from 'chess.js';
+import { Chess as Board } from './chess';
 import { createHash } from 'node:crypto';
 
 export type Origin = 'lichess' | 'chesscom' | 'lucas' | 'blunderfind' | 'other';
@@ -18,6 +19,8 @@ export interface Game {
   origin: Origin;
   /** started from a position of another game (variation / training), not from the initial position */
   fromFen: boolean;
+  /** a study: an author's annotated game (explanations in words), not one the user played. Absent in old libraries. */
+  study?: boolean;
   headers: Record<string, string>;
 }
 
@@ -151,6 +154,60 @@ function friendlyError(e: unknown): Error {
   return new Error(msg);
 }
 
+/** Header with the user's choice: "1" keeps the game in the Studies, "0" among the user's games. */
+export const STUDY_HEADER = 'BlunderFindStudy';
+
+/**
+ * Whether the game is a study: an author's annotated game, to be read and not analyzed. The mark is the author's own
+ * words: three or more comments of a person (long, and not the engine's phrases that Lichess writes). Variations alone do
+ * not count: Lichess puts the engine's suggestions in parentheses in the user's own analyzed games.
+ */
+export function isStudy(header: Record<string, string>, moves: string): boolean {
+  // the user's own choice comes before any clue in the file
+  if (header[STUDY_HEADER] !== undefined) return header[STUDY_HEADER] === '1';
+  if (header['StudyName'] !== undefined || header['ChapterName'] !== undefined) return true;
+  let longos = 0;
+  for (const m of moves.matchAll(/\{([^}]*)\}/g)) {
+    const texto = m[1]!.replace(/\[%[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (texto.length < 60) continue;
+    if (/\b(inaccuracy|mistake|blunder|was best|best was|checkmate|resigns|wins on time)\b/i.test(texto)) continue;
+    if (++longos >= 3) return true;
+  }
+  return false;
+}
+
+/**
+ * The moves in their standard notation, read with chessops (much faster than chess.js). Anything it does not take at
+ * once returns undefined, and `strictHistory` reads the game again, with its own tolerance and its error messages.
+ */
+function quickHistory(fen: string | undefined, moves: string): string[] | undefined {
+  try {
+    // the starting position is still judged by chess.js: it refuses some that chessops would take
+    const board = new Board(fen ? new Chess(fen).fen() : undefined);
+    const history: string[] = [];
+    for (const token of moves.split(/\s+/)) {
+      const san = token.replace(/^\d+\.+/, '').replace(/[!?]+$/, '');
+      if (!san || /^(1-0|0-1|1\/2-1\/2|\*|\.+)$/.test(san)) continue;
+      history.push(board.move(san).san);
+    }
+    return history;
+  } catch {
+    return undefined;
+  }
+}
+
+function strictHistory(fen: string | undefined, moves: string): string[] {
+  // only FEN/SetUp matter to chess.js (games that start from a position)
+  const start = fen ? `[SetUp "1"]\n[FEN "${fen}"]\n\n` : '';
+  const game = new Chess();
+  try {
+    game.loadPgn(start + moves);
+  } catch (e) {
+    throw friendlyError(e);
+  }
+  return game.history();
+}
+
 /** Reads a single game. Throws if the PGN is invalid (illegal move, etc.). */
 /** The version of the game identifier formula. Libraries saved with an older version are fixed on opening. */
 export const IDS_VERSION = 2;
@@ -162,15 +219,8 @@ export function readGame(pgn: string): Game {
     throw translatableError('err.variant', { name: variante });
   }
 
-  // only FEN/SetUp matter to chess.js (games that start from a position)
-  const inicio = cab['FEN'] ? `[SetUp "1"]\n[FEN "${cab['FEN']}"]\n\n` : '';
-  const xadrez = new Chess();
-  try {
-    xadrez.loadPgn(inicio + movesWithoutComments(lances));
-  } catch (e) {
-    throw friendlyError(e);
-  }
-  const historico = xadrez.history();
+  const limpos = movesWithoutComments(lances);
+  const historico = quickHistory(cab['FEN'], limpos) ?? strictHistory(cab['FEN'], limpos);
   if (historico.length === 0) throw translatableError('err.no_moves');
 
   // If this formula changes, add 1 to VERSAO_IDS: on the next opening the library fixes itself (see
@@ -191,6 +241,7 @@ export function readGame(pgn: string): Game {
     evals: (pgn.match(/\[%eval\s/g) ?? []).length,
     origin: originOf(cab, pgn),
     fromFen: Boolean(cab['FEN']),
+    study: isStudy(cab, lances),
     headers: cab,
   };
 }

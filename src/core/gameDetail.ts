@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess } from './chess';
 import type { Annotation } from './annotations';
 import { translatableError, type Msg } from './i18n';
 import { splitHeaders } from './pgn';
@@ -63,6 +63,8 @@ export interface MoveDetail {
   deep?: DeepMove;
   /** only with the app's own analysis: the opponent's best reply after this move (UCI), what they "did not see" */
   refutationUci?: string;
+  /** alternatives to this move written in the PGN (the lines in parentheses), as the author's "what if" */
+  variations?: Variation[];
   /** only with the app's own analysis: where the move played ranks among the engine's best lines (1 = the best) */
   rank?: number;
   /**
@@ -70,6 +72,25 @@ export interface MoveDetail {
    * who moved (the 1st is the best)
    */
   alternatives?: { uci: string; san: string; cp?: number; mate?: number }[];
+}
+
+/** A move inside a variation: the same as a main-line move, without the engine's data. */
+export interface VariationMove {
+  number: number;
+  side: 'white' | 'black';
+  san: string;
+  uci: string;
+  /** position after the move */
+  fen: string;
+  comment?: string;
+  nags: number[];
+  /** alternatives to this very move, inside the variation */
+  variations?: Variation[];
+}
+
+/** A line of moves that starts from the position before the move it is an alternative to. */
+export interface Variation {
+  moves: VariationMove[];
 }
 
 export interface GameDetail {
@@ -93,10 +114,16 @@ interface Token {
   san: string;
   comment: string;
   nags: number[];
+  /** the text of each variation written in parentheses right after this move (an alternative to it) */
+  variations: string[];
 }
 
 const SYMBOLS: Record<string, number> = { '!': 1, '?': 2, '!!': 3, '??': 4, '!?': 5, '?!': 6 };
 const RESULTS = new Set(['1-0', '0-1', '1/2-1/2', '*']);
+/** Limits so a hostile PGN cannot make the reader build a gigantic tree. */
+const MAX_VARIATIONS_PER_MOVE = 12;
+const MAX_VARIATION_DEPTH = 6;
+const MAX_VARIATION_MOVES = 4000;
 
 /** Walks through the text of the moves: skips variations, attaches comments and symbols to the previous move. */
 export function parseMoves(texto: string): Token[] {
@@ -122,6 +149,7 @@ export function parseMoves(texto: string): Token[] {
     } else if (c === '(') {
       let nivel = 1;
       i++;
+      const inicioVar = i;
       while (i < n && nivel > 0) {
         const d = texto[i]!;
         if (d === '{') {
@@ -133,6 +161,10 @@ export function parseMoves(texto: string): Token[] {
         else if (d === ')') nivel--;
         i++;
       }
+      // a variation is an alternative to the move just before it; before any move it has nothing to hang on
+      const dono = lances[lances.length - 1];
+      const corpo = texto.slice(inicioVar, nivel === 0 ? i - 1 : i).trim();
+      if (dono && corpo && dono.variations.length < MAX_VARIATIONS_PER_MOVE) dono.variations.push(corpo);
     } else if (c === '$') {
       let j = i + 1;
       while (j < n && /\d/.test(texto[j]!)) j++;
@@ -150,7 +182,7 @@ export function parseMoves(texto: string): Token[] {
       const m = /^(.*?)(!!|\?\?|!\?|\?!|!|\?)?$/.exec(token);
       const san = m?.[1] ?? token;
       if (!san) continue;
-      const lance: Token = { san, comment: '', nags: [] };
+      const lance: Token = { san, comment: '', nags: [], variations: [] };
       const simbolo = m?.[2] ? SYMBOLS[m[2]] : undefined;
       if (simbolo) lance.nags.push(simbolo);
       lances.push(lance);
@@ -181,6 +213,56 @@ function parseEvaluation(comentario: string): Evaluation | undefined {
 }
 
 /**
+ * Plays the text of a variation from `fenInicial` and returns its moves with their positions. An illegal move cuts the
+ * line there (the rest is dropped): a strange variation never breaks the game that holds it.
+ */
+function buildVariation(texto: string, fenInicial: string, nivel: number, orcamento: { left: number }): Variation | undefined {
+  let xadrez: Chess;
+  try {
+    xadrez = new Chess(fenInicial);
+  } catch {
+    return undefined;
+  }
+  const moves: VariationMove[] = [];
+  for (const t of parseMoves(texto)) {
+    if (orcamento.left <= 0) break;
+    const antes = xadrez.fen();
+    let lance;
+    try {
+      lance = xadrez.move(t.san);
+    } catch {
+      break;
+    }
+    orcamento.left--;
+    const limpo = t.comment.replace(COMMAND_RE, '').replace(/\s+/g, ' ').trim();
+    const vm: VariationMove = {
+      number: Number(antes.split(' ')[5]) || 1,
+      side: lance.color === 'w' ? 'white' : 'black',
+      san: lance.san,
+      uci: lance.from + lance.to + (lance.promotion ?? ''),
+      fen: xadrez.fen(),
+      comment: limpo || undefined,
+      nags: t.nags,
+    };
+    const filhas = variationsOf(t, antes, nivel + 1, orcamento);
+    if (filhas) vm.variations = filhas;
+    moves.push(vm);
+  }
+  return moves.length > 0 ? { moves } : undefined;
+}
+
+/** The variations that hang on a token, each starting from the position before that move. */
+function variationsOf(t: Token, fenAntes: string, nivel: number, orcamento: { left: number }): Variation[] | undefined {
+  if (nivel > MAX_VARIATION_DEPTH || t.variations.length === 0) return undefined;
+  const lista: Variation[] = [];
+  for (const texto of t.variations) {
+    const v = buildVariation(texto, fenAntes, nivel, orcamento);
+    if (v) lista.push(v);
+  }
+  return lista.length > 0 ? lista : undefined;
+}
+
+/**
  * Rebuilds the game move by move (with positions, evaluations and comments) to show on screen. `complemento` carries
  * data that came from outside and lives apart from the game (today: each move's clock); it only fills in what the PGN
  * lacks, and the stored game is never changed.
@@ -201,10 +283,12 @@ export function detailGame(pgn: string, complemento?: { clocks?: (string | null)
   const inicial = xadrez.fen();
 
   const lances: MoveDetail[] = [];
+  const orcamento = { left: MAX_VARIATION_MOVES };
   let num = Number(inicial.split(' ')[5]) || 1;
   for (const [i, t] of parseMoves(texto).entries()) {
     const extra = complemento?.clocks?.[i];
     if (extra && !/\[%clk\s/.test(t.comment)) t.comment = `${t.comment} [%clk ${extra}]`.trim();
+    const fenAntes = xadrez.fen();
     let lance;
     try {
       lance = xadrez.move(t.san);
@@ -226,6 +310,7 @@ export function detailGame(pgn: string, complemento?: { clocks?: (string | null)
       clockMs: parseClock(t.comment),
       comment: limpo || undefined,
       nags: t.nags,
+      variations: variationsOf(t, fenAntes, 1, orcamento),
     });
     if (lance.color === 'b') num++;
   }

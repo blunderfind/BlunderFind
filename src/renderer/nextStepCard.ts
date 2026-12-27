@@ -53,7 +53,7 @@ export function drawNextStepCard(box: HTMLElement, all: ProfileGame[], side: Sid
     makeElement('p', 'frase-guia', t(side === 'red' ? 'ui.next.task.red' : 'ui.next.task.green', { question: t(ask[step.kind]) })),
     makeElement('p', undefined, t(side === 'red' ? 'ui.next.why.red' : 'ui.next.why.green', { share: step.share })),
     lesson,
-    makeElement('p', undefined, t('ui.next.today')),
+    makeElement('p', 'so-na-tela', t('ui.next.today')),
   );
   const buttons = makeElement('div', 'proximo-botoes');
   const byId = new Map(step.games.map((g) => [g.id, g]));
